@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'">
   <title>{{ report.title }} · {{ report.date_str }} {{ report.weekday_cn }}</title>
   <meta name="description" content="开源技术小栈 {{ report.title }}（{{ report.date_str }} {{ report.weekday_cn }}）：过去 24 小时全网 AI 与软件工程热度 Top {{ report.items | length }}。">
@@ -12,24 +12,18 @@
 :root {
   color-scheme: light;
   --bg: #ecebe7;
-  --surface: #e1dfd9;
-  --paper: #f4f3ef;
+  --surface: #e2e0da;
+  --paper: #f6f5f2;
   --ink: #38450f;
+  --ink-body: #2d3612;
   --muted: #5d683a;
   --accent: #38450f;
   --accent-ink: #ecebe7;
-  --field-1: #38450f;
-  --field-1-ink: #ecebe7;
-  --border: rgba(56, 69, 15, 0.16);
-  --rule: rgba(56, 69, 15, 0.12);
-  --font-display: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, "Times New Roman", serif;
-  --font-body: "IBM Plex Sans", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-body: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
-  --step-lead: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
-  --step-head: clamp(2.5rem, 1.6rem + 4.4vw, 5.25rem);
-  --pad-x: clamp(20px, 3.2vw, 48px);
+  --border: rgba(56, 69, 15, 0.14);
+  --rule: rgba(56, 69, 15, 0.10);
+  --max-w: 680px;
+  --font: "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after {
@@ -41,12 +35,12 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--step-body);
-  line-height: 1.65;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.68;
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -61,91 +55,45 @@ button, input, select {
 
 :focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
-/* Signature Motion: Masked Headline Reveal */
-@keyframes maskRise {
-  from {
-    transform: translateY(108%);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+/* Mobile-First Sticky Topbar (48px, never wraps) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(236, 235, 231, 0.94);
+  border-bottom: 1px solid var(--rule);
+  backdrop-filter: blur(8px);
 }
 
-@keyframes fadeUp {
-  from {
-    transform: translateY(14px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
-}
-
-.mask-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-
-.mask-line > span {
-  display: block;
-  animation: maskRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.mask-line.line-2 > span {
-  animation-delay: 0.11s;
-}
-
-.fade-in-delayed {
-  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mask-line > span,
-  .fade-in-delayed {
-    animation: none;
-  }
-}
-
-/* Shared 34% / 66% Editorial Axis Grid */
-.axis-grid {
-  display: grid;
-  grid-template-columns: 34% minmax(0, 1fr);
-  column-gap: clamp(24px, 3vw, 48px);
-  align-items: start;
-}
-
-.shell {
-  max-width: 1380px;
+.topbar-inner {
+  max-width: var(--max-w);
   margin: 0 auto;
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-/* Top Bar aligned strictly to the 34% axis */
-.site-header {
-  padding-top: 24px;
-  padding-bottom: 20px;
-}
-
-.wordmark {
+.brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   font-weight: 600;
   font-size: 15px;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.wordmark-mark {
-  width: 26px;
-  height: 26px;
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
   background: var(--ink);
   color: var(--bg);
   display: inline-flex;
@@ -154,298 +102,217 @@ button, input, select {
   flex-shrink: 0;
 }
 
-.nav-row {
+.topbar-actions {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.nav-btn {
-  border: none;
-  background: transparent;
-  padding: 4px 0;
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--muted);
-  cursor: pointer;
-  position: relative;
-}
-
-.nav-btn:hover,
-.nav-btn.active {
-  color: var(--ink);
-}
-
-.nav-btn.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: var(--ink);
-}
-
-.nav-tools {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.issue-select {
-  height: 36px;
-  padding: 0 12px;
+.top-pill {
+  height: 32px;
+  padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 6px;
   background: var(--paper);
-  font-size: var(--step-small);
   color: var(--ink);
-  cursor: pointer;
-}
-
-.btn {
-  height: 40px;
-  padding: 0 18px;
-  border: 1px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
 }
 
-.btn:hover {
+.top-pill.active {
   background: var(--surface);
+  border-color: var(--ink);
+  font-weight: 600;
 }
 
-.btn:active {
+.top-pill-solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.top-pill:active {
   transform: translateY(1px);
 }
 
-.btn-solid {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
+/* Main Single-Column Mobile-First Container */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 20px 16px 56px;
 }
 
-.btn-solid:hover {
-  background: #2b350b;
-  color: var(--bg);
-}
-
-.btn-inv {
-  background: var(--bg);
-  color: var(--ink);
-  border-color: var(--bg);
-  height: 52px;
-  padding: 0 28px;
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.btn-inv:hover {
-  background: #ffffff;
-}
-
-/* Hero — Narrow talk, wide headline */
+/* Masthead Hero */
 .hero {
-  padding-top: clamp(28px, 4.5vw, 64px);
-  padding-bottom: clamp(44px, 5vw, 72px);
+  margin-bottom: 18px;
 }
 
-.hero-left {
-  padding-top: clamp(12px, 3vw, 44px);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-}
-
-.hero-standfirst {
-  margin: 0;
-  font-size: var(--step-lead);
-  line-height: 1.45;
-  color: var(--ink);
-  max-width: 24ch;
-  font-weight: 400;
-}
-
-.hero-meta-note {
-  font-size: var(--step-small);
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.hero-right {
-  min-width: 0;
-}
-
-.hero-headline {
-  margin: 0 0 28px;
-  font-family: var(--font-display);
-  font-size: var(--step-head);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-
-/* Solid Olive Two-Tone Print Block (Stats + Prominent QR Card) */
-.print-banner {
-  background: var(--field-1);
-  color: var(--field-1-ink);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 24px;
-  padding: 24px 28px;
-  align-items: center;
-}
-
-.banner-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.stat-num {
-  font-size: clamp(28px, 2.8vw, 40px);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
-
-.stat-label {
-  font-size: var(--step-small);
-  color: rgba(236, 235, 231, 0.78);
-}
-
-.banner-qr-block {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding-left: 24px;
-  border-left: 1px solid rgba(236, 235, 231, 0.22);
-}
-
-.banner-qr-img {
-  width: 92px;
-  height: 92px;
-  background: #ffffff;
-  padding: 4px;
-  display: block;
-  flex-shrink: 0;
-}
-
-.banner-qr-title {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-  margin-bottom: 4px;
-  color: var(--field-1-ink);
-}
-
-.banner-qr-desc {
-  font-size: var(--step-small);
-  line-height: 1.45;
-  color: rgba(236, 235, 231, 0.82);
-  max-width: 17ch;
-}
-
-/* Filter Band */
-.filter-band {
-  background: var(--surface);
-  padding: 20px 0;
-  margin-bottom: 12px;
-}
-
-.filter-left-label {
-  font-size: var(--step-small);
-  color: var(--muted);
-  padding-top: 8px;
-}
-
-.filter-controls {
+.issue-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.issue-tag {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 7.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.hero-stats {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.hero-stats strong {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Prominent First-Screen Olive Follow Banner (Long-press QR in WeChat) */
+.qr-banner {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr-banner-img {
+  width: 74px;
+  height: 74px;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 4px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.qr-banner-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.qr-banner-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(236, 235, 231, 0.16);
+  color: var(--bg);
+  padding: 1px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+
+.qr-banner-title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bg);
+  margin-bottom: 3px;
+}
+
+.qr-banner-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(236, 235, 231, 0.84);
+}
+
+/* Filter & Search Bar (Thumb-friendly horizontal scroll) */
+.filter-wrap {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .tabs-scroll {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
   overflow-x: auto;
+  padding: 2px 0 4px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tabs-scroll::-webkit-scrollbar {
   display: none;
 }
 
-.tab-btn {
-  border: none;
-  background: transparent;
-  padding: 8px 0;
-  font-size: 15px;
-  font-weight: 500;
+.tab-chip {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--paper);
   color: var(--muted);
-  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
   white-space: nowrap;
-  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
 }
 
-.tab-btn:hover,
-.tab-btn.active {
-  color: var(--ink);
+.tab-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
   font-weight: 600;
 }
 
-.tab-btn.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--ink);
+.tab-count {
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-left: 4px;
+  opacity: 0.78;
 }
 
-.tab-count {
-  font-size: var(--step-small);
-  color: var(--muted);
-  margin-left: 4px;
+.search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .search-box {
   position: relative;
-  width: 240px;
-  flex-shrink: 0;
+  flex: 1;
 }
 
 .search-input {
   width: 100%;
-  height: 36px;
-  padding: 0 30px 0 12px;
+  height: 38px;
+  padding: 0 34px 0 12px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--paper);
   font-size: 14px;
   color: var(--ink);
@@ -463,312 +330,354 @@ button, input, select {
   border: none;
   background: transparent;
   color: var(--muted);
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
+  font-size: 17px;
   display: none;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  cursor: pointer;
 }
 
 .search-clear.visible {
   display: inline-flex;
 }
 
-/* Main Editorial Briefing Stream */
-.briefing-section {
-  padding-top: 20px;
-  padding-bottom: 64px;
-}
-
-.section-heading-row {
-  padding: 20px 0 28px;
-}
-
-.section-kicker {
-  font-size: var(--step-small);
-  color: var(--muted);
-  padding-top: 6px;
-}
-
-.section-title {
-  margin: 0;
-  font-size: clamp(24px, 2.4vw, 34px);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.story-row {
-  padding: 36px 0;
-  transition: background-color 0.15s ease;
-}
-
-.story-row.alt-tone {
+.issue-select {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
   background: var(--paper);
-  margin-left: calc(var(--pad-x) * -1);
-  margin-right: calc(var(--pad-x) * -1);
-  padding-left: var(--pad-x);
-  padding-right: var(--pad-x);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  flex-shrink: 0;
 }
 
-.story-aside {
-  padding-top: 4px;
+/* Mobile-Optimized Story Cards */
+.story-list {
   display: flex;
   flex-direction: column;
+  gap: 14px;
+}
+
+.story-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 16px;
+}
+
+.story-head-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 10px;
+}
+
+.story-rank {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bg);
+  background: var(--ink);
+  padding: 1px 7px;
+  border-radius: 4px;
+  line-height: 20px;
 }
 
 .story-cat {
-  display: inline-block;
-  align-self: flex-start;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: var(--step-small);
+  font-size: 12px;
   font-weight: 600;
-  padding: 2px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 1px 8px;
+  border-radius: 4px;
+  line-height: 20px;
 }
 
-.story-row.alt-tone .story-cat {
-  background: var(--bg);
-}
-
-.story-sources {
-  font-size: var(--step-small);
+.story-source {
+  font-size: 12px;
   color: var(--muted);
-  line-height: 1.5;
 }
 
-.story-links {
+.story-title {
+  margin: 0 0 10px;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.story-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-summary {
+  margin: 0 0 12px;
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--ink-body);
+}
+
+.story-points {
+  margin: 0 0 12px;
+  padding: 10px 12px 10px 26px;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--muted);
+}
+
+.story-points li {
+  margin-bottom: 4px;
+}
+
+.story-points li:last-child {
+  margin-bottom: 0;
+}
+
+.story-foot {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: 14px;
-  margin-top: 6px;
-  font-size: var(--step-small);
+  padding-top: 4px;
+  font-size: 13px;
 }
 
-.story-links a {
+.story-link {
   color: var(--ink);
   font-weight: 600;
   border-bottom: 1px solid var(--ink);
   padding-bottom: 1px;
 }
 
-.story-links a:hover {
-  opacity: 0.72;
-}
-
-.story-main {
-  min-width: 0;
-}
-
-.story-title {
-  margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-size: clamp(21px, 1.9vw, 27px);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.story-title a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.story-summary {
-  margin: 0 0 16px;
-  font-family: var(--font-serif);
-  font-size: clamp(16px, 1.1vw, 18px);
-  line-height: 1.75;
-  color: var(--ink);
-  max-width: 62ch;
-}
-
-.story-points {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 60ch;
-}
-
-.story-points li {
-  margin-bottom: 5px;
-}
-
 .empty-state {
-  padding: 56px 0;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 40px 16px;
+  text-align: center;
   color: var(--muted);
 }
 
-/* Archives Table */
+/* Bottom Inverted CTA Card */
+.bottom-cta {
+  margin-top: 24px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 14px;
+  padding: 26px 20px;
+  text-align: center;
+}
+
+.bottom-cta-qr {
+  width: 124px;
+  height: 124px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+.bottom-cta-title {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--bg);
+}
+
+.bottom-cta-desc {
+  margin: 0 auto 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: rgba(236, 235, 231, 0.84);
+  max-width: 34ch;
+}
+
+.bottom-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn-inv {
+  background: var(--bg);
+  border-color: var(--bg);
+  color: var(--ink);
+  width: 100%;
+}
+
+.btn-inv-ghost {
+  background: transparent;
+  border-color: rgba(236, 235, 231, 0.35);
+  color: var(--bg);
+  width: 100%;
+}
+
+/* Archives View */
 .archive-list {
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 
-.archive-row {
-  padding: 24px 0;
-  border-bottom: 1px solid var(--rule);
+.archive-card {
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
 }
 
 .archive-date {
-  font-size: 16px;
+  font-family: var(--mono);
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
 }
 
 .archive-count {
-  font-size: var(--step-small);
+  font-size: 12px;
   color: var(--muted);
-  margin-top: 4px;
-}
-
-.archive-main {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
 }
 
 .archive-headline {
-  font-size: 19px;
-  font-weight: 500;
-  color: var(--ink);
+  font-size: 14px;
+  color: var(--ink-body);
+  line-height: 1.5;
 }
 
-.archive-link {
-  font-size: 15px;
-  font-weight: 600;
-  border-bottom: 1px solid var(--ink);
-  white-space: nowrap;
+.site-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
-/* Full-Bleed Inverted CTA + Footer (Olive field with Bone ink) */
-.inverted-band {
-  background: var(--field-1);
-  color: var(--field-1-ink);
-  padding-top: clamp(64px, 7vw, 112px);
-  padding-bottom: 48px;
+.site-footer a {
+  border-bottom: 1px solid var(--border);
 }
 
-.cta-headline {
-  margin: 0 0 36px;
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5.2vw, 76px);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: var(--field-1-ink);
-}
-
-.cta-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 32px;
-  align-items: end;
-  padding-bottom: 64px;
-  border-bottom: 1px solid rgba(236, 235, 231, 0.22);
-}
-
-.cta-qr-feature {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.cta-qr-img {
-  width: 132px;
-  height: 132px;
-  background: #ffffff;
-  padding: 6px;
-  display: block;
-  flex-shrink: 0;
-}
-
-.cta-qr-copy h3 {
-  margin: 0 0 8px;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--field-1-ink);
-}
-
-.cta-qr-copy p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  color: rgba(236, 235, 231, 0.84);
-  max-width: 42ch;
-}
-
-.footer-block {
-  padding-top: 48px;
-}
-
-.footer-name {
-  font-size: clamp(28px, 4vw, 56px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  margin: 0 0 32px;
-  color: var(--field-1-ink);
-}
-
-.footer-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  font-size: var(--step-small);
-  color: rgba(236, 235, 231, 0.78);
-}
-
-.footer-meta a {
-  border-bottom: 1px solid rgba(236, 235, 231, 0.5);
-  color: var(--field-1-ink);
-}
-
-/* Modals (Brief text & Hidden WeChat Studio) */
+/* Modals (Brief & Hidden WeChat Studio) */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(28, 35, 8, 0.45);
+  background: rgba(28, 35, 8, 0.48);
   z-index: 50;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: 20px;
+  padding: 0;
 }
 
 .modal-panel {
   width: 100%;
-  max-width: 640px;
+  max-width: 680px;
+  max-height: 90vh;
   background: var(--paper);
   color: var(--ink);
-  border: 1px solid var(--ink);
-  padding: 24px;
+  border-radius: 16px 16px 0 0;
+  padding: 20px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .modal-panel-wide {
-  max-width: 920px;
+  max-width: 900px;
+}
+
+@media (min-width: 720px) {
+  .container {
+    padding: 28px 24px 72px;
+  }
+
+  .story-card {
+    padding: 22px 24px;
+  }
+
+  .qr-banner {
+    padding: 18px 22px;
+    gap: 18px;
+  }
+
+  .qr-banner-img {
+    width: 84px;
+    height: 84px;
+  }
+
+  .bottom-cta-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .btn-inv,
+  .btn-inv-ghost {
+    width: auto;
+    min-width: 190px;
+  }
+
+  .modal-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+
+  .modal-panel {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 24px;
+  }
 }
 
 .modal-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
 }
 
 .modal-title {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
 }
 
@@ -778,36 +687,39 @@ button, input, select {
   font-size: 22px;
   color: var(--muted);
   cursor: pointer;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
 }
 
 .brief-box {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 16px;
-  font-size: 14px;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13.5px;
   line-height: 1.7;
   white-space: pre-wrap;
   word-break: break-word;
-  max-height: 55vh;
   overflow-y: auto;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  flex: 1;
 }
 
 .modal-foot {
   display: flex;
   justify-content: flex-end;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .wechat-controls {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
   border-bottom: 1px solid var(--rule);
+  flex-shrink: 0;
 }
 
 .wechat-row {
@@ -815,7 +727,7 @@ button, input, select {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .theme-pills {
@@ -825,16 +737,17 @@ button, input, select {
 }
 
 .theme-pill {
-  height: 30px;
-  padding: 0 10px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: #ffffff;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   cursor: pointer;
 }
 
@@ -846,8 +759,8 @@ button, input, select {
 }
 
 .theme-swatch {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -855,16 +768,18 @@ button, input, select {
 .seg-group {
   display: inline-flex;
   border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
   background: var(--bg);
 }
 
 .seg-btn {
-  height: 30px;
-  padding: 0 10px;
+  height: 28px;
+  padding: 0 9px;
   border: none;
   border-right: 1px solid var(--border);
   background: transparent;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   cursor: pointer;
 }
@@ -882,20 +797,18 @@ button, input, select {
 .toggle-group {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .toggle-chip {
-  height: 30px;
-  padding: 0 10px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   background: #ffffff;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
 }
 
 .toggle-chip.active {
@@ -908,24 +821,25 @@ button, input, select {
 .wechat-stage {
   background: var(--bg);
   border: 1px solid var(--border);
-  padding: 20px 16px;
-  max-height: 54vh;
+  border-radius: 8px;
+  padding: 16px 12px;
   overflow-y: auto;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
+  flex: 1;
 }
 
 .wechat-preview {
   background: #ffffff;
   border: 1px solid var(--border);
-  padding: 28px 24px;
+  border-radius: 8px;
+  padding: 22px 18px;
   margin: 0 auto;
   max-width: 725px;
-  transition: max-width 0.18s ease;
 }
 
 .wechat-preview.is-mobile {
   max-width: 375px;
-  padding: 20px 16px;
+  padding: 18px 14px;
 }
 
 .modal-foot-split {
@@ -933,11 +847,13 @@ button, input, select {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  flex-shrink: 0;
 }
 
 .wechat-stats {
-  font-size: var(--step-small);
+  font-family: var(--mono);
+  font-size: 12px;
   color: var(--muted);
 }
 
@@ -945,7 +861,7 @@ button, input, select {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .hidden {
@@ -954,278 +870,142 @@ button, input, select {
 
 .toast {
   position: fixed;
-  right: 24px;
+  left: 50%;
   bottom: 24px;
-  padding: 12px 18px;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
-  border: 1px solid var(--bg);
-  font-size: 14px;
+  font-size: 13px;
   z-index: 60;
   opacity: 0;
   pointer-events: none;
+  white-space: nowrap;
   transition: opacity 0.15s ease;
 }
 
 .toast.visible {
   opacity: 1;
 }
-
-/* Responsive: Tablet & Phone collapse 34% axis to single column */
-@media (max-width: 960px) {
-  .axis-grid {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 16px;
-  }
-
-  .hero-left {
-    padding-top: 0;
-    order: 2;
-  }
-
-  .hero-right {
-    order: 1;
-  }
-
-  .hero-standfirst {
-    max-width: none;
-  }
-
-  .print-banner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .banner-qr-block {
-    padding-left: 0;
-    padding-top: 18px;
-    border-left: none;
-    border-top: 1px solid rgba(236, 235, 231, 0.22);
-  }
-
-  .cta-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 640px) {
-  .nav-row {
-    justify-content: space-between;
-  }
-
-  .issue-select {
-    display: none;
-  }
-
-  .hero-headline {
-    font-size: clamp(34px, 10.5vw, 48px);
-  }
-
-  .print-banner {
-    padding: 18px 16px;
-    gap: 16px;
-  }
-
-  .banner-stats {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .banner-qr-img {
-    width: 78px;
-    height: 78px;
-  }
-
-  .story-row.alt-tone {
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .search-box {
-    width: 100%;
-  }
-
-  .cta-qr-feature {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .btn-inv {
-    width: 100%;
-  }
-}
   </style>
 </head>
 <body>
-  <header class="site-header" id="top">
-    <div class="shell axis-grid">
-      <div>
-        <a class="wordmark" href="index.html">
-          <span class="wordmark-mark" aria-hidden="true">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-              <path d="M2 12l10 5 10-5"></path>
-            </svg>
-          </span>
-          <span>开源技术小栈 · {{ report.title }}</span>
-        </a>
-      </div>
+  <header class="topbar" id="top">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+            <path d="M2 17l10 5 10-5"></path>
+            <path d="M2 12l10 5 10-5"></path>
+          </svg>
+        </span>
+        <span>开源技术小栈</span>
+      </a>
 
-      <div class="nav-row">
-        <nav class="nav-links" aria-label="主导航">
-          <button type="button" class="nav-btn active" data-action="switch-view" data-id="daily">本期早报</button>
-          <button type="button" class="nav-btn" data-action="switch-view" data-id="archives">历史归档</button>
-          <button type="button" class="nav-btn" data-action="open-brief">纯文本</button>
-          <button type="button" class="nav-btn hidden" id="wechatOpenBtn" data-action="open-wechat">公众号排版</button>
-        </nav>
-
-        <div class="nav-tools">
-          {% if archives | length > 1 %}
-          <select class="issue-select" data-action="jump-issue" aria-label="切换往期日报">
-            {% for arch in archives[:30] %}
-            <option value="{{ arch.date_str }}.html" {% if arch.date_str == report.date_str %}selected{% endif %}>{{ arch.date_str }} {{ arch.weekday_cn }}</option>
-            {% endfor %}
-          </select>
-          {% endif %}
-        </div>
+      <div class="topbar-actions">
+        <button type="button" class="top-pill active" data-action="switch-view" data-id="daily">本期</button>
+        <button type="button" class="top-pill" data-action="switch-view" data-id="archives">往期</button>
+        <button type="button" class="top-pill hidden" id="wechatOpenBtn" data-action="open-wechat">排版</button>
+        <button type="button" class="top-pill top-pill-solid" data-action="copy-brief">复制早报</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main class="container">
     <!-- Daily View -->
     <div id="viewDaily">
       <section class="hero">
-        <div class="shell axis-grid">
-          <div class="hero-left fade-in-delayed">
-            <p class="hero-standfirst">每天早上七点半，替你筛掉九成噪音，只留全网 AI 与软件工程最值得读的十件事。</p>
-            <button type="button" class="btn btn-solid" data-action="copy-brief">一键复制今日早报</button>
-            <div class="hero-meta-note">
-              <div>刊期：{{ report.date_str }} {{ report.weekday_cn }}</div>
-              <div>更新：{{ report.generated_at }}</div>
-            </div>
+        <div class="issue-meta">
+          <span class="issue-tag">{{ report.date_str }} · {{ report.weekday_cn }}</span>
+          <span>每日 07:30 更新</span>
+        </div>
+
+        <h1 class="hero-title">全网 AI 与编程热度 Top&nbsp;{{ report.items | length }}</h1>
+
+        <div class="hero-stats">
+          <span>精选 <strong>{{ report.items | length }}</strong> 则</span>
+          <span>·</span>
+          <span>扫描 <strong>{{ report.total_candidates if report.total_candidates else '—' }}</strong> 篇候选</span>
+          <span>·</span>
+          <span>覆盖 <strong id="kpiSources">—</strong> 个信源</span>
+        </div>
+
+        {% if wechat_qr_data_uri %}
+        <div class="qr-banner" aria-label="关注公众号开源技术小栈">
+          <img class="qr-banner-img" src="{{ wechat_qr_data_uri }}" width="74" height="74" alt="微信公众号 开源技术小栈 二维码">
+          <div class="qr-banner-body">
+            <span class="qr-banner-badge">公众号 · 每天 07:30 推送</span>
+            <div class="qr-banner-title">开源技术小栈</div>
+            <div class="qr-banner-desc">长按识别二维码关注，手机里每天 3 分钟看懂 AI 与工程动态</div>
           </div>
+        </div>
+        {% endif %}
+      </section>
 
-          <div class="hero-right">
-            <h1 class="hero-headline">
-              <span class="mask-line"><span>全网 AI 热度</span></span>
-              <span class="mask-line line-2"><span>每日精选十则</span></span>
-            </h1>
-
-            <div class="print-banner fade-in-delayed">
-              <div class="banner-stats">
-                <div>
-                  <div class="stat-num">{{ report.items | length }}</div>
-                  <div class="stat-label">今日精选头条</div>
-                </div>
-                <div>
-                  <div class="stat-num">{{ report.total_candidates if report.total_candidates else '—' }}</div>
-                  <div class="stat-label">扫描原始候选</div>
-                </div>
-                <div>
-                  <div class="stat-num" id="kpiSources">—</div>
-                  <div class="stat-label">覆盖独立信源</div>
-                </div>
-              </div>
-
-              {% if wechat_qr_data_uri %}
-              <div class="banner-qr-block">
-                <img class="banner-qr-img" src="{{ wechat_qr_data_uri }}" width="92" height="92" alt="微信公众号 开源技术小栈 二维码">
-                <div>
-                  <div class="banner-qr-title">开源技术小栈</div>
-                  <div class="banner-qr-desc">微信扫码关注，每天 07:30 准时推送早报</div>
-                </div>
-              </div>
-              {% endif %}
-            </div>
+      <section class="filter-wrap" aria-label="分类与搜索">
+        <div class="tabs-scroll" id="categoryTabs" role="tablist" aria-label="按分类筛选"></div>
+        <div class="search-row">
+          <div class="search-box">
+            <input type="search" class="search-input" id="searchInput" data-action="search" placeholder="搜标题、关键词或信源..." aria-label="搜索今日头条">
+            <button type="button" class="search-clear" id="searchClear" data-action="clear-search" aria-label="清空搜索">×</button>
           </div>
+          {% if archives | length > 1 %}
+          <select class="issue-select" data-action="jump-issue" aria-label="切换期数">
+            {% for arch in archives[:30] %}
+            <option value="{{ arch.date_str }}.html" {% if arch.date_str == report.date_str %}selected{% endif %}>{{ arch.date_str }}</option>
+            {% endfor %}
+          </select>
+          {% endif %}
         </div>
       </section>
 
-      <section class="filter-band" aria-label="筛选与检索">
-        <div class="shell axis-grid">
-          <div class="filter-left-label" id="filterMeta">正在展示全部条目</div>
-          <div class="filter-controls">
-            <div class="tabs-scroll" id="categoryTabs" role="tablist" aria-label="按分类筛选"></div>
-            <div class="search-box">
-              <input type="search" class="search-input" id="searchInput" data-action="search" placeholder="检索标题、摘要或信源..." aria-label="检索今日头条">
-              <button type="button" class="search-clear" id="searchClear" data-action="clear-search" aria-label="清空检索">×</button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section class="story-list" id="newsList" aria-label="今日精选列表"></section>
 
-      <section class="briefing-section" aria-label="今日精选正文">
-        <div class="shell">
-          <div class="section-heading-row axis-grid">
-            <div class="section-kicker">{{ report.date_str }} {{ report.weekday_cn }}</div>
-            <h2 class="section-title">今日深度简报</h2>
-          </div>
-          <div id="newsList"></div>
+      <section class="bottom-cta" aria-label="文末关注与分享">
+        {% if wechat_qr_data_uri %}
+        <img class="bottom-cta-qr" src="{{ wechat_qr_data_uri }}" width="124" height="124" loading="lazy" alt="微信公众号 开源技术小栈 二维码">
+        <h2 class="bottom-cta-title">长按关注「开源技术小栈」</h2>
+        <p class="bottom-cta-desc">专注 AI 前沿与 PHP / Go / Java / Rust 工程实战，设为星标每天 07:30 准时收看。</p>
+        {% else %}
+        <h2 class="bottom-cta-title">觉得有用？转发给技术群友</h2>
+        {% endif %}
+        <div class="bottom-cta-actions">
+          <button type="button" class="btn btn-inv" data-action="copy-brief">一键复制早报文本</button>
+          <button type="button" class="btn btn-inv-ghost" data-action="open-brief">查看纯文本预览</button>
         </div>
       </section>
     </div>
 
     <!-- Archives View -->
-    <section id="viewArchives" class="briefing-section hidden" aria-label="历史归档">
-      <div class="shell">
-        <div class="section-heading-row axis-grid">
-          <div class="section-kicker">全部 {{ archives | length }} 期</div>
-          <h2 class="section-title">往期早报归档</h2>
+    <section id="viewArchives" class="hidden" aria-label="历史归档">
+      <div class="hero">
+        <div class="issue-meta">
+          <span class="issue-tag">ARCHIVES</span>
+          <span>共收录 {{ archives | length }} 期</span>
         </div>
+        <h1 class="hero-title">往期 AI 早报归档</h1>
+      </div>
 
-        <div class="archive-list">
-          {% for arch in archives %}
-          <article class="archive-row axis-grid">
-            <div>
-              <div class="archive-date">{{ arch.date_str }} {{ arch.weekday_cn }}</div>
-              <div class="archive-count">精选 {{ arch.count }} 则</div>
-            </div>
-            <div class="archive-main">
-              <div class="archive-headline">{{ arch.top_headline if arch.top_headline else '—' }}</div>
-              <a class="archive-link" href="{{ arch.date_str }}.html">阅读本期 ↗</a>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
+      <div class="archive-list">
+        {% for arch in archives %}
+        <a class="archive-card" href="{{ arch.date_str }}.html">
+          <div class="archive-top">
+            <span class="archive-date">{{ arch.date_str }} {{ arch.weekday_cn }}</span>
+            <span class="archive-count">Top {{ arch.count }} ↗</span>
+          </div>
+          <div class="archive-headline">{{ arch.top_headline if arch.top_headline else '—' }}</div>
+        </a>
+        {% endfor %}
       </div>
     </section>
+
+    <footer class="site-footer">
+      <div>开源技术小栈 · Tinywan AI Daily · {{ report.generated_at }}</div>
+      <div><a href="#top">回到顶部 ↑</a></div>
+    </footer>
   </main>
-
-  <!-- Full-bleed Inverted Statement CTA & Editorial Footer -->
-  <footer class="inverted-band">
-    <div class="shell">
-      <h2 class="cta-headline">每天七点半，<br>在微信里准时见。</h2>
-
-      <div class="cta-grid">
-        {% if wechat_qr_data_uri %}
-        <div class="cta-qr-feature">
-          <img class="cta-qr-img" src="{{ wechat_qr_data_uri }}" width="132" height="132" loading="lazy" alt="微信公众号 开源技术小栈 二维码">
-          <div class="cta-qr-copy">
-            <h3>扫码关注公众号「开源技术小栈」</h3>
-            <p>专注 AI 前沿动态与 PHP / Go / Java / Rust 硬核工程实践。扫码关注并设为星标，每天早上三分钟掌握全球高信号技术进展。</p>
-          </div>
-        </div>
-        {% else %}
-        <div></div>
-        {% endif %}
-
-        <div>
-          <button type="button" class="btn btn-inv" data-action="copy-brief">复制今日早报发给朋友</button>
-        </div>
-      </div>
-
-      <div class="footer-block">
-        <div class="footer-name">开源技术小栈</div>
-        <div class="footer-meta">
-          <span>Tinywan AI Daily · {{ report.date_str }} · 零外部依赖静态出版</span>
-          <a href="#top">回到顶部 ↑</a>
-        </div>
-      </div>
-    </div>
-  </footer>
 
   <!-- Brief Text Modal -->
   <div class="modal-backdrop hidden" id="briefModal" data-action="close-brief">
@@ -1246,7 +1026,7 @@ button, input, select {
   <div class="modal-backdrop hidden" id="wechatModal" data-action="close-wechat">
     <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
       <div class="modal-head">
-        <h2 class="modal-title" id="wechatModalTitle">微信公众号排版工作台（tinywan-wechat-format 规范）</h2>
+        <h2 class="modal-title" id="wechatModalTitle">微信公众号排版工作台</h2>
         <button type="button" class="modal-close" data-action="close-wechat" aria-label="关闭">×</button>
       </div>
       <div class="wechat-controls">
@@ -1273,8 +1053,8 @@ button, input, select {
         <span class="wechat-stats" id="wechatStats">—</span>
         <div class="modal-foot-actions">
           <button type="button" class="btn" data-action="download-wechat-html">下载 HTML</button>
-          <button type="button" class="btn" data-action="copy-wechat-md">复制 Markdown</button>
-          <button type="button" class="btn btn-solid" data-action="copy-wechat-rich">一键复制富文本（发公众号）</button>
+          <button type="button" class="btn" data-action="copy-wechat-md">复制 MD</button>
+          <button type="button" class="btn btn-solid" data-action="copy-wechat-rich">复制富文本</button>
         </div>
       </div>
     </div>
@@ -1445,7 +1225,7 @@ button, input, select {
       var active = state.category === cat ? " active" : "";
       var count = cat === "全部" ? metrics.totalItems : (metrics.catCounts[cat] || 0);
       return (
-        '<button type="button" class="tab-btn' + active + '" role="tab" aria-selected="' +
+        '<button type="button" class="tab-chip' + active + '" role="tab" aria-selected="' +
         (state.category === cat ? "true" : "false") +
         '" data-action="select-category" data-id="' + escHtml(cat) + '">' +
         escHtml(cat) + '<span class="tab-count">' + count + '</span></button>'
@@ -1453,27 +1233,20 @@ button, input, select {
     }).join("");
   }
 
-  function renderNewsList(filtered, total) {
+  function renderNewsList(filtered) {
     var container = document.getElementById("newsList");
-    var meta = document.getElementById("filterMeta");
-    if (meta) {
-      meta.textContent = "显示 " + filtered.length + " / " + total + " 则简报";
-    }
     if (!container) return;
     if (!filtered.length) {
       container.innerHTML =
-        '<div class="axis-grid empty-state">' +
-          '<div></div>' +
-          '<div>' +
-            '<div style="margin-bottom:14px;">当前筛选条件下没有匹配的资讯</div>' +
-            '<button type="button" class="btn" data-action="reset-filters">重置筛选</button>' +
-          '</div>' +
+        '<div class="empty-state">' +
+          '<div style="margin-bottom:12px;">当前筛选条件下没有匹配的资讯</div>' +
+          '<button type="button" class="btn" data-action="reset-filters">重置筛选</button>' +
         '</div>';
       return;
     }
 
-    container.innerHTML = filtered.map(function (item, idx) {
-      var toneCls = idx % 2 === 1 ? " alt-tone" : "";
+    container.innerHTML = filtered.map(function (item) {
+      var rankStr = item.rank < 10 ? "0" + item.rank : String(item.rank);
       var headlineHtml = item.primary_url
         ? '<a href="' + escHtml(item.primary_url) + '" target="_blank" rel="noopener noreferrer">' + escHtml(item.headline) + '</a>'
         : escHtml(item.headline);
@@ -1486,30 +1259,29 @@ button, input, select {
           '</ul>';
       }
 
-      var linksHtml = "";
+      var footHtml = "";
       if (item.primary_url) {
         var extra = (item.related_urls || []).slice(1, 3).map(function (u, i) {
-          return '<a href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer">参考 ' + (i + 1) + ' ↗</a>';
+          return '<a class="story-link" href="' + escHtml(u) + '" target="_blank" rel="noopener noreferrer">相关报道 ' + (i + 1) + ' ↗</a>';
         }).join("");
-        linksHtml =
-          '<div class="story-links">' +
-            '<a href="' + escHtml(item.primary_url) + '" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>' +
+        footHtml =
+          '<div class="story-foot">' +
+            '<a class="story-link" href="' + escHtml(item.primary_url) + '" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>' +
             extra +
           '</div>';
       }
 
       return (
-        '<article class="story-row axis-grid' + toneCls + '">' +
-          '<aside class="story-aside">' +
+        '<article class="story-card">' +
+          '<div class="story-head-meta">' +
+            '<span class="story-rank">' + rankStr + '</span>' +
             '<span class="story-cat">' + escHtml(item.category || "AI") + '</span>' +
-            (sourcesText ? '<div class="story-sources">信源：' + escHtml(sourcesText) + '</div>' : '') +
-            linksHtml +
-          '</aside>' +
-          '<div class="story-main">' +
-            '<h3 class="story-title">' + headlineHtml + '</h3>' +
-            '<p class="story-summary">' + escHtml(item.summary || "—") + '</p>' +
-            pointsHtml +
+            (sourcesText ? '<span class="story-source">' + escHtml(sourcesText) + '</span>' : '') +
           '</div>' +
+          '<h2 class="story-title">' + headlineHtml + '</h2>' +
+          '<p class="story-summary">' + escHtml(item.summary || "—") + '</p>' +
+          pointsHtml +
+          footHtml +
         '</article>'
       );
     }).join("");
@@ -1774,7 +1546,7 @@ button, input, select {
     if (stats) {
       var plainLen = htmlStr.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length;
       var mins = Math.max(1, Math.round(plainLen / 450));
-      stats.textContent = "约 " + plainLen + " 字 · 预计阅读 " + mins + " 分钟 · 全内联样式";
+      stats.textContent = "约 " + plainLen + " 字 · 预计阅读 " + mins + " 分钟";
     }
   }
 
@@ -1806,7 +1578,7 @@ button, input, select {
     if (briefPreview) briefPreview.textContent = BRIEF_TEXT;
 
     renderTabs(metrics);
-    renderNewsList(filtered, metrics.totalItems);
+    renderNewsList(filtered);
 
     var viewDaily = document.getElementById("viewDaily");
     var viewArchives = document.getElementById("viewArchives");
@@ -1869,7 +1641,7 @@ button, input, select {
       document.execCommand("copy");
       showToast(okMsg);
     } catch (e) {
-      showToast("复制失败，请手动选中文本复制");
+      showToast("复制失败，请手动选中复制");
     }
     document.body.removeChild(ta);
   }
@@ -1890,7 +1662,7 @@ button, input, select {
           "text/plain": new Blob([plain], { type: "text/plain" })
         })
       ]).then(
-        function () { showToast("已复制公众号富文本，直接 Ctrl+V 粘贴到公众号编辑器"); },
+        function () { showToast("已复制公众号富文本，直接 Ctrl+V 粘贴"); },
         function () { fallbackCopyRich(htmlStr); }
       );
       return;
@@ -1912,9 +1684,9 @@ button, input, select {
     sel.addRange(range);
     try {
       document.execCommand("copy");
-      showToast("已复制公众号富文本，直接粘贴到公众号编辑器");
+      showToast("已复制公众号富文本");
     } catch (e) {
-      showToast("富文本复制受限，请改用「复制 Markdown」");
+      showToast("富文本复制受限，请改用复制 MD");
     }
     sel.removeAllRanges();
     document.body.removeChild(div);
@@ -1944,7 +1716,7 @@ button, input, select {
       if (si) si.value = "";
       render();
     } else if (action === "copy-brief") {
-      copyPlainString(BRIEF_TEXT, "已复制早报纯文本，可直接粘贴到群聊");
+      copyPlainString(BRIEF_TEXT, "已复制早报纯文本，可直接发群");
     } else if (action === "open-brief") {
       state.modalOpen = true;
       render();
@@ -1977,7 +1749,7 @@ button, input, select {
     } else if (action === "copy-wechat-rich") {
       copyWechatRich();
     } else if (action === "copy-wechat-md") {
-      copyPlainString(WECHAT_MD, "已复制 Markdown，可直接粘贴进 tinywan-wechat-format");
+      copyPlainString(WECHAT_MD, "已复制 Markdown");
     }
   });
 
