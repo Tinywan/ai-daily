@@ -131,6 +131,12 @@ def render_static_site(
     font_css_path = tpl_path / "_fonts.css"
     font_css = font_css_path.read_text(encoding="utf-8") if font_css_path.exists() else ""
 
+    qr_path = tpl_path / "wechat_qrcode.jpg"
+    wechat_qr_data_uri = ""
+    if qr_path.exists():
+        qr_b64 = base64.b64encode(qr_path.read_bytes()).decode("ascii")
+        wechat_qr_data_uri = f"data:image/jpeg;base64,{qr_b64}"
+
     env = Environment(
         loader=FileSystemLoader(str(tpl_path)),
         autoescape=select_autoescape(["html", "xml"]),
@@ -148,6 +154,7 @@ def render_static_site(
         report=report,
         archives=archives,
         font_css=font_css,
+        wechat_qr_data_uri=wechat_qr_data_uri,
         report_json=report_json,
         archives_json=archives_json,
         brief_text_json=brief_text_json,

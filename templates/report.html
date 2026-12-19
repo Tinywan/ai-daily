@@ -200,6 +200,113 @@ button, input, select {
   margin-bottom: 28px;
 }
 
+.masthead-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.masthead-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-follow-card {
+  flex-shrink: 0;
+  width: 268px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--ground);
+}
+
+.hero-follow-qr {
+  width: 86px;
+  height: 86px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  flex-shrink: 0;
+  display: block;
+}
+
+.hero-follow-info {
+  min-width: 0;
+}
+
+.hero-follow-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--pill-accent-fg);
+  background: var(--pill-accent-bg);
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-bottom: 5px;
+}
+
+.hero-follow-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+
+.hero-follow-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.bottom-follow-card {
+  margin-top: 40px;
+  padding: 24px 28px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--ground);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bottom-follow-text {
+  min-width: 0;
+}
+
+.bottom-follow-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bottom-follow-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.bottom-follow-qr-wrap {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.bottom-follow-qr {
+  width: 108px;
+  height: 108px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  display: block;
+}
+
 .issue-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -221,10 +328,10 @@ button, input, select {
 }
 
 .hero-title {
-  margin: 0 0 16px;
-  font-size: 38px;
+  margin: 0 0 14px;
+  font-size: 32px;
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.025em;
   color: var(--text);
 }
@@ -855,6 +962,21 @@ button, input, select {
     font-size: 26px;
   }
 
+  .masthead-grid {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-follow-card {
+    width: 100%;
+  }
+
+  .bottom-follow-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
   .hero-subtitle {
     font-size: 15px;
   }
@@ -940,18 +1062,33 @@ button, input, select {
     <!-- Daily Editorial View -->
     <section id="viewDaily">
       <div class="masthead">
-        <div class="issue-eyebrow">
-          <span class="issue-dot" aria-hidden="true"></span>
-          <span>ISSUE · {{ report.date_str }} · {{ report.weekday_cn }}</span>
-        </div>
-        <h1 class="hero-title">过去 24 小时，全网 AI 资讯热度 Top {{ report.items | length }}</h1>
-        <p class="hero-subtitle">每日 07:30 自动追踪官方实验室、开源社区与一线科技媒体，经去重聚类与原文核验后精选呈现。</p>
-        <div class="meta-strip">
-          <span class="meta-item">精选头条 <strong class="meta-num">{{ report.items | length }}</strong></span>
-          <span class="meta-item">扫描候选 <strong class="meta-num">{{ report.total_candidates if report.total_candidates else '—' }}</strong></span>
-          <span class="meta-item">独立信源 <strong class="meta-num" id="kpiSources">—</strong></span>
-          <span class="meta-item">已归档 <strong class="meta-num">{{ archives | length }}</strong> 期</span>
-          <span class="meta-item">更新于 {{ report.generated_at }}</span>
+        <div class="masthead-grid">
+          <div class="masthead-main">
+            <div class="issue-eyebrow">
+              <span class="issue-dot" aria-hidden="true"></span>
+              <span>ISSUE · {{ report.date_str }} · {{ report.weekday_cn }}</span>
+            </div>
+            <h1 class="hero-title">过去 24 小时，全网 AI 资讯热度 Top&nbsp;{{ report.items | length }}</h1>
+            <p class="hero-subtitle">每日 07:30 自动追踪官方实验室、开源社区与一线科技媒体，经去重聚类与原文核验后精选呈现。</p>
+            <div class="meta-strip">
+              <span class="meta-item">精选头条 <strong class="meta-num">{{ report.items | length }}</strong></span>
+              <span class="meta-item">扫描候选 <strong class="meta-num">{{ report.total_candidates if report.total_candidates else '—' }}</strong></span>
+              <span class="meta-item">独立信源 <strong class="meta-num" id="kpiSources">—</strong></span>
+              <span class="meta-item">已归档 <strong class="meta-num">{{ archives | length }}</strong> 期</span>
+              <span class="meta-item">更新于 {{ report.generated_at }}</span>
+            </div>
+          </div>
+
+          {% if wechat_qr_data_uri %}
+          <aside class="hero-follow-card" aria-label="关注公众号开源技术小栈">
+            <img class="hero-follow-qr" src="{{ wechat_qr_data_uri }}" alt="微信公众号 开源技术小栈 二维码">
+            <div class="hero-follow-info">
+              <span class="hero-follow-badge">微信公众号</span>
+              <div class="hero-follow-name">开源技术小栈</div>
+              <div class="hero-follow-desc">微信扫码关注，每天 07:30 准时收看 AI 与编程精选早报</div>
+            </div>
+          </aside>
+          {% endif %}
         </div>
       </div>
 
@@ -970,6 +1107,19 @@ button, input, select {
       </div>
 
       <div class="feed-list" id="newsList"></div>
+
+      {% if wechat_qr_data_uri %}
+      <section class="bottom-follow-card" aria-label="文末关注公众号开源技术小栈">
+        <div class="bottom-follow-text">
+          <span class="hero-follow-badge">每日 07:30 准时推送</span>
+          <h2 class="bottom-follow-title">微信扫码关注「开源技术小栈」</h2>
+          <p class="bottom-follow-desc">专注 AI 前沿动态、PHP / Go / Java / Rust 硬核工程实战与开源技术分享。扫码关注并设为星标，每天不错过全球高信号技术早报。</p>
+        </div>
+        <div class="bottom-follow-qr-wrap">
+          <img class="bottom-follow-qr" src="{{ wechat_qr_data_uri }}" alt="微信公众号 开源技术小栈 二维码">
+        </div>
+      </section>
+      {% endif %}
     </section>
 
     <!-- Archives View -->
@@ -1502,7 +1652,7 @@ button, input, select {
       }
       html.push(
         '<p style="font-size:13px;line-height:24px;color:' + t.gray + ';text-align:center;margin:0 0 8px 0;font-family:' + font + ';">' +
-          '觉得有用，欢迎点个「赞」和「在看」，设为星标不错过每天 07:30 的 AI 早报' +
+          '关注公众号 <strong style="color:' + t.primary + ';">开源技术小栈</strong>，点个「赞」和「在看」，每天 07:30 不错过 AI 与编程早报' +
         '</p>'
       );
     }
