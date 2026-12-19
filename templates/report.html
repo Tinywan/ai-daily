@@ -667,6 +667,155 @@ button, input, select {
   }
 }
 
+/* Desktop Sticky Right Rail (hidden on mobile, shown on >= 960px) */
+.desktop-rail {
+  display: none;
+}
+
+.rail-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.rail-card-olive {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  text-align: center;
+}
+
+.rail-qr-img {
+  width: 148px;
+  height: 148px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 6px;
+  margin: 0 auto 14px;
+  display: block;
+}
+
+.rail-title {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rail-card-olive .rail-title {
+  color: var(--bg);
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.rail-desc {
+  margin: 0 0 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(236, 235, 231, 0.84);
+}
+
+.rail-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rail-bar-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.rail-bar-num {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.rail-bar-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.rail-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+.rail-archive-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.rail-archive-link:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rail-archive-link:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --max-w: 1120px;
+  }
+
+  .topbar-inner {
+    height: 60px;
+    padding: 0 28px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .container {
+    padding: 32px 28px 80px;
+  }
+
+  .daily-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 316px;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .hero-title {
+    font-size: 36px;
+  }
+
+  .qr-banner,
+  .bottom-cta {
+    display: none;
+  }
+
+  .desktop-rail {
+    display: block;
+    position: sticky;
+    top: 84px;
+  }
+
+  .story-card {
+    padding: 24px 28px;
+  }
+
+  .story-title {
+    font-size: 21px;
+  }
+}
+
 .modal-head {
   display: flex;
   align-items: center;
@@ -915,7 +1064,8 @@ button, input, select {
 
   <main class="container">
     <!-- Daily View -->
-    <div id="viewDaily">
+    <div id="viewDaily" class="daily-layout">
+      <div class="daily-main">
       <section class="hero">
         <div class="issue-meta">
           <span class="issue-tag">{{ report.date_str }} · {{ report.weekday_cn }}</span>
@@ -976,6 +1126,40 @@ button, input, select {
           <button type="button" class="btn btn-inv-ghost" data-action="open-brief">查看纯文本预览</button>
         </div>
       </section>
+      </div>
+
+      <!-- Desktop Sticky Right Rail -->
+      <aside class="desktop-rail" aria-label="关注公众号与统计">
+        {% if wechat_qr_data_uri %}
+        <div class="rail-card rail-card-olive">
+          <img class="rail-qr-img" src="{{ wechat_qr_data_uri }}" width="148" height="148" alt="微信公众号 开源技术小栈 二维码">
+          <h2 class="rail-title">开源技术小栈</h2>
+          <p class="rail-desc">微信扫码关注公众号，每天 07:30 准时推送 AI 前沿与 PHP / Go / Java / Rust 精选早报。</p>
+          <button type="button" class="btn btn-inv" data-action="copy-brief">一键复制早报发群</button>
+        </div>
+        {% endif %}
+
+        <div class="rail-card">
+          <h2 class="rail-title">今日热点赛道</h2>
+          <div class="rail-bar-list" id="railCategoryBars"></div>
+        </div>
+
+        <div class="rail-card">
+          <h2 class="rail-title">快捷操作</h2>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+            <button type="button" class="btn" data-action="open-brief" style="width:100%;">查看群聊纯文本</button>
+          </div>
+          {% if archives | length > 0 %}
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">最近期数</div>
+          {% for arch in archives[:6] %}
+          <a class="rail-archive-link" href="{{ arch.date_str }}.html">
+            <span>{{ arch.date_str }} {{ arch.weekday_cn }}</span>
+            <span class="rail-bar-num">Top {{ arch.count }}</span>
+          </a>
+          {% endfor %}
+          {% endif %}
+        </div>
+      </aside>
     </div>
 
     <!-- Archives View -->
@@ -1567,6 +1751,30 @@ button, input, select {
     showToast("已导出公众号独立 HTML 文件");
   }
 
+  function renderRailBars(metrics) {
+    var container = document.getElementById("railCategoryBars");
+    if (!container) return;
+    var cats = metrics.categories.slice(1);
+    if (!cats.length) {
+      container.innerHTML = '<div style="font-size:13px;color:var(--muted);">暂无分布数据</div>';
+      return;
+    }
+    var total = metrics.totalItems || 1;
+    container.innerHTML = cats.map(function (cat) {
+      var cnt = metrics.catCounts[cat] || 0;
+      var pct = Math.round((cnt / total) * 100);
+      return (
+        '<div>' +
+          '<div class="rail-bar-head">' +
+            '<span>' + escHtml(cat) + '</span>' +
+            '<span class="rail-bar-num">' + cnt + ' 条 · ' + pct + '%</span>' +
+          '</div>' +
+          '<div class="rail-bar-track"><div class="rail-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '</div>'
+      );
+    }).join("");
+  }
+
   function render() {
     var metrics = computeMetrics();
     var filtered = getFilteredItems();
@@ -1578,6 +1786,7 @@ button, input, select {
     if (briefPreview) briefPreview.textContent = BRIEF_TEXT;
 
     renderTabs(metrics);
+    renderRailBars(metrics);
     renderNewsList(filtered);
 
     var viewDaily = document.getElementById("viewDaily");
