@@ -37,6 +37,39 @@ def format_brief_text(report: DailyReport) -> str:
     return "\n".join(lines)
 
 
+def format_wechat_markdown(report: DailyReport) -> str:
+    """生成符合 tinywan-wechat-format 约定的公众号 Markdown 文稿。"""
+    _, month, day = report.date_str.split("-")
+    date_display = f"{int(month)}月{int(day)}日 {report.weekday_cn}"
+    lines = [
+        f"# {report.title} | {date_display}",
+        "",
+        f"> 过去 24 小时全网 AI 资讯热度 Top {len(report.items)}（扫描 {report.total_candidates} 条候选，经去重聚类与原文核验精选）。",
+        f"> —— {report.title} · {report.date_str}",
+        "",
+    ]
+    for item in report.items:
+        num = f"{item.rank:02d}"
+        lines.append(f"## {num} {item.headline}")
+        lines.append("")
+        if item.sources:
+            lines.append(f"**分类**：{item.category} ｜ **信源**：{' / '.join(item.sources)}")
+            lines.append("")
+        if item.summary:
+            lines.append(item.summary)
+            lines.append("")
+        if item.key_points:
+            for pt in item.key_points:
+                lines.append(f"- {pt}")
+            lines.append("")
+
+    lines.append("---")
+    lines.append("")
+    if report.site_url:
+        lines.append(f"完整在线版（含全部原文外链）：`{report.site_url}`")
+    return "\n".join(lines).strip() + "\n"
+
+
 def render_static_site(
     report: DailyReport,
     archives: list[dict],
@@ -57,9 +90,11 @@ def render_static_site(
     )
 
     brief_text = format_brief_text(report)
+    wechat_md = format_wechat_markdown(report)
     report_json = json.dumps(report.to_dict(), ensure_ascii=False).replace("</", "<\\/")
     archives_json = json.dumps(archives, ensure_ascii=False).replace("</", "<\\/")
     brief_text_json = json.dumps(brief_text, ensure_ascii=False).replace("</", "<\\/")
+    wechat_md_json = json.dumps(wechat_md, ensure_ascii=False).replace("</", "<\\/")
 
     report_tpl = env.get_template("report.html")
     rendered_html = report_tpl.render(
@@ -69,12 +104,17 @@ def render_static_site(
         report_json=report_json,
         archives_json=archives_json,
         brief_text_json=brief_text_json,
+        wechat_md_json=wechat_md_json,
     )
 
     daily_file = out_path / f"{report.date_str}.html"
     daily_file.write_text(rendered_html, encoding="utf-8")
     # 首页直接展示最新一期完整日报（侧栏与标签页内置历史归档视图）
     (out_path / "index.html").write_text(rendered_html, encoding="utf-8")
+
+    # 同步导出符合 tinywan-wechat-format 约定的 Markdown 文稿
+    (out_path / f"{report.date_str}.md").write_text(wechat_md, encoding="utf-8")
+    (out_path / "latest.md").write_text(wechat_md, encoding="utf-8")
 
     (out_path / "latest.json").write_text(
         json.dumps(report.to_dict(), ensure_ascii=False, indent=2),
