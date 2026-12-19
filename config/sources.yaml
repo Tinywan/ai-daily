@@ -2,7 +2,7 @@
 # weight: 信源权重 (1.0 ~ 2.0)，越高在排序时越受重视
 
 rss_feeds:
-  # 官方实验室 & 头部 AI 公司
+  # ========== AI 官方实验室 & 头部公司 ==========
   - name: OpenAI Blog
     url: https://openai.com/news/rss.xml
     category: official
@@ -11,6 +11,10 @@ rss_feeds:
     url: https://deepmind.google/blog/rss.xml
     category: official
     weight: 2.0
+  - name: Qwen Blog (通义千问)
+    url: https://qwenlm.github.io/blog/index.xml
+    category: official
+    weight: 1.9
   - name: Hugging Face Blog
     url: https://huggingface.co/blog/feed.xml
     category: official
@@ -20,7 +24,7 @@ rss_feeds:
     category: official
     weight: 1.5
 
-  # 顶级独立研究者 / 技术博客
+  # ========== 顶级独立研究者 / 中文精选技术博客 ==========
   - name: Simon Willison
     url: https://simonwillison.net/atom/everything/
     category: researcher
@@ -29,8 +33,42 @@ rss_feeds:
     url: https://lilianweng.github.io/index.xml
     category: researcher
     weight: 1.8
+  - name: 阮一峰的网络日志
+    url: https://www.ruanyifeng.com/blog/atom.xml
+    category: media_zh
+    weight: 1.6
 
-  # 科技媒体 AI 频道
+  # ========== 编程语言与后端工程官方源（PHP / Go / Java / Rust） ==========
+  - name: PHP Releases
+    url: https://www.php.net/releases/feed.php
+    category: programming
+    weight: 1.7
+  - name: Laravel News
+    url: https://feed.laravel-news.com/
+    category: programming
+    weight: 1.4
+  - name: Go Official Blog
+    url: https://go.dev/blog/feed.atom
+    category: programming
+    weight: 1.7
+  - name: Rust Official Blog
+    url: https://blog.rust-lang.org/feed.xml
+    category: programming
+    weight: 1.7
+  - name: Inside Java
+    url: https://inside.java/feed.xml
+    category: programming
+    weight: 1.6
+  - name: Spring Blog
+    url: https://spring.io/blog.atom
+    category: programming
+    weight: 1.5
+  - name: Lobsters
+    url: https://lobste.rs/rss
+    category: programming
+    weight: 1.5
+
+  # ========== 国内外科技媒体与社区 ==========
   - name: TechCrunch AI
     url: https://techcrunch.com/category/artificial-intelligence/feed/
     category: media
@@ -43,18 +81,27 @@ rss_feeds:
     url: https://www.technologyreview.com/topic/artificial-intelligence/feed
     category: media
     weight: 1.4
-  - name: Ars Technica AI
+  - name: Ars Technica
     url: https://feeds.arstechnica.com/arstechnica/technology-lab
     category: media
     weight: 1.2
+  - name: 少数派
+    url: https://sspai.com/feed
+    category: media_zh
+    weight: 1.3
+  - name: V2EX
+    url: https://www.v2ex.com/index.xml
+    category: community_zh
+    weight: 1.1
 
-# Hacker News（通过官方 Algolia API 拉取，免费稳定）
+# Hacker News（通过官方 Algolia API 拉取，免费稳定，覆盖 AI + 编程语言/系统工程）
 hacker_news:
   enabled: true
   min_points: 80
-  max_items: 40
+  max_items: 45
   weight: 1.6
   keywords:
+    # AI
     - ai
     - llm
     - gpt
@@ -81,6 +128,25 @@ hacker_news:
     - nvidia
     - cuda
     - mcp
+    # 编程语言与后端工程
+    - php
+    - laravel
+    - golang
+    - rust
+    - java
+    - jvm
+    - spring
+    - python
+    - typescript
+    - compiler
+    - postgres
+    - mysql
+    - sqlite
+    - redis
+    - linux
+    - docker
+    - kubernetes
+    - database
 
 # Reddit 公开 JSON 接口（默认关闭：部分网络环境会返回 403，可按需开启）
 reddit:
@@ -94,11 +160,12 @@ reddit:
     - OpenAI
     - ClaudeAI
 
-# GitHub 近期爆火 AI 开源项目（Search API，无需 Token 也可低频调用）
+# GitHub 近期爆火开源项目（AI + PHP/Go/Java/Rust 生态）
 github_trending:
   enabled: true
   min_stars: 150
-  max_items: 15
+  max_items: 12
   weight: 1.5
   queries:
-    - "llm OR agent OR mcp OR rag OR ai"
+    - "llm OR agent OR mcp OR deepseek OR qwen"
+    - "language:rust OR language:go OR language:php OR language:java"

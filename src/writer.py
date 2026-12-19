@@ -35,7 +35,7 @@ WRITER_SYSTEM_PROMPT = """你是一名顶级中文 AI 科技媒体主编，负�
       "rank": 1,
       "headline": "...",
       "short_title": "...",
-      "category": "大模型|开源|产品|研究|安全|具身智能|算力|行业",
+      "category": "大模型|开源|编程|产品|研究|安全|算力|行业",
       "summary": "...",
       "key_points": ["要点1", "要点2"]
     }
