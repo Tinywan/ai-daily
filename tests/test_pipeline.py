@@ -80,7 +80,7 @@ class TestDailyPipeline(unittest.TestCase):
                 items=report_items,
                 total_fetched=3,
                 total_candidates=2,
-                site_url="https://tinywan.github.io/tinywan-ai-daily-bot/2026-12-19.html",
+                site_url="https://github.tinywan.com/ai-daily/2026-12-19.html",
                 generated_at="2026-12-19 09:30 (UTC+8)",
                 mode=mode,
             )
@@ -90,7 +90,7 @@ class TestDailyPipeline(unittest.TestCase):
 
             brief = format_brief_text(report)
             self.assertIn("🌻 AI 早报 | 12月19日 周六", brief)
-            self.assertIn("完整日报：https://tinywan.github.io/tinywan-ai-daily-bot/2026-12-19.html", brief)
+            self.assertIn("完整日报：https://github.tinywan.com/ai-daily/2026-12-19.html", brief)
 
             daily_html = render_static_site(
                 report=report,

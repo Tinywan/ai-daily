@@ -16,7 +16,7 @@ from src.models import RawItem
 
 logger = logging.getLogger(__name__)
 
-USER_AGENT = "TinywanAIDailyBot/1.0 (+https://github.com/Tinywan/tinywan-ai-daily-bot)"
+USER_AGENT = "TinywanAIDailyBot/1.0 (+https://github.com/Tinywan/ai-daily)"
 TAG_RE = re.compile(r"<[^>]+>")
 WHITESPACE_RE = re.compile(r"\s+")
 

@@ -143,4 +143,4 @@ OpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Co
 > [!TIP]
 > 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。
 
-完整在线版（含全部原文外链）：`https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html`
+完整在线版（含全部原文外链）：`https://github.tinywan.com/ai-daily/2026-12-19.html`
