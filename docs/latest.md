@@ -3,6 +3,21 @@
 > 过去 24 小时全网 AI 资讯热度 Top 10（扫描 33 条候选，经去重聚类与原文核验精选）。
 > —— AI 早报 · 2026-12-19
 
+### 今日速览
+
+1. **OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话**
+2. **Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%**
+3. **Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms**
+4. **Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现**
+5. **Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速**
+6. **FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查**
+7. **美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题**
+8. **EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展**
+9. **开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s**
+10. **OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力**
+
+---
+
 ## 01 OpenAI 发布 GPT-Live-1.2
 
 ==ChatGPT 支持全双工视频对话==
@@ -124,5 +139,8 @@ OpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Co
 - 强调人类须保持对 AI 研究关键决策的控制，降低失控风险
 
 ---
+
+> [!TIP]
+> 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。
 
 完整在线版（含全部原文外链）：`https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html`

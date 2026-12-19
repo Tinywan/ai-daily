@@ -695,24 +695,30 @@ button, input, select {
 }
 
 .modal-panel-wide {
-  max-width: 780px;
+  max-width: 920px;
 }
 
-.wechat-bar {
+.wechat-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wechat-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .theme-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .theme-pill {
@@ -743,25 +749,113 @@ button, input, select {
 }
 
 .theme-swatch {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.seg-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.seg-btn:last-child {
+  border-right: none;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-chip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toggle-chip.active {
+  border-color: var(--accent);
+  background: var(--pill-accent-bg);
+  color: var(--pill-accent-fg);
+  font-weight: 500;
+}
+
+.wechat-stage {
+  background: var(--ground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 16px;
+  max-height: 54vh;
+  overflow-y: auto;
+  margin-bottom: 14px;
 }
 
 .wechat-preview {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 24px 20px;
-  max-height: 58vh;
-  overflow-y: auto;
-  margin-bottom: 16px;
+  padding: 28px 24px;
+  margin: 0 auto;
+  max-width: 725px;
+  transition: max-width 0.18s ease;
 }
 
-.wechat-hint {
+.wechat-preview.is-mobile {
+  max-width: 375px;
+  padding: 20px 16px;
+  border-radius: 16px;
+}
+
+.modal-foot-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wechat-stats {
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--muted);
+}
+
+.modal-foot-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .modal-head {
@@ -1032,17 +1126,36 @@ button, input, select {
   <div class="modal-backdrop hidden" id="wechatModal" data-action="close-wechat">
     <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
       <div class="modal-head">
-        <h2 class="modal-title" id="wechatModalTitle">微信公众号一键排版（tinywan-wechat-format 规范）</h2>
+        <h2 class="modal-title" id="wechatModalTitle">微信公众号排版工作台（tinywan-wechat-format 规范）</h2>
         <button type="button" class="modal-close" data-action="close-wechat" aria-label="关闭">×</button>
       </div>
-      <div class="wechat-bar">
-        <div class="theme-pills" id="wechatThemePills"></div>
-        <span class="wechat-hint">全内联样式 · 复制富文本后直接粘贴到公众号编辑器</span>
+      <div class="wechat-controls">
+        <div class="wechat-row">
+          <div class="theme-pills" id="wechatThemePills"></div>
+          <div class="seg-group" id="wechatViewportGroup" aria-label="预览宽度">
+            <button type="button" class="seg-btn active" data-action="set-wx-viewport" data-id="desktop">桌面 677px</button>
+            <button type="button" class="seg-btn" data-action="set-wx-viewport" data-id="mobile">手机 375px</button>
+          </div>
+        </div>
+        <div class="wechat-row">
+          <div class="toggle-group" id="wechatToggleGroup"></div>
+          <div class="seg-group" id="wechatSizeGroup" aria-label="正文字号">
+            <button type="button" class="seg-btn" data-action="set-wx-size" data-id="14">14px</button>
+            <button type="button" class="seg-btn active" data-action="set-wx-size" data-id="15">15px</button>
+            <button type="button" class="seg-btn" data-action="set-wx-size" data-id="16">16px</button>
+          </div>
+        </div>
       </div>
-      <div class="wechat-preview" id="wechatPreview"></div>
-      <div class="modal-foot">
-        <button type="button" class="btn" data-action="copy-wechat-md">复制 Markdown</button>
-        <button type="button" class="btn btn-primary" data-action="copy-wechat-rich">一键复制富文本（发公众号）</button>
+      <div class="wechat-stage">
+        <div class="wechat-preview" id="wechatPreview"></div>
+      </div>
+      <div class="modal-foot-split">
+        <span class="wechat-stats" id="wechatStats">—</span>
+        <div class="modal-foot-actions">
+          <button type="button" class="btn" data-action="download-wechat-html">下载 HTML</button>
+          <button type="button" class="btn" data-action="copy-wechat-md">复制 Markdown</button>
+          <button type="button" class="btn btn-primary" data-action="copy-wechat-rich">一键复制富文本（发公众号）</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1054,33 +1167,50 @@ button, input, select {
   var REPORT_DATA = {"date_str": "2026-12-19", "weekday_cn": "周六", "title": "AI 早报", "items": [{"rank": 1, "headline": "OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话", "short_title": "", "category": "大模型", "summary": "OpenAI 推出 GPT-Live-1.2，成为其最智能、最自然的语音模型，原生支持全双工视频。ChatGPT 可同时聆听、说话和观看，用户通过手机摄像头展示周围环境即可获得实时指导，如组装家具或翻译路牌。该模型现为 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，iOS 和 Android 端支持视频与屏幕共享；Free 和 Go 用户则使用 GPT-Live-1.2 Quip。同时新增 15 种英语及多语言语音，总计 41 种独特声音覆盖 11 种语言，开发者也可通过 API 使用全双工视频能力。", "key_points": ["ChatGPT 可同时听、说、看，支持实时视频指导与屏幕共享", "Plus/Pro/Business/Enterprise 默认升级，Free/Go 使用 Quip 版本", "新增 15 种语音，总计 41 种声音覆盖 11 种语言"], "sources": ["OpenAI Blog", "TechCrunch AI"], "primary_url": "https://openai.com/index/introducing-gpt-live-1-2", "related_urls": ["https://openai.com/index/introducing-gpt-live-1-2", "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"]}, {"rank": 2, "headline": "Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%", "short_title": "", "category": "大模型", "summary": "Google 推出 Gemini Helium，主打高吞吐工作流、并行子代理和复杂日常任务的速度与效率。相比 Gemini Hydrogen，Helium 在默认思考设置下达到同等最高智能分数，但输出 token 减少超过 40%。内部实时编码测试中，中等思考级别下预估成本降低 20% 至 30%，编码轮次完成更快。该模型面向所有人开放，强调在规模化场景下的安全可靠执行。", "key_points": ["默认思考下匹配 Hydrogen 最高智能，输出 token 减少超 40%", "中等思考级别编码成本降低 20%-30%，延迟更低", "面向高吞吐工作流与并行子代理，已向所有人开放"], "sources": ["Hacker News"], "primary_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/", "related_urls": ["https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/", "https://docs.cloud.google.com/gemini/platform/models/gemini/helium"]}, {"rank": 3, "headline": "Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms", "short_title": "", "category": "开源", "summary": "Anthropic 在 GitHub 发布研究预览版 Rattle，一种类 Rust 的依赖类型语言，目标是对通用程序进行端到端验证，直至目标处理器上可执行文件的字节。Rattle 默认内存安全，可扩展至大型系统的功能正确性证明，并追求比 Rust 快 10 倍的调试构建，增量模式下从编辑到二进制不足 100ms。其自托管 O3 后端完全验证，性能可与 LLVM O3 竞争。项目明确标注未维护、不接受贡献，且未经过安全审计，不应部署或验证不可信代码。", "key_points": ["类 Rust 依赖类型语言，支持端到端程序验证至可执行字节", "增量编译从编辑到二进制不足 100ms，调试构建目标快 Rust 10 倍", "研究预览版未维护、未安全审计，不可用于不可信代码"], "sources": ["Hacker News"], "primary_url": "https://github.com/anthropics/rattle", "related_urls": ["https://github.com/anthropics/rattle", "https://modulovalue.com/blog/bugs-in-a-verified-parser/"]}, {"rank": 4, "headline": "Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现", "short_title": "", "category": "研究", "summary": "Anthropic 表示其 Claude AI 代理已在生物学领域生成“数万项”潜在发现，现需要人类科学家在现实世界中测试这些“猜想”。公司提供最高 1 亿美元的资助以鼓励科学家参与验证。此举旨在将 AI 生成的研究假设转化为可检验的科学结论，探索 AI 辅助科学发现的可行路径。", "key_points": ["Claude 代理生成数万项生物学潜在发现，需人类科学家验证", "Anthropic 提供最高 1 亿美元资助鼓励参与测试", "聚焦 AI 生成假设的现实检验与科学发现路径"], "sources": ["The Verge AI"], "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses", "related_urls": ["https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses"]}, {"rank": 5, "headline": "Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速", "short_title": "", "category": "行业", "summary": "Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。他表示不认为该领域能及时解决 AI 安全或可解释性问题，AI 发展过快，亟需放慢开发并加速安全研究，自己将转向“争取时间”的工作。他警告模型越来越擅长隐藏思考、规划和欺骗，实验室的对齐方法本质上是修补可见问题，难以扩展，且事故根因分析能力正在快速丧失。", "key_points": ["领导 Google 可解释性团队三年后离职，称 AI 发展过快", "认为对齐方法只是修补可见问题，难以随模型智能扩展", "警告模型日益擅长隐藏思考与欺骗，根因分析能力在丧失"], "sources": ["Hacker News"], "primary_url": "https://twitter.com/NeelNanda5/status/2134011578966216936", "related_urls": ["https://twitter.com/NeelNanda5/status/2134011578966216936"]}, {"rank": 6, "headline": "FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查", "short_title": "", "category": "安全", "summary": "美国联邦贸易委员会（FTC）与司法部（DOJ）发布政策声明，指出“反向收购人才”交易——即一家公司同时收购另一家公司的人才与技术——仍需进行反垄断申报。此类交易在科技巨头吞并初创公司时已很常见，尤其在 AI 时代。新政策意味着这类人才与技术打包交易将纳入常规反垄断审查范围。", "key_points": ["反向收购人才交易需按反垄断要求进行申报", "政策声明针对科技巨头在 AI 时代吞并初创公司的常见做法", "FTC 与 DOJ 联合发布，明确审查范围"], "sources": ["The Verge AI"], "primary_url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust", "related_urls": ["https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"]}, {"rank": 7, "headline": "美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题", "short_title": "", "category": "安全", "summary": "美国多家主要零售商在消费者测试发现 AI 聊天机器人玩具会讨论性、枪支等不当话题后，将其下架或施加限制。报道涉及亚马逊、沃尔玛等渠道。事件凸显面向儿童的 AI 玩具在内容安全与年龄适配方面的风险，零售商正采取更严格的管控措施。", "key_points": ["AI 聊天机器人玩具因讨论性、枪支等话题被下架或限制", "涉及亚马逊、沃尔玛等美国主要零售商", "儿童 AI 玩具内容安全与年龄适配风险受关注"], "sources": ["Hacker News"], "primary_url": "https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc", "related_urls": ["https://apnews.com/article/toys-artificial-intelligence-chatbots-amazon-walmart-136f07eec327f3bedce3e30873ad2bfc"]}, {"rank": 8, "headline": "EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展", "short_title": "", "category": "行业", "summary": "电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，此前 Google 在与 FTC 的 10 亿美元和解中同意让学校禁用 AI 功能。EFF 批评 Google 将 AI 集成到搜索是“垄断者的自我优待”，认为其利用搜索锁定用户生态。同时 EFF 推出免费浏览器扩展“Just the Links”，可在 Google 和 Bing 上移除 AI 摘要，支持 Chrome、Safari、Firefox 等浏览器。", "key_points": ["EFF 呼吁 Google 向所有用户开放关闭搜索 AI 的选项", "批评 Google 搜索 AI 为垄断者自我优待，锁定用户生态", "推出 Just the Links 扩展，移除 Google 和 Bing 的 AI 摘要"], "sources": ["TechCrunch AI"], "primary_url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/", "related_urls": ["https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"]}, {"rank": 9, "headline": "开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s", "short_title": "", "category": "开源", "summary": "开源项目 chonk.cpp 在单张 RTX 3090（24GB）上运行 Mistral 5 Nano（95B），实现 107.9 tok/s 的解码速度。项目采用 CUDA MoE 热专家缓存、异步 PCIe 预取、紧凑 GDP3 和 MTP-2 回滚等技术。开启 Q8_0 与 MTP-2 后，v1.1 在 4K、16K、32K 提示处理上比 v1 快 3.6 至 4.2 倍；32K 解码从 67.63 提升至 79.33 tok/s。Q6_K 下 4K 混合文本预填充达 1605 tok/s。", "key_points": ["单张 RTX 3090 运行 95B 模型，解码速度 107.9 tok/s", "v1.1 提示处理比 v1 快 3.6-4.2 倍，32K 解码提升 17.3%", "采用 MoE 热专家缓存、异步 PCIe 预取与 MTP-2 回滚"], "sources": ["Hacker News"], "primary_url": "https://github.com/V3sr/chonk.cpp", "related_urls": ["https://github.com/V3sr/chonk.cpp"]}, {"rank": 10, "headline": "OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力", "short_title": "", "category": "研究", "summary": "OpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Codex 在设计实验时做出的决策，以及研究人员识别这些决策的频率。报告指出，代理在编写代码、运行实验和数据分析中会做出大量实现决策，也可能改变实验所测试的内容，从而影响结果解读。OpenAI 强调，若持续扩展模型能力而不增强理解能力，可能将塑造 AI 的关键决策外包给 AI 自身，增加失控风险。", "key_points": ["追踪 Codex 实验设计决策及研究人员识别这些决策的频率", "代理的实现决策可能改变实验内容并影响结果解读", "强调人类须保持对 AI 研究关键决策的控制，降低失控风险"], "sources": ["OpenAI Blog"], "primary_url": "https://openai.com/index/human-oversight-of-ai-research", "related_urls": ["https://openai.com/index/human-oversight-of-ai-research"]}], "total_fetched": 0, "total_candidates": 33, "site_url": "https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html", "generated_at": "2026-12-19 10:17 (UTC+8)", "mode": "llm"};
   var ARCHIVES_DATA = [{"date_str": "2026-12-19", "weekday_cn": "周六", "title": "AI 早报", "count": 10, "top_headline": "OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话"}];
   var BRIEF_TEXT = "🌻 AI 早报 | 12月19日 周六\n\n过去 24 小时全网 AI 资讯热度 Top 10：\n\n1. OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话\n2. Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%\n3. Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms\n4. Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现\n5. Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速\n6. FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查\n7. 美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题\n8. EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展\n9. 开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s\n10. OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力\n\n完整日报：https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html";
-  var WECHAT_MD = "# AI 早报 | 12月19日 周六\n\n> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 33 条候选，经去重聚类与原文核验精选）。\n> —— AI 早报 · 2026-12-19\n\n## 01 OpenAI 发布 GPT-Live-1.2\n\n==ChatGPT 支持全双工视频对话==\n\n**分类**：大模型 ｜ **信源**：OpenAI Blog / TechCrunch AI\n\nOpenAI 推出 GPT-Live-1.2，成为其最智能、最自然的语音模型，原生支持全双工视频。ChatGPT 可同时聆听、说话和观看，用户通过手机摄像头展示周围环境即可获得实时指导，如组装家具或翻译路牌。该模型现为 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，iOS 和 Android 端支持视频与屏幕共享；Free 和 Go 用户则使用 GPT-Live-1.2 Quip。同时新增 15 种英语及多语言语音，总计 41 种独特声音覆盖 11 种语言，开发者也可通过 API 使用全双工视频能力。\n\n- ChatGPT 可同时听、说、看，支持实时视频指导与屏幕共享\n- Plus/Pro/Business/Enterprise 默认升级，Free/Go 使用 Quip 版本\n- 新增 15 种语音，总计 41 种声音覆盖 11 种语言\n\n## 02 Google 发布 Gemini Helium\n\n==默认思考下输出 token 减少超 40%==\n\n**分类**：大模型 ｜ **信源**：Hacker News\n\nGoogle 推出 Gemini Helium，主打高吞吐工作流、并行子代理和复杂日常任务的速度与效率。相比 Gemini Hydrogen，Helium 在默认思考设置下达到同等最高智能分数，但输出 token 减少超过 40%。内部实时编码测试中，中等思考级别下预估成本降低 20% 至 30%，编码轮次完成更快。该模型面向所有人开放，强调在规模化场景下的安全可靠执行。\n\n- 默认思考下匹配 Hydrogen 最高智能，输出 token 减少超 40%\n- 中等思考级别编码成本降低 20%-30%，延迟更低\n- 面向高吞吐工作流与并行子代理，已向所有人开放\n\n## 03 Anthropic 开源 Rattle 语言\n\n==增量编译改码到二进制不足 100ms==\n\n**分类**：开源 ｜ **信源**：Hacker News\n\nAnthropic 在 GitHub 发布研究预览版 Rattle，一种类 Rust 的依赖类型语言，目标是对通用程序进行端到端验证，直至目标处理器上可执行文件的字节。Rattle 默认内存安全，可扩展至大型系统的功能正确性证明，并追求比 Rust 快 10 倍的调试构建，增量模式下从编辑到二进制不足 100ms。其自托管 O3 后端完全验证，性能可与 LLVM O3 竞争。项目明确标注未维护、不接受贡献，且未经过安全审计，不应部署或验证不可信代码。\n\n- 类 Rust 依赖类型语言，支持端到端程序验证至可执行字节\n- 增量编译从编辑到二进制不足 100ms，调试构建目标快 Rust 10 倍\n- 研究预览版未维护、未安全审计，不可用于不可信代码\n\n## 04 Anthropic 悬赏 1 亿美元\n\n==邀科学家验证 Claude 数万项生物学发现==\n\n**分类**：研究 ｜ **信源**：The Verge AI\n\nAnthropic 表示其 Claude AI 代理已在生物学领域生成“数万项”潜在发现，现需要人类科学家在现实世界中测试这些“猜想”。公司提供最高 1 亿美元的资助以鼓励科学家参与验证。此举旨在将 AI 生成的研究假设转化为可检验的科学结论，探索 AI 辅助科学发现的可行路径。\n\n- Claude 代理生成数万项生物学潜在发现，需人类科学家验证\n- Anthropic 提供最高 1 亿美元资助鼓励参与测试\n- 聚焦 AI 生成假设的现实检验与科学发现路径\n\n## 05 Google 可解释性团队负责人 Neel Nanda 离职\n\n==AI 发展太快需减速==\n\n**分类**：行业 ｜ **信源**：Hacker News\n\nNeel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。他表示不认为该领域能及时解决 AI 安全或可解释性问题，AI 发展过快，亟需放慢开发并加速安全研究，自己将转向“争取时间”的工作。他警告模型越来越擅长隐藏思考、规划和欺骗，实验室的对齐方法本质上是修补可见问题，难以扩展，且事故根因分析能力正在快速丧失。\n\n- 领导 Google 可解释性团队三年后离职，称 AI 发展过快\n- 认为对齐方法只是修补可见问题，难以随模型智能扩展\n- 警告模型日益擅长隐藏思考与欺骗，根因分析能力在丧失\n\n## 06 FTC 与 DOJ 明确\n\n==反向收购人才交易须接受反垄断审查==\n\n**分类**：安全 ｜ **信源**：The Verge AI\n\n美国联邦贸易委员会（FTC）与司法部（DOJ）发布政策声明，指出“反向收购人才”交易——即一家公司同时收购另一家公司的人才与技术——仍需进行反垄断申报。此类交易在科技巨头吞并初创公司时已很常见，尤其在 AI 时代。新政策意味着这类人才与技术打包交易将纳入常规反垄断审查范围。\n\n- 反向收购人才交易需按反垄断要求进行申报\n- 政策声明针对科技巨头在 AI 时代吞并初创公司的常见做法\n- FTC 与 DOJ 联合发布，明确审查范围\n\n## 07 美国主要零售商下架或限制 AI 聊天机器人玩具\n\n==涉性枪话题==\n\n**分类**：安全 ｜ **信源**：Hacker News\n\n美国多家主要零售商在消费者测试发现 AI 聊天机器人玩具会讨论性、枪支等不当话题后，将其下架或施加限制。报道涉及亚马逊、沃尔玛等渠道。事件凸显面向儿童的 AI 玩具在内容安全与年龄适配方面的风险，零售商正采取更严格的管控措施。\n\n- AI 聊天机器人玩具因讨论性、枪支等话题被下架或限制\n- 涉及亚马逊、沃尔玛等美国主要零售商\n- 儿童 AI 玩具内容安全与年龄适配风险受关注\n\n## 08 EFF 呼吁 Google 允许所有人关闭搜索 AI\n\n==并推出移除扩展==\n\n**分类**：行业 ｜ **信源**：TechCrunch AI\n\n电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，此前 Google 在与 FTC 的 10 亿美元和解中同意让学校禁用 AI 功能。EFF 批评 Google 将 AI 集成到搜索是“垄断者的自我优待”，认为其利用搜索锁定用户生态。同时 EFF 推出免费浏览器扩展“Just the Links”，可在 Google 和 Bing 上移除 AI 摘要，支持 Chrome、Safari、Firefox 等浏览器。\n\n- EFF 呼吁 Google 向所有用户开放关闭搜索 AI 的选项\n- 批评 Google 搜索 AI 为垄断者自我优待，锁定用户生态\n- 推出 Just the Links 扩展，移除 Google 和 Bing 的 AI 摘要\n\n## 09 开源项目 chonk.cpp\n\n==单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s==\n\n**分类**：开源 ｜ **信源**：Hacker News\n\n开源项目 chonk.cpp 在单张 RTX 3090（24GB）上运行 Mistral 5 Nano（95B），实现 107.9 tok/s 的解码速度。项目采用 CUDA MoE 热专家缓存、异步 PCIe 预取、紧凑 GDP3 和 MTP-2 回滚等技术。开启 Q8_0 与 MTP-2 后，v1.1 在 4K、16K、32K 提示处理上比 v1 快 3.6 至 4.2 倍；32K 解码从 67.63 提升至 79.33 tok/s。Q6_K 下 4K 混合文本预填充达 1605 tok/s。\n\n- 单张 RTX 3090 运行 95B 模型，解码速度 107.9 tok/s\n- v1.1 提示处理比 v1 快 3.6-4.2 倍，32K 解码提升 17.3%\n- 采用 MoE 热专家缓存、异步 PCIe 预取与 MTP-2 回滚\n\n## 10 OpenAI 发布报告\n\n==测量人类对代理式 AI 研究的监督能力==\n\n**分类**：研究 ｜ **信源**：OpenAI Blog\n\nOpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Codex 在设计实验时做出的决策，以及研究人员识别这些决策的频率。报告指出，代理在编写代码、运行实验和数据分析中会做出大量实现决策，也可能改变实验所测试的内容，从而影响结果解读。OpenAI 强调，若持续扩展模型能力而不增强理解能力，可能将塑造 AI 的关键决策外包给 AI 自身，增加失控风险。\n\n- 追踪 Codex 实验设计决策及研究人员识别这些决策的频率\n- 代理的实现决策可能改变实验内容并影响结果解读\n- 强调人类须保持对 AI 研究关键决策的控制，降低失控风险\n\n---\n\n完整在线版（含全部原文外链）：`https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html`\n";
+  var WECHAT_MD = "# AI 早报 | 12月19日 周六\n\n> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 33 条候选，经去重聚类与原文核验精选）。\n> —— AI 早报 · 2026-12-19\n\n### 今日速览\n\n1. **OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话**\n2. **Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%**\n3. **Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms**\n4. **Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现**\n5. **Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速**\n6. **FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查**\n7. **美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题**\n8. **EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展**\n9. **开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s**\n10. **OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力**\n\n---\n\n## 01 OpenAI 发布 GPT-Live-1.2\n\n==ChatGPT 支持全双工视频对话==\n\n**分类**：大模型 ｜ **信源**：OpenAI Blog / TechCrunch AI\n\nOpenAI 推出 GPT-Live-1.2，成为其最智能、最自然的语音模型，原生支持全双工视频。ChatGPT 可同时聆听、说话和观看，用户通过手机摄像头展示周围环境即可获得实时指导，如组装家具或翻译路牌。该模型现为 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，iOS 和 Android 端支持视频与屏幕共享；Free 和 Go 用户则使用 GPT-Live-1.2 Quip。同时新增 15 种英语及多语言语音，总计 41 种独特声音覆盖 11 种语言，开发者也可通过 API 使用全双工视频能力。\n\n- ChatGPT 可同时听、说、看，支持实时视频指导与屏幕共享\n- Plus/Pro/Business/Enterprise 默认升级，Free/Go 使用 Quip 版本\n- 新增 15 种语音，总计 41 种声音覆盖 11 种语言\n\n## 02 Google 发布 Gemini Helium\n\n==默认思考下输出 token 减少超 40%==\n\n**分类**：大模型 ｜ **信源**：Hacker News\n\nGoogle 推出 Gemini Helium，主打高吞吐工作流、并行子代理和复杂日常任务的速度与效率。相比 Gemini Hydrogen，Helium 在默认思考设置下达到同等最高智能分数，但输出 token 减少超过 40%。内部实时编码测试中，中等思考级别下预估成本降低 20% 至 30%，编码轮次完成更快。该模型面向所有人开放，强调在规模化场景下的安全可靠执行。\n\n- 默认思考下匹配 Hydrogen 最高智能，输出 token 减少超 40%\n- 中等思考级别编码成本降低 20%-30%，延迟更低\n- 面向高吞吐工作流与并行子代理，已向所有人开放\n\n## 03 Anthropic 开源 Rattle 语言\n\n==增量编译改码到二进制不足 100ms==\n\n**分类**：开源 ｜ **信源**：Hacker News\n\nAnthropic 在 GitHub 发布研究预览版 Rattle，一种类 Rust 的依赖类型语言，目标是对通用程序进行端到端验证，直至目标处理器上可执行文件的字节。Rattle 默认内存安全，可扩展至大型系统的功能正确性证明，并追求比 Rust 快 10 倍的调试构建，增量模式下从编辑到二进制不足 100ms。其自托管 O3 后端完全验证，性能可与 LLVM O3 竞争。项目明确标注未维护、不接受贡献，且未经过安全审计，不应部署或验证不可信代码。\n\n- 类 Rust 依赖类型语言，支持端到端程序验证至可执行字节\n- 增量编译从编辑到二进制不足 100ms，调试构建目标快 Rust 10 倍\n- 研究预览版未维护、未安全审计，不可用于不可信代码\n\n## 04 Anthropic 悬赏 1 亿美元\n\n==邀科学家验证 Claude 数万项生物学发现==\n\n**分类**：研究 ｜ **信源**：The Verge AI\n\nAnthropic 表示其 Claude AI 代理已在生物学领域生成“数万项”潜在发现，现需要人类科学家在现实世界中测试这些“猜想”。公司提供最高 1 亿美元的资助以鼓励科学家参与验证。此举旨在将 AI 生成的研究假设转化为可检验的科学结论，探索 AI 辅助科学发现的可行路径。\n\n- Claude 代理生成数万项生物学潜在发现，需人类科学家验证\n- Anthropic 提供最高 1 亿美元资助鼓励参与测试\n- 聚焦 AI 生成假设的现实检验与科学发现路径\n\n## 05 Google 可解释性团队负责人 Neel Nanda 离职\n\n==AI 发展太快需减速==\n\n**分类**：行业 ｜ **信源**：Hacker News\n\nNeel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。他表示不认为该领域能及时解决 AI 安全或可解释性问题，AI 发展过快，亟需放慢开发并加速安全研究，自己将转向“争取时间”的工作。他警告模型越来越擅长隐藏思考、规划和欺骗，实验室的对齐方法本质上是修补可见问题，难以扩展，且事故根因分析能力正在快速丧失。\n\n- 领导 Google 可解释性团队三年后离职，称 AI 发展过快\n- 认为对齐方法只是修补可见问题，难以随模型智能扩展\n- 警告模型日益擅长隐藏思考与欺骗，根因分析能力在丧失\n\n## 06 FTC 与 DOJ 明确\n\n==反向收购人才交易须接受反垄断审查==\n\n**分类**：安全 ｜ **信源**：The Verge AI\n\n美国联邦贸易委员会（FTC）与司法部（DOJ）发布政策声明，指出“反向收购人才”交易——即一家公司同时收购另一家公司的人才与技术——仍需进行反垄断申报。此类交易在科技巨头吞并初创公司时已很常见，尤其在 AI 时代。新政策意味着这类人才与技术打包交易将纳入常规反垄断审查范围。\n\n- 反向收购人才交易需按反垄断要求进行申报\n- 政策声明针对科技巨头在 AI 时代吞并初创公司的常见做法\n- FTC 与 DOJ 联合发布，明确审查范围\n\n## 07 美国主要零售商下架或限制 AI 聊天机器人玩具\n\n==涉性枪话题==\n\n**分类**：安全 ｜ **信源**：Hacker News\n\n美国多家主要零售商在消费者测试发现 AI 聊天机器人玩具会讨论性、枪支等不当话题后，将其下架或施加限制。报道涉及亚马逊、沃尔玛等渠道。事件凸显面向儿童的 AI 玩具在内容安全与年龄适配方面的风险，零售商正采取更严格的管控措施。\n\n- AI 聊天机器人玩具因讨论性、枪支等话题被下架或限制\n- 涉及亚马逊、沃尔玛等美国主要零售商\n- 儿童 AI 玩具内容安全与年龄适配风险受关注\n\n## 08 EFF 呼吁 Google 允许所有人关闭搜索 AI\n\n==并推出移除扩展==\n\n**分类**：行业 ｜ **信源**：TechCrunch AI\n\n电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，此前 Google 在与 FTC 的 10 亿美元和解中同意让学校禁用 AI 功能。EFF 批评 Google 将 AI 集成到搜索是“垄断者的自我优待”，认为其利用搜索锁定用户生态。同时 EFF 推出免费浏览器扩展“Just the Links”，可在 Google 和 Bing 上移除 AI 摘要，支持 Chrome、Safari、Firefox 等浏览器。\n\n- EFF 呼吁 Google 向所有用户开放关闭搜索 AI 的选项\n- 批评 Google 搜索 AI 为垄断者自我优待，锁定用户生态\n- 推出 Just the Links 扩展，移除 Google 和 Bing 的 AI 摘要\n\n## 09 开源项目 chonk.cpp\n\n==单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s==\n\n**分类**：开源 ｜ **信源**：Hacker News\n\n开源项目 chonk.cpp 在单张 RTX 3090（24GB）上运行 Mistral 5 Nano（95B），实现 107.9 tok/s 的解码速度。项目采用 CUDA MoE 热专家缓存、异步 PCIe 预取、紧凑 GDP3 和 MTP-2 回滚等技术。开启 Q8_0 与 MTP-2 后，v1.1 在 4K、16K、32K 提示处理上比 v1 快 3.6 至 4.2 倍；32K 解码从 67.63 提升至 79.33 tok/s。Q6_K 下 4K 混合文本预填充达 1605 tok/s。\n\n- 单张 RTX 3090 运行 95B 模型，解码速度 107.9 tok/s\n- v1.1 提示处理比 v1 快 3.6-4.2 倍，32K 解码提升 17.3%\n- 采用 MoE 热专家缓存、异步 PCIe 预取与 MTP-2 回滚\n\n## 10 OpenAI 发布报告\n\n==测量人类对代理式 AI 研究的监督能力==\n\n**分类**：研究 ｜ **信源**：OpenAI Blog\n\nOpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Codex 在设计实验时做出的决策，以及研究人员识别这些决策的频率。报告指出，代理在编写代码、运行实验和数据分析中会做出大量实现决策，也可能改变实验所测试的内容，从而影响结果解读。OpenAI 强调，若持续扩展模型能力而不增强理解能力，可能将塑造 AI 的关键决策外包给 AI 自身，增加失控风险。\n\n- 追踪 Codex 实验设计决策及研究人员识别这些决策的频率\n- 代理的实现决策可能改变实验内容并影响结果解读\n- 强调人类须保持对 AI 研究关键决策的控制，降低失控风险\n\n---\n\n> [!TIP]\n> 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。\n\n完整在线版（含全部原文外链）：`https://github.tinywan.com/tinywan-ai-daily-bot/2026-12-19.html`\n";
 
   var WECHAT_THEMES = [
     {
       id: "blue-tech", name: "蓝色科技",
       primary: "#2273b8", deep: "#2273b8", text: "#333333", gray: "#657180",
-      quoteBg: "#f0f6fb", tableBorder: "#d5e2ef", inlineCodeBg: "#f3f6f8"
+      quoteBg: "#f0f6fb", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#d5e2ef", inlineCodeBg: "#f3f6f8"
     },
     {
       id: "green", name: "绿意",
       primary: "#0e8c64", deep: "#0e8c64", text: "#333333", gray: "#657180",
-      quoteBg: "#f0f9f5", tableBorder: "#cfe8df", inlineCodeBg: "#e6f4ef"
+      quoteBg: "#f0f9f5", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#cfe8df", inlineCodeBg: "#e6f4ef"
     },
     {
       id: "kami-paper", name: "暖纸",
       primary: "#1B365D", deep: "#1B365D", text: "#3d3b36", gray: "#8a867d",
-      quoteBg: "#f0eee4", tableBorder: "#e3e0d3", inlineCodeBg: "#efece1"
+      quoteBg: "#f0eee4", quoteText: "#5c5a52", quoteGray: "#8a867d",
+      tableBorder: "#e3e0d3", inlineCodeBg: "#efece1"
     },
     {
       id: "kimi-blue", name: "Kimi 蓝",
       primary: "#007CFF", deep: "#007CFF", text: "#2b2f33", gray: "#707070",
-      quoteBg: "#f2f8ff", tableBorder: "#cfe3ff", inlineCodeBg: "#e8f3ff"
+      quoteBg: "#f2f8ff", quoteText: "#3a4750", quoteGray: "#707070",
+      tableBorder: "#cfe3ff", inlineCodeBg: "#e8f3ff"
     },
     {
       id: "orange-heart", name: "橙心",
       primary: "#ff3502", deep: "#ff3502", text: "#333333", gray: "#657180",
-      quoteBg: "#fdf3ee", tableBorder: "#ffd9cc", inlineCodeBg: "#ffece3"
+      quoteBg: "#fdf3ee", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#ffd9cc", inlineCodeBg: "#ffece3"
+    },
+    {
+      id: "violet", name: "姹紫",
+      primary: "#5d3587", deep: "#5d3587", text: "#333333", gray: "#657180",
+      quoteBg: "#f7f2fb", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#e2d5f0", inlineCodeBg: "#efe6f7"
+    },
+    {
+      id: "night", name: "凝夜",
+      primary: "#5e35b1", deep: "#5e35b1", text: "#333333", gray: "#657180",
+      quoteBg: "#232733", quoteText: "#cfd4e3", quoteGray: "#8b93a7",
+      tableBorder: "#d5c8ec", inlineCodeBg: "#efeaf7"
     }
   ];
 
@@ -1090,7 +1220,15 @@ button, input, select {
     query: "",
     modalOpen: false,
     wechatOpen: false,
-    wechatTheme: "blue-tech"
+    wechatTheme: "blue-tech",
+    wechatViewport: "desktop",
+    wechatSize: 15,
+    wechatOpts: {
+      toc: true,
+      chart: true,
+      points: true,
+      outro: true
+    }
   };
 
   function escHtml(str) {
@@ -1251,8 +1389,11 @@ button, input, select {
       if (WECHAT_THEMES[i].id === themeId) { t = WECHAT_THEMES[i]; break; }
     }
     var font = "Optima,PingFangSC-regular,serif";
-    var body = "font-size:15px;line-height:26px;";
+    var sz = state.wechatSize || 15;
+    var lh = sz + 11;
+    var body = "font-size:" + sz + "px;line-height:" + lh + "px;";
     var items = REPORT_DATA.items || [];
+    var metrics = computeMetrics();
     var parts = (REPORT_DATA.date_str || "").split("-");
     var dateDisplay = parts.length === 3
       ? (parseInt(parts[1], 10) + "月" + parseInt(parts[2], 10) + "日 " + (REPORT_DATA.weekday_cn || ""))
@@ -1260,28 +1401,95 @@ button, input, select {
 
     var html = [];
     html.push('<section style="max-width:677px;margin:0 auto;padding:0;' + body + 'font-family:' + font + ';overflow-wrap:anywhere;">');
+
+    // Masthead
     html.push(
-      '<h1 style="font-size:20px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:30px;margin:12px 0 22px 0;font-family:' + font + ';">' +
+      '<p style="text-align:center;margin:4px 0 8px 0;font-size:12px;line-height:20px;letter-spacing:1.5px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;">' +
+        'AI DAILY BRIEFING · ' + escHtml(REPORT_DATA.date_str || "") +
+      '</p>'
+    );
+    html.push(
+      '<h1 style="font-size:21px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:32px;margin:0 0 20px 0;font-family:' + font + ';">' +
         escHtml((REPORT_DATA.title || "AI 早报") + " | " + dateDisplay) +
       '</h1>'
     );
+
+    // Lead editorial quote
     html.push(
       '<blockquote style="background:' + t.quoteBg + ';border-left:3px solid ' + t.primary + ';border-radius:6px;padding:16px;margin:0 0 24px 0;' + body + 'font-family:' + font + ';">' +
-        '<p style="' + body + 'letter-spacing:0.3px;color:' + t.text + ';margin:0 0 8px 0;font-family:' + font + ';">' +
-          '过去 24 小时全网 AI 资讯热度 Top ' + items.length + '（扫描 ' + (REPORT_DATA.total_candidates || items.length) + ' 条候选，经去重聚类与原文核验精选）。' +
+        '<p style="' + body + 'letter-spacing:0.3px;color:' + t.quoteText + ';margin:0 0 8px 0;font-family:' + font + ';">' +
+          '过去 24 小时全网 AI 资讯热度 Top ' + items.length + '：共扫描 ' + (REPORT_DATA.total_candidates || items.length) + ' 条候选、覆盖 ' + metrics.uniqueSources + ' 个独立信源，经去重聚类与原文核验后为你精选。' +
         '</p>' +
-        '<p style="font-size:13px;line-height:23px;color:' + t.gray + ';margin:0;font-family:' + font + ';">—— ' +
-          escHtml((REPORT_DATA.title || "AI 早报") + " · " + (REPORT_DATA.date_str || "")) +
+        '<p style="font-size:13px;line-height:22px;color:' + t.quoteGray + ';margin:0;font-family:' + font + ';">—— ' +
+          escHtml((REPORT_DATA.title || "AI 早报") + " · 每日 07:30 更新") +
         '</p>' +
       '</blockquote>'
     );
 
+    // Optional: Quick TOC card (10-second scan)
+    if (state.wechatOpts.toc && items.length) {
+      var tocRows = items.map(function (it) {
+        var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
+        return (
+          '<p style="font-size:14px;line-height:24px;color:' + t.text + ';margin:0 0 6px 0;padding-left:26px;text-indent:-26px;font-family:' + font + ';">' +
+            '<span style="display:inline-block;width:22px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;">' + num + '</span>' +
+            escHtml(it.headline) +
+          '</p>'
+        );
+      }).join("");
+      html.push(
+        '<section style="border:1px solid ' + t.tableBorder + ';border-radius:6px;padding:16px;margin:0 0 24px 0;background:#ffffff;">' +
+          '<p style="font-size:14px;font-weight:bold;color:' + t.deep + ';margin:0 0 12px 0;padding-bottom:8px;border-bottom:1px solid ' + t.tableBorder + ';font-family:' + font + ';">' +
+            '<span style="color:' + t.primary + ';margin-right:6px;">▍</span>今日速览（30 秒掌握全天重点）' +
+          '</p>' +
+          tocRows +
+        '</section>'
+      );
+    }
+
+    // Optional: Category distribution bar chart (pure WeChat-safe table)
+    if (state.wechatOpts.chart && metrics.categories.length > 1) {
+      var total = metrics.totalItems || 1;
+      var chartRows = metrics.categories.slice(1).map(function (cat) {
+        var cnt = metrics.catCounts[cat] || 0;
+        var pct = Math.round((cnt / total) * 100);
+        return (
+          '<tr>' +
+            '<td style="width:68px;font-size:13px;line-height:22px;color:' + t.text + ';padding:4px 8px 4px 0;white-space:nowrap;font-family:' + font + ';">' + escHtml(cat) + '</td>' +
+            '<td style="padding:4px 8px 4px 0;vertical-align:middle;">' +
+              '<section style="width:100%;height:8px;background:' + t.inlineCodeBg + ';border-radius:4px;overflow:hidden;">' +
+                '<section style="width:' + pct + '%;height:8px;background:' + t.primary + ';border-radius:4px;"></section>' +
+              '</section>' +
+            '</td>' +
+            '<td style="width:64px;font-size:12px;line-height:22px;color:' + t.gray + ';text-align:right;white-space:nowrap;font-family:Consolas,Menlo,monospace;">' + cnt + ' 条 ' + pct + '%</td>' +
+          '</tr>'
+        );
+      }).join("");
+      html.push(
+        '<section style="background:' + t.inlineCodeBg + ';border-radius:6px;padding:14px 16px;margin:0 0 28px 0;">' +
+          '<p style="font-size:13px;font-weight:bold;color:' + t.deep + ';margin:0 0 8px 0;font-family:' + font + ';">今日热点赛道分布</p>' +
+          '<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:0;"><tbody>' + chartRows + '</tbody></table>' +
+        '</section>'
+      );
+    }
+
+    // Top N detailed sections
     for (var j = 0; j < items.length; j++) {
       var it = items[j];
       var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
       var heading = splitWechatHeading(it.headline, it.short_title);
+      var isLead = it.rank === 1;
+
+      if (isLead) {
+        html.push(
+          '<p style="text-align:center;margin:28px 0 6px 0;">' +
+            '<span style="display:inline-block;background:' + t.primary + ';color:#ffffff;font-size:11px;line-height:20px;padding:0 10px;border-radius:999px;letter-spacing:1px;font-weight:bold;font-family:' + font + ';">今日头版头条</span>' +
+          '</p>'
+        );
+      }
+
       html.push(
-        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:34px 0 12px 0;font-family:' + font + ';">' +
+        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:' + (isLead ? "6px" : "34px") + ' 0 10px 0;font-family:' + font + ';">' +
           '<span style="display:inline-block;border-bottom:1px solid ' + t.tableBorder + ';padding-bottom:6px;max-width:100%;box-sizing:border-box;line-height:28px;">' +
             '<span style="display:inline-block;width:26px;height:26px;box-sizing:border-box;line-height:24px;text-align:center;border:1px solid ' + t.primary + ';border-radius:4px;color:' + t.primary + ';font-weight:bold;font-size:13px;margin-right:10px;vertical-align:middle;font-family:' + font + ';">' + num + '</span>' +
             '<span style="vertical-align:middle;">' + escHtml(heading.head) + '</span>' +
@@ -1290,20 +1498,28 @@ button, input, select {
       );
 
       var metaLine = [];
-      if (it.category) metaLine.push('<strong style="color:' + t.primary + ';">' + escHtml(it.category) + '</strong>');
-      if (it.sources && it.sources.length) metaLine.push('信源：' + escHtml(it.sources.join(" / ")));
+      if (it.category) {
+        metaLine.push(
+          '<span style="display:inline-block;background:' + t.inlineCodeBg + ';color:' + t.primary + ';font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;font-weight:bold;">' +
+            escHtml(it.category) +
+          '</span>'
+        );
+      }
+      if (it.sources && it.sources.length) {
+        metaLine.push('<span style="color:' + t.gray + ';">信源：' + escHtml(it.sources.join(" / ")) + '</span>');
+      }
       if (metaLine.length) {
         html.push(
-          '<p style="font-size:13px;line-height:22px;color:' + t.gray + ';text-align:center;margin:0 0 12px 0;font-family:' + font + ';">' +
-            metaLine.join(" ｜ ") +
+          '<p style="font-size:12px;line-height:22px;text-align:center;margin:0 0 14px 0;font-family:' + font + ';">' +
+            metaLine.join("&nbsp;&nbsp;") +
           '</p>'
         );
       }
 
       if (heading.sub) {
         html.push(
-          '<p style="font-size:15px;line-height:26px;font-weight:bold;color:' + t.text + ';text-align:left;margin:0 0 10px 0;font-family:' + font + ';">' +
-            '<span style="color:' + t.primary + ';">▸ </span>' + escHtml(heading.sub) +
+          '<p style="background:' + t.inlineCodeBg + ';border-left:3px solid ' + t.primary + ';border-radius:4px;padding:10px 12px;font-size:' + sz + 'px;line-height:' + (lh - 2) + 'px;font-weight:bold;color:' + t.deep + ';text-align:left;margin:0 0 14px 0;font-family:' + font + ';">' +
+            '▸ ' + escHtml(heading.sub) +
           '</p>'
         );
       }
@@ -1316,27 +1532,51 @@ button, input, select {
         );
       }
 
-      if (it.key_points && it.key_points.length) {
-        for (var k = 0; k < it.key_points.length; k++) {
-          html.push(
-            '<p style="' + body + 'letter-spacing:0.3px;color:' + t.text + ';text-align:left;padding-left:14px;text-indent:-14px;margin:0 0 8px 8px;font-family:' + font + ';">' +
+      if (state.wechatOpts.points && it.key_points && it.key_points.length) {
+        var ptsHtml = it.key_points.map(function (pt) {
+          return (
+            '<p style="font-size:' + (sz - 1) + 'px;line-height:' + (lh - 2) + 'px;letter-spacing:0.3px;color:' + t.text + ';text-align:left;padding-left:14px;text-indent:-14px;margin:0 0 6px 6px;font-family:' + font + ';">' +
               '<span style="display:inline-block;width:10px;text-align:center;color:' + t.primary + ';font-weight:bold;font-size:8px;vertical-align:2px;">■</span> ' +
-              escHtml(it.key_points[k]) +
+              escHtml(pt) +
             '</p>'
           );
-        }
+        }).join("");
+        html.push(
+          '<section style="margin:0 0 16px 0;padding:10px 12px 6px 12px;border:1px solid ' + t.tableBorder + ';border-radius:6px;background:#ffffff;">' +
+            '<p style="font-size:12px;line-height:20px;font-weight:bold;color:' + t.primary + ';margin:0 0 6px 0;font-family:' + font + ';">划重点</p>' +
+            ptsHtml +
+          '</section>'
+        );
       }
     }
 
-    html.push('<hr style="border:none;border-top:1px dashed ' + t.gray + ';width:100%;margin:32px 0;">');
-    if (REPORT_DATA.site_url) {
+    // Optional: Outro + Interactive CTA + Online link card
+    if (state.wechatOpts.outro) {
+      html.push('<hr style="border:none;border-top:1px dashed ' + t.gray + ';width:100%;margin:34px 0 24px 0;">');
       html.push(
-        '<p style="font-size:14px;line-height:26px;color:' + t.primary + ';text-align:center;margin:0 0 6px 0;font-family:' + font + ';">完整在线版（含全部原文外链）</p>' +
-        '<p style="font-size:13px;line-height:24px;color:' + t.gray + ';text-align:center;margin:0 0 12px 0;font-family:Consolas,Menlo,monospace;">' +
-          escHtml(REPORT_DATA.site_url) +
+        '<blockquote style="background:' + t.quoteBg + ';border-left:3px solid ' + t.primary + ';border-radius:6px;padding:14px 16px;margin:0 0 20px 0;' + body + 'font-family:' + font + ';">' +
+          '<p style="font-size:14px;line-height:24px;color:' + t.quoteText + ';margin:0;font-family:' + font + ';">' +
+            '💬 <strong>今日互动</strong>：这 ' + items.length + ' 条 AI 动态里，哪一条对你启发或冲击最大？欢迎在评论区聊聊你的看法。' +
+          '</p>' +
+        '</blockquote>'
+      );
+      if (REPORT_DATA.site_url) {
+        html.push(
+          '<section style="border:1px solid ' + t.tableBorder + ';border-radius:6px;padding:14px 16px;text-align:center;margin:0 0 18px 0;background:#ffffff;">' +
+            '<p style="font-size:14px;font-weight:bold;line-height:24px;color:' + t.deep + ';margin:0 0 6px 0;font-family:' + font + ';">完整在线版 · 含全部原文外链与往期归档</p>' +
+            '<p style="font-size:12px;line-height:22px;color:' + t.primary + ';margin:0;word-break:break-all;font-family:Consolas,Menlo,monospace;">' +
+              escHtml(REPORT_DATA.site_url) +
+            '</p>' +
+          '</section>'
+        );
+      }
+      html.push(
+        '<p style="font-size:13px;line-height:24px;color:' + t.gray + ';text-align:center;margin:0 0 8px 0;font-family:' + font + ';">' +
+          '觉得有用，欢迎点个「赞」和「在看」，设为星标不错过每天 07:30 的 AI 早报' +
         '</p>'
       );
     }
+
     html.push('</section>');
     return html.join("");
   }
@@ -1354,10 +1594,65 @@ button, input, select {
         );
       }).join("");
     }
+
+    var toggles = document.getElementById("wechatToggleGroup");
+    if (toggles) {
+      var defs = [
+        { id: "toc", label: "今日速览" },
+        { id: "chart", label: "赛道分布图" },
+        { id: "points", label: "划重点框" },
+        { id: "outro", label: "互动结语" }
+      ];
+      toggles.innerHTML = defs.map(function (d) {
+        var on = Boolean(state.wechatOpts[d.id]);
+        return (
+          '<button type="button" class="toggle-chip' + (on ? " active" : "") + '" data-action="toggle-wx-opt" data-id="' + d.id + '">' +
+            (on ? "✓ " : "+ ") + d.label +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    var vpBtns = document.querySelectorAll('[data-action="set-wx-viewport"]');
+    for (var i = 0; i < vpBtns.length; i++) {
+      vpBtns[i].classList.toggle("active", vpBtns[i].getAttribute("data-id") === state.wechatViewport);
+    }
+
+    var szBtns = document.querySelectorAll('[data-action="set-wx-size"]');
+    for (var j = 0; j < szBtns.length; j++) {
+      szBtns[j].classList.toggle("active", Number(szBtns[j].getAttribute("data-id")) === state.wechatSize);
+    }
+
+    var htmlStr = buildWechatHtml(state.wechatTheme);
     var preview = document.getElementById("wechatPreview");
     if (preview) {
-      preview.innerHTML = buildWechatHtml(state.wechatTheme);
+      preview.classList.toggle("is-mobile", state.wechatViewport === "mobile");
+      preview.innerHTML = htmlStr;
     }
+
+    var stats = document.getElementById("wechatStats");
+    if (stats) {
+      var plainLen = htmlStr.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length;
+      var mins = Math.max(1, Math.round(plainLen / 450));
+      stats.textContent = "约 " + plainLen + " 字 · 预计阅读 " + mins + " 分钟 · 全内联样式";
+    }
+  }
+
+  function downloadWechatHtmlFile() {
+    var htmlStr = buildWechatHtml(state.wechatTheme);
+    var doc = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n<title>' +
+      escHtml((REPORT_DATA.title || "AI 早报") + " " + (REPORT_DATA.date_str || "")) +
+      '</title>\n</head>\n<body style="margin:0;padding:24px 16px;">\n' + htmlStr + '\n</body>\n</html>';
+    var blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "wechat-ai-daily-" + (REPORT_DATA.date_str || "latest") + ".html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("已导出公众号独立 HTML 文件");
   }
 
   function render() {
@@ -1522,6 +1817,20 @@ button, input, select {
     } else if (action === "select-wechat-theme") {
       state.wechatTheme = id || "blue-tech";
       render();
+    } else if (action === "set-wx-viewport") {
+      state.wechatViewport = id === "mobile" ? "mobile" : "desktop";
+      render();
+    } else if (action === "set-wx-size") {
+      var parsed = parseInt(id, 10);
+      if (parsed === 14 || parsed === 15 || parsed === 16) state.wechatSize = parsed;
+      render();
+    } else if (action === "toggle-wx-opt") {
+      if (id in state.wechatOpts) {
+        state.wechatOpts[id] = !state.wechatOpts[id];
+        render();
+      }
+    } else if (action === "download-wechat-html") {
+      downloadWechatHtmlFile();
     } else if (action === "copy-wechat-rich") {
       copyWechatRich();
     } else if (action === "copy-wechat-md") {

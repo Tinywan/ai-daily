@@ -595,24 +595,30 @@ button, input, select {
 }
 
 .modal-panel-wide {
-  max-width: 780px;
+  max-width: 920px;
 }
 
-.wechat-bar {
+.wechat-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.wechat-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
 }
 
 .theme-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .theme-pill {
@@ -643,25 +649,113 @@ button, input, select {
 }
 
 .theme-swatch {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+.seg-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.seg-btn {
+  height: 28px;
+  padding: 0 10px;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.seg-btn:last-child {
+  border-right: none;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggle-chip {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.toggle-chip.active {
+  border-color: var(--accent);
+  background: var(--pill-accent-bg);
+  color: var(--pill-accent-fg);
+  font-weight: 500;
+}
+
+.wechat-stage {
+  background: var(--ground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 16px;
+  max-height: 54vh;
+  overflow-y: auto;
+  margin-bottom: 14px;
 }
 
 .wechat-preview {
   background: #ffffff;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 24px 20px;
-  max-height: 58vh;
-  overflow-y: auto;
-  margin-bottom: 16px;
+  padding: 28px 24px;
+  margin: 0 auto;
+  max-width: 725px;
+  transition: max-width 0.18s ease;
 }
 
-.wechat-hint {
+.wechat-preview.is-mobile {
+  max-width: 375px;
+  padding: 20px 16px;
+  border-radius: 16px;
+}
+
+.modal-foot-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.wechat-stats {
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--muted);
+}
+
+.modal-foot-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .modal-head {
@@ -938,17 +1032,36 @@ button, input, select {
   <div class="modal-backdrop hidden" id="wechatModal" data-action="close-wechat">
     <div class="modal-panel modal-panel-wide" role="dialog" aria-modal="true" aria-labelledby="wechatModalTitle">
       <div class="modal-head">
-        <h2 class="modal-title" id="wechatModalTitle">微信公众号一键排版（tinywan-wechat-format 规范）</h2>
+        <h2 class="modal-title" id="wechatModalTitle">微信公众号排版工作台（tinywan-wechat-format 规范）</h2>
         <button type="button" class="modal-close" data-action="close-wechat" aria-label="关闭">×</button>
       </div>
-      <div class="wechat-bar">
-        <div class="theme-pills" id="wechatThemePills"></div>
-        <span class="wechat-hint">全内联样式 · 复制富文本后直接粘贴到公众号编辑器</span>
+      <div class="wechat-controls">
+        <div class="wechat-row">
+          <div class="theme-pills" id="wechatThemePills"></div>
+          <div class="seg-group" id="wechatViewportGroup" aria-label="预览宽度">
+            <button type="button" class="seg-btn active" data-action="set-wx-viewport" data-id="desktop">桌面 677px</button>
+            <button type="button" class="seg-btn" data-action="set-wx-viewport" data-id="mobile">手机 375px</button>
+          </div>
+        </div>
+        <div class="wechat-row">
+          <div class="toggle-group" id="wechatToggleGroup"></div>
+          <div class="seg-group" id="wechatSizeGroup" aria-label="正文字号">
+            <button type="button" class="seg-btn" data-action="set-wx-size" data-id="14">14px</button>
+            <button type="button" class="seg-btn active" data-action="set-wx-size" data-id="15">15px</button>
+            <button type="button" class="seg-btn" data-action="set-wx-size" data-id="16">16px</button>
+          </div>
+        </div>
       </div>
-      <div class="wechat-preview" id="wechatPreview"></div>
-      <div class="modal-foot">
-        <button type="button" class="btn" data-action="copy-wechat-md">复制 Markdown</button>
-        <button type="button" class="btn btn-primary" data-action="copy-wechat-rich">一键复制富文本（发公众号）</button>
+      <div class="wechat-stage">
+        <div class="wechat-preview" id="wechatPreview"></div>
+      </div>
+      <div class="modal-foot-split">
+        <span class="wechat-stats" id="wechatStats">—</span>
+        <div class="modal-foot-actions">
+          <button type="button" class="btn" data-action="download-wechat-html">下载 HTML</button>
+          <button type="button" class="btn" data-action="copy-wechat-md">复制 Markdown</button>
+          <button type="button" class="btn btn-primary" data-action="copy-wechat-rich">一键复制富文本（发公众号）</button>
+        </div>
       </div>
     </div>
   </div>
@@ -966,27 +1079,44 @@ button, input, select {
     {
       id: "blue-tech", name: "蓝色科技",
       primary: "#2273b8", deep: "#2273b8", text: "#333333", gray: "#657180",
-      quoteBg: "#f0f6fb", tableBorder: "#d5e2ef", inlineCodeBg: "#f3f6f8"
+      quoteBg: "#f0f6fb", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#d5e2ef", inlineCodeBg: "#f3f6f8"
     },
     {
       id: "green", name: "绿意",
       primary: "#0e8c64", deep: "#0e8c64", text: "#333333", gray: "#657180",
-      quoteBg: "#f0f9f5", tableBorder: "#cfe8df", inlineCodeBg: "#e6f4ef"
+      quoteBg: "#f0f9f5", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#cfe8df", inlineCodeBg: "#e6f4ef"
     },
     {
       id: "kami-paper", name: "暖纸",
       primary: "#1B365D", deep: "#1B365D", text: "#3d3b36", gray: "#8a867d",
-      quoteBg: "#f0eee4", tableBorder: "#e3e0d3", inlineCodeBg: "#efece1"
+      quoteBg: "#f0eee4", quoteText: "#5c5a52", quoteGray: "#8a867d",
+      tableBorder: "#e3e0d3", inlineCodeBg: "#efece1"
     },
     {
       id: "kimi-blue", name: "Kimi 蓝",
       primary: "#007CFF", deep: "#007CFF", text: "#2b2f33", gray: "#707070",
-      quoteBg: "#f2f8ff", tableBorder: "#cfe3ff", inlineCodeBg: "#e8f3ff"
+      quoteBg: "#f2f8ff", quoteText: "#3a4750", quoteGray: "#707070",
+      tableBorder: "#cfe3ff", inlineCodeBg: "#e8f3ff"
     },
     {
       id: "orange-heart", name: "橙心",
       primary: "#ff3502", deep: "#ff3502", text: "#333333", gray: "#657180",
-      quoteBg: "#fdf3ee", tableBorder: "#ffd9cc", inlineCodeBg: "#ffece3"
+      quoteBg: "#fdf3ee", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#ffd9cc", inlineCodeBg: "#ffece3"
+    },
+    {
+      id: "violet", name: "姹紫",
+      primary: "#5d3587", deep: "#5d3587", text: "#333333", gray: "#657180",
+      quoteBg: "#f7f2fb", quoteText: "#333333", quoteGray: "#657180",
+      tableBorder: "#e2d5f0", inlineCodeBg: "#efe6f7"
+    },
+    {
+      id: "night", name: "凝夜",
+      primary: "#5e35b1", deep: "#5e35b1", text: "#333333", gray: "#657180",
+      quoteBg: "#232733", quoteText: "#cfd4e3", quoteGray: "#8b93a7",
+      tableBorder: "#d5c8ec", inlineCodeBg: "#efeaf7"
     }
   ];
 
@@ -996,7 +1126,15 @@ button, input, select {
     query: "",
     modalOpen: false,
     wechatOpen: false,
-    wechatTheme: "blue-tech"
+    wechatTheme: "blue-tech",
+    wechatViewport: "desktop",
+    wechatSize: 15,
+    wechatOpts: {
+      toc: true,
+      chart: true,
+      points: true,
+      outro: true
+    }
   };
 
   function escHtml(str) {
@@ -1157,8 +1295,11 @@ button, input, select {
       if (WECHAT_THEMES[i].id === themeId) { t = WECHAT_THEMES[i]; break; }
     }
     var font = "Optima,PingFangSC-regular,serif";
-    var body = "font-size:15px;line-height:26px;";
+    var sz = state.wechatSize || 15;
+    var lh = sz + 11;
+    var body = "font-size:" + sz + "px;line-height:" + lh + "px;";
     var items = REPORT_DATA.items || [];
+    var metrics = computeMetrics();
     var parts = (REPORT_DATA.date_str || "").split("-");
     var dateDisplay = parts.length === 3
       ? (parseInt(parts[1], 10) + "月" + parseInt(parts[2], 10) + "日 " + (REPORT_DATA.weekday_cn || ""))
@@ -1166,28 +1307,95 @@ button, input, select {
 
     var html = [];
     html.push('<section style="max-width:677px;margin:0 auto;padding:0;' + body + 'font-family:' + font + ';overflow-wrap:anywhere;">');
+
+    // Masthead
     html.push(
-      '<h1 style="font-size:20px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:30px;margin:12px 0 22px 0;font-family:' + font + ';">' +
+      '<p style="text-align:center;margin:4px 0 8px 0;font-size:12px;line-height:20px;letter-spacing:1.5px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;">' +
+        'AI DAILY BRIEFING · ' + escHtml(REPORT_DATA.date_str || "") +
+      '</p>'
+    );
+    html.push(
+      '<h1 style="font-size:21px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:32px;margin:0 0 20px 0;font-family:' + font + ';">' +
         escHtml((REPORT_DATA.title || "AI 早报") + " | " + dateDisplay) +
       '</h1>'
     );
+
+    // Lead editorial quote
     html.push(
       '<blockquote style="background:' + t.quoteBg + ';border-left:3px solid ' + t.primary + ';border-radius:6px;padding:16px;margin:0 0 24px 0;' + body + 'font-family:' + font + ';">' +
-        '<p style="' + body + 'letter-spacing:0.3px;color:' + t.text + ';margin:0 0 8px 0;font-family:' + font + ';">' +
-          '过去 24 小时全网 AI 资讯热度 Top ' + items.length + '（扫描 ' + (REPORT_DATA.total_candidates || items.length) + ' 条候选，经去重聚类与原文核验精选）。' +
+        '<p style="' + body + 'letter-spacing:0.3px;color:' + t.quoteText + ';margin:0 0 8px 0;font-family:' + font + ';">' +
+          '过去 24 小时全网 AI 资讯热度 Top ' + items.length + '：共扫描 ' + (REPORT_DATA.total_candidates || items.length) + ' 条候选、覆盖 ' + metrics.uniqueSources + ' 个独立信源，经去重聚类与原文核验后为你精选。' +
         '</p>' +
-        '<p style="font-size:13px;line-height:23px;color:' + t.gray + ';margin:0;font-family:' + font + ';">—— ' +
-          escHtml((REPORT_DATA.title || "AI 早报") + " · " + (REPORT_DATA.date_str || "")) +
+        '<p style="font-size:13px;line-height:22px;color:' + t.quoteGray + ';margin:0;font-family:' + font + ';">—— ' +
+          escHtml((REPORT_DATA.title || "AI 早报") + " · 每日 07:30 更新") +
         '</p>' +
       '</blockquote>'
     );
 
+    // Optional: Quick TOC card (10-second scan)
+    if (state.wechatOpts.toc && items.length) {
+      var tocRows = items.map(function (it) {
+        var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
+        return (
+          '<p style="font-size:14px;line-height:24px;color:' + t.text + ';margin:0 0 6px 0;padding-left:26px;text-indent:-26px;font-family:' + font + ';">' +
+            '<span style="display:inline-block;width:22px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;">' + num + '</span>' +
+            escHtml(it.headline) +
+          '</p>'
+        );
+      }).join("");
+      html.push(
+        '<section style="border:1px solid ' + t.tableBorder + ';border-radius:6px;padding:16px;margin:0 0 24px 0;background:#ffffff;">' +
+          '<p style="font-size:14px;font-weight:bold;color:' + t.deep + ';margin:0 0 12px 0;padding-bottom:8px;border-bottom:1px solid ' + t.tableBorder + ';font-family:' + font + ';">' +
+            '<span style="color:' + t.primary + ';margin-right:6px;">▍</span>今日速览（30 秒掌握全天重点）' +
+          '</p>' +
+          tocRows +
+        '</section>'
+      );
+    }
+
+    // Optional: Category distribution bar chart (pure WeChat-safe table)
+    if (state.wechatOpts.chart && metrics.categories.length > 1) {
+      var total = metrics.totalItems || 1;
+      var chartRows = metrics.categories.slice(1).map(function (cat) {
+        var cnt = metrics.catCounts[cat] || 0;
+        var pct = Math.round((cnt / total) * 100);
+        return (
+          '<tr>' +
+            '<td style="width:68px;font-size:13px;line-height:22px;color:' + t.text + ';padding:4px 8px 4px 0;white-space:nowrap;font-family:' + font + ';">' + escHtml(cat) + '</td>' +
+            '<td style="padding:4px 8px 4px 0;vertical-align:middle;">' +
+              '<section style="width:100%;height:8px;background:' + t.inlineCodeBg + ';border-radius:4px;overflow:hidden;">' +
+                '<section style="width:' + pct + '%;height:8px;background:' + t.primary + ';border-radius:4px;"></section>' +
+              '</section>' +
+            '</td>' +
+            '<td style="width:64px;font-size:12px;line-height:22px;color:' + t.gray + ';text-align:right;white-space:nowrap;font-family:Consolas,Menlo,monospace;">' + cnt + ' 条 ' + pct + '%</td>' +
+          '</tr>'
+        );
+      }).join("");
+      html.push(
+        '<section style="background:' + t.inlineCodeBg + ';border-radius:6px;padding:14px 16px;margin:0 0 28px 0;">' +
+          '<p style="font-size:13px;font-weight:bold;color:' + t.deep + ';margin:0 0 8px 0;font-family:' + font + ';">今日热点赛道分布</p>' +
+          '<table style="width:100%;border-collapse:collapse;table-layout:fixed;margin:0;"><tbody>' + chartRows + '</tbody></table>' +
+        '</section>'
+      );
+    }
+
+    // Top N detailed sections
     for (var j = 0; j < items.length; j++) {
       var it = items[j];
       var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
       var heading = splitWechatHeading(it.headline, it.short_title);
+      var isLead = it.rank === 1;
+
+      if (isLead) {
+        html.push(
+          '<p style="text-align:center;margin:28px 0 6px 0;">' +
+            '<span style="display:inline-block;background:' + t.primary + ';color:#ffffff;font-size:11px;line-height:20px;padding:0 10px;border-radius:999px;letter-spacing:1px;font-weight:bold;font-family:' + font + ';">今日头版头条</span>' +
+          '</p>'
+        );
+      }
+
       html.push(
-        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:34px 0 12px 0;font-family:' + font + ';">' +
+        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:' + (isLead ? "6px" : "34px") + ' 0 10px 0;font-family:' + font + ';">' +
           '<span style="display:inline-block;border-bottom:1px solid ' + t.tableBorder + ';padding-bottom:6px;max-width:100%;box-sizing:border-box;line-height:28px;">' +
             '<span style="display:inline-block;width:26px;height:26px;box-sizing:border-box;line-height:24px;text-align:center;border:1px solid ' + t.primary + ';border-radius:4px;color:' + t.primary + ';font-weight:bold;font-size:13px;margin-right:10px;vertical-align:middle;font-family:' + font + ';">' + num + '</span>' +
             '<span style="vertical-align:middle;">' + escHtml(heading.head) + '</span>' +
@@ -1196,20 +1404,28 @@ button, input, select {
       );
 
       var metaLine = [];
-      if (it.category) metaLine.push('<strong style="color:' + t.primary + ';">' + escHtml(it.category) + '</strong>');
-      if (it.sources && it.sources.length) metaLine.push('信源：' + escHtml(it.sources.join(" / ")));
+      if (it.category) {
+        metaLine.push(
+          '<span style="display:inline-block;background:' + t.inlineCodeBg + ';color:' + t.primary + ';font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;font-weight:bold;">' +
+            escHtml(it.category) +
+          '</span>'
+        );
+      }
+      if (it.sources && it.sources.length) {
+        metaLine.push('<span style="color:' + t.gray + ';">信源：' + escHtml(it.sources.join(" / ")) + '</span>');
+      }
       if (metaLine.length) {
         html.push(
-          '<p style="font-size:13px;line-height:22px;color:' + t.gray + ';text-align:center;margin:0 0 12px 0;font-family:' + font + ';">' +
-            metaLine.join(" ｜ ") +
+          '<p style="font-size:12px;line-height:22px;text-align:center;margin:0 0 14px 0;font-family:' + font + ';">' +
+            metaLine.join("&nbsp;&nbsp;") +
           '</p>'
         );
       }
 
       if (heading.sub) {
         html.push(
-          '<p style="font-size:15px;line-height:26px;font-weight:bold;color:' + t.text + ';text-align:left;margin:0 0 10px 0;font-family:' + font + ';">' +
-            '<span style="color:' + t.primary + ';">▸ </span>' + escHtml(heading.sub) +
+          '<p style="background:' + t.inlineCodeBg + ';border-left:3px solid ' + t.primary + ';border-radius:4px;padding:10px 12px;font-size:' + sz + 'px;line-height:' + (lh - 2) + 'px;font-weight:bold;color:' + t.deep + ';text-align:left;margin:0 0 14px 0;font-family:' + font + ';">' +
+            '▸ ' + escHtml(heading.sub) +
           '</p>'
         );
       }
@@ -1222,27 +1438,51 @@ button, input, select {
         );
       }
 
-      if (it.key_points && it.key_points.length) {
-        for (var k = 0; k < it.key_points.length; k++) {
-          html.push(
-            '<p style="' + body + 'letter-spacing:0.3px;color:' + t.text + ';text-align:left;padding-left:14px;text-indent:-14px;margin:0 0 8px 8px;font-family:' + font + ';">' +
+      if (state.wechatOpts.points && it.key_points && it.key_points.length) {
+        var ptsHtml = it.key_points.map(function (pt) {
+          return (
+            '<p style="font-size:' + (sz - 1) + 'px;line-height:' + (lh - 2) + 'px;letter-spacing:0.3px;color:' + t.text + ';text-align:left;padding-left:14px;text-indent:-14px;margin:0 0 6px 6px;font-family:' + font + ';">' +
               '<span style="display:inline-block;width:10px;text-align:center;color:' + t.primary + ';font-weight:bold;font-size:8px;vertical-align:2px;">■</span> ' +
-              escHtml(it.key_points[k]) +
+              escHtml(pt) +
             '</p>'
           );
-        }
+        }).join("");
+        html.push(
+          '<section style="margin:0 0 16px 0;padding:10px 12px 6px 12px;border:1px solid ' + t.tableBorder + ';border-radius:6px;background:#ffffff;">' +
+            '<p style="font-size:12px;line-height:20px;font-weight:bold;color:' + t.primary + ';margin:0 0 6px 0;font-family:' + font + ';">划重点</p>' +
+            ptsHtml +
+          '</section>'
+        );
       }
     }
 
-    html.push('<hr style="border:none;border-top:1px dashed ' + t.gray + ';width:100%;margin:32px 0;">');
-    if (REPORT_DATA.site_url) {
+    // Optional: Outro + Interactive CTA + Online link card
+    if (state.wechatOpts.outro) {
+      html.push('<hr style="border:none;border-top:1px dashed ' + t.gray + ';width:100%;margin:34px 0 24px 0;">');
       html.push(
-        '<p style="font-size:14px;line-height:26px;color:' + t.primary + ';text-align:center;margin:0 0 6px 0;font-family:' + font + ';">完整在线版（含全部原文外链）</p>' +
-        '<p style="font-size:13px;line-height:24px;color:' + t.gray + ';text-align:center;margin:0 0 12px 0;font-family:Consolas,Menlo,monospace;">' +
-          escHtml(REPORT_DATA.site_url) +
+        '<blockquote style="background:' + t.quoteBg + ';border-left:3px solid ' + t.primary + ';border-radius:6px;padding:14px 16px;margin:0 0 20px 0;' + body + 'font-family:' + font + ';">' +
+          '<p style="font-size:14px;line-height:24px;color:' + t.quoteText + ';margin:0;font-family:' + font + ';">' +
+            '💬 <strong>今日互动</strong>：这 ' + items.length + ' 条 AI 动态里，哪一条对你启发或冲击最大？欢迎在评论区聊聊你的看法。' +
+          '</p>' +
+        '</blockquote>'
+      );
+      if (REPORT_DATA.site_url) {
+        html.push(
+          '<section style="border:1px solid ' + t.tableBorder + ';border-radius:6px;padding:14px 16px;text-align:center;margin:0 0 18px 0;background:#ffffff;">' +
+            '<p style="font-size:14px;font-weight:bold;line-height:24px;color:' + t.deep + ';margin:0 0 6px 0;font-family:' + font + ';">完整在线版 · 含全部原文外链与往期归档</p>' +
+            '<p style="font-size:12px;line-height:22px;color:' + t.primary + ';margin:0;word-break:break-all;font-family:Consolas,Menlo,monospace;">' +
+              escHtml(REPORT_DATA.site_url) +
+            '</p>' +
+          '</section>'
+        );
+      }
+      html.push(
+        '<p style="font-size:13px;line-height:24px;color:' + t.gray + ';text-align:center;margin:0 0 8px 0;font-family:' + font + ';">' +
+          '觉得有用，欢迎点个「赞」和「在看」，设为星标不错过每天 07:30 的 AI 早报' +
         '</p>'
       );
     }
+
     html.push('</section>');
     return html.join("");
   }
@@ -1260,10 +1500,65 @@ button, input, select {
         );
       }).join("");
     }
+
+    var toggles = document.getElementById("wechatToggleGroup");
+    if (toggles) {
+      var defs = [
+        { id: "toc", label: "今日速览" },
+        { id: "chart", label: "赛道分布图" },
+        { id: "points", label: "划重点框" },
+        { id: "outro", label: "互动结语" }
+      ];
+      toggles.innerHTML = defs.map(function (d) {
+        var on = Boolean(state.wechatOpts[d.id]);
+        return (
+          '<button type="button" class="toggle-chip' + (on ? " active" : "") + '" data-action="toggle-wx-opt" data-id="' + d.id + '">' +
+            (on ? "✓ " : "+ ") + d.label +
+          '</button>'
+        );
+      }).join("");
+    }
+
+    var vpBtns = document.querySelectorAll('[data-action="set-wx-viewport"]');
+    for (var i = 0; i < vpBtns.length; i++) {
+      vpBtns[i].classList.toggle("active", vpBtns[i].getAttribute("data-id") === state.wechatViewport);
+    }
+
+    var szBtns = document.querySelectorAll('[data-action="set-wx-size"]');
+    for (var j = 0; j < szBtns.length; j++) {
+      szBtns[j].classList.toggle("active", Number(szBtns[j].getAttribute("data-id")) === state.wechatSize);
+    }
+
+    var htmlStr = buildWechatHtml(state.wechatTheme);
     var preview = document.getElementById("wechatPreview");
     if (preview) {
-      preview.innerHTML = buildWechatHtml(state.wechatTheme);
+      preview.classList.toggle("is-mobile", state.wechatViewport === "mobile");
+      preview.innerHTML = htmlStr;
     }
+
+    var stats = document.getElementById("wechatStats");
+    if (stats) {
+      var plainLen = htmlStr.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length;
+      var mins = Math.max(1, Math.round(plainLen / 450));
+      stats.textContent = "约 " + plainLen + " 字 · 预计阅读 " + mins + " 分钟 · 全内联样式";
+    }
+  }
+
+  function downloadWechatHtmlFile() {
+    var htmlStr = buildWechatHtml(state.wechatTheme);
+    var doc = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="UTF-8">\n<title>' +
+      escHtml((REPORT_DATA.title || "AI 早报") + " " + (REPORT_DATA.date_str || "")) +
+      '</title>\n</head>\n<body style="margin:0;padding:24px 16px;">\n' + htmlStr + '\n</body>\n</html>';
+    var blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "wechat-ai-daily-" + (REPORT_DATA.date_str || "latest") + ".html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("已导出公众号独立 HTML 文件");
   }
 
   function render() {
@@ -1428,6 +1723,20 @@ button, input, select {
     } else if (action === "select-wechat-theme") {
       state.wechatTheme = id || "blue-tech";
       render();
+    } else if (action === "set-wx-viewport") {
+      state.wechatViewport = id === "mobile" ? "mobile" : "desktop";
+      render();
+    } else if (action === "set-wx-size") {
+      var parsed = parseInt(id, 10);
+      if (parsed === 14 || parsed === 15 || parsed === 16) state.wechatSize = parsed;
+      render();
+    } else if (action === "toggle-wx-opt") {
+      if (id in state.wechatOpts) {
+        state.wechatOpts[id] = !state.wechatOpts[id];
+        render();
+      }
+    } else if (action === "download-wechat-html") {
+      downloadWechatHtmlFile();
     } else if (action === "copy-wechat-rich") {
       copyWechatRich();
     } else if (action === "copy-wechat-md") {

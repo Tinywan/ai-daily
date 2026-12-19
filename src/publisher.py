@@ -68,7 +68,7 @@ def split_wechat_heading(headline: str, short_title: str = "") -> tuple[str, str
 
 
 def format_wechat_markdown(report: DailyReport) -> str:
-    """生成符合 tinywan-wechat-format 约定的公众号 Markdown 文稿。"""
+    """生成符合 tinywan-wechat-format 约定的完整公众号 Markdown 文稿。"""
     _, month, day = report.date_str.split("-")
     date_display = f"{int(month)}月{int(day)}日 {report.weekday_cn}"
     lines = [
@@ -77,7 +77,13 @@ def format_wechat_markdown(report: DailyReport) -> str:
         f"> 过去 24 小时全网 AI 资讯热度 Top {len(report.items)}（扫描 {report.total_candidates} 条候选，经去重聚类与原文核验精选）。",
         f"> —— {report.title} · {report.date_str}",
         "",
+        "### 今日速览",
+        "",
     ]
+    for item in report.items:
+        lines.append(f"{item.rank}. **{item.headline}**")
+    lines.extend(["", "---", ""])
+
     for item in report.items:
         num = f"{item.rank:02d}"
         short_head, subtitle = split_wechat_heading(item.headline, item.short_title)
@@ -97,8 +103,15 @@ def format_wechat_markdown(report: DailyReport) -> str:
                 lines.append(f"- {pt}")
             lines.append("")
 
-    lines.append("---")
-    lines.append("")
+    lines.extend(
+        [
+            "---",
+            "",
+            "> [!TIP]",
+            "> 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。",
+            "",
+        ]
+    )
     if report.site_url:
         lines.append(f"完整在线版（含全部原文外链）：`{report.site_url}`")
     return "\n".join(lines).strip() + "\n"
