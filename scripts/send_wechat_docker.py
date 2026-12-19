@@ -245,7 +245,7 @@ def main() -> int:
         )
         return 1
 
-    site_base = os.getenv("SITE_BASE_URL", "https://github.tinywan.com/ai-daily").strip().rstrip("/")
+    site_base = os.getenv("SITE_BASE_URL", "https://ai.tinywan.com").strip().rstrip("/")
     data = load_latest_report(args.source, f"{site_base}/latest.json")
     date_str = data.get("date_str", "")
     brief_text = format_brief_from_json(data)

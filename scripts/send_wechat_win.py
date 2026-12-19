@@ -331,7 +331,7 @@ def main() -> int:
         logger.error("未指定发送目标！请传 --targets \"文件传输助手\" 或在 .env 中设置 WECHAT_WIN_TARGETS")
         return 1
 
-    site_base = os.getenv("SITE_BASE_URL", "https://github.tinywan.com/ai-daily").strip().rstrip("/")
+    site_base = os.getenv("SITE_BASE_URL", "https://ai.tinywan.com").strip().rstrip("/")
     remote_url = f"{site_base}/latest.json"
     data = load_latest_report(args.source, remote_url)
     date_str = data.get("date_str", "")

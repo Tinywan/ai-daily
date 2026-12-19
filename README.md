@@ -56,7 +56,7 @@ python -m src.main
 进入仓库 **Settings → Pages**：
 - **Source**: `Deploy from a branch`
 - **Branch**: `main` / `/docs`
-- 保存后即可通过 `https://github.tinywan.com/ai-daily/` 访问。
+- 保存后即可通过 `https://ai.tinywan.com/` 访问。
 
 ### 3. 手动触发或等待定时执行
 - 定时任务默认每天 **北京时间 07:30** 自动运行（`.github/workflows/daily.yml`）。
