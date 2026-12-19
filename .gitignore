@@ -14,5 +14,7 @@ venv/
 # Logs & temporary outputs
 logs/
 *.log
+data/wechat_win_sent.json
+data/wechat_docker_sent.json
 .DS_Store
 Thumbs.db
