@@ -1332,23 +1332,23 @@ button, input, select {
       '</blockquote>'
     );
 
-    // Optional: Quick TOC card (10-second scan)
+    // Optional: Quick TOC card (10-second scan, table layout avoids negative text-indent inheritance)
     if (state.wechatOpts.toc && items.length) {
       var tocRows = items.map(function (it) {
         var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
         return (
-          '<p style="font-size:14px;line-height:24px;color:' + t.text + ';margin:0 0 6px 0;padding-left:26px;text-indent:-26px;font-family:' + font + ';">' +
-            '<span style="display:inline-block;width:22px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;">' + num + '</span>' +
-            escHtml(it.headline) +
-          '</p>'
+          '<tr>' +
+            '<td style="width:28px;vertical-align:top;padding:3px 6px 3px 0;font-size:13px;line-height:22px;color:' + t.primary + ';font-weight:bold;font-family:Consolas,Menlo,monospace;white-space:nowrap;">' + num + '</td>' +
+            '<td style="vertical-align:top;padding:3px 0;font-size:14px;line-height:22px;color:' + t.text + ';text-align:left;font-family:' + font + ';">' + escHtml(it.headline) + '</td>' +
+          '</tr>'
         );
       }).join("");
       html.push(
         '<section style="border:1px solid ' + t.tableBorder + ';border-radius:6px;padding:16px;margin:0 0 24px 0;background:#ffffff;">' +
-          '<p style="font-size:14px;font-weight:bold;color:' + t.deep + ';margin:0 0 12px 0;padding-bottom:8px;border-bottom:1px solid ' + t.tableBorder + ';font-family:' + font + ';">' +
+          '<p style="font-size:14px;font-weight:bold;color:' + t.deep + ';margin:0 0 10px 0;padding-bottom:8px;border-bottom:1px solid ' + t.tableBorder + ';font-family:' + font + ';">' +
             '<span style="color:' + t.primary + ';margin-right:6px;">▍</span>今日速览（30 秒掌握全天重点）' +
           '</p>' +
-          tocRows +
+          '<table style="width:100%;border-collapse:collapse;margin:0;border:none;"><tbody>' + tocRows + '</tbody></table>' +
         '</section>'
       );
     }
@@ -1439,18 +1439,18 @@ button, input, select {
       }
 
       if (state.wechatOpts.points && it.key_points && it.key_points.length) {
-        var ptsHtml = it.key_points.map(function (pt) {
+        var ptsRows = it.key_points.map(function (pt) {
           return (
-            '<p style="font-size:' + (sz - 1) + 'px;line-height:' + (lh - 2) + 'px;letter-spacing:0.3px;color:' + t.text + ';text-align:left;padding-left:14px;text-indent:-14px;margin:0 0 6px 6px;font-family:' + font + ';">' +
-              '<span style="display:inline-block;width:10px;text-align:center;color:' + t.primary + ';font-weight:bold;font-size:8px;vertical-align:2px;">■</span> ' +
-              escHtml(pt) +
-            '</p>'
+            '<tr>' +
+              '<td style="width:16px;vertical-align:top;padding:2px 4px 4px 0;font-size:8px;line-height:' + (lh - 2) + 'px;color:' + t.primary + ';text-align:center;">■</td>' +
+              '<td style="vertical-align:top;padding:2px 0 4px 0;font-size:' + (sz - 1) + 'px;line-height:' + (lh - 2) + 'px;letter-spacing:0.3px;color:' + t.text + ';text-align:left;font-family:' + font + ';">' + escHtml(pt) + '</td>' +
+            '</tr>'
           );
         }).join("");
         html.push(
-          '<section style="margin:0 0 16px 0;padding:10px 12px 6px 12px;border:1px solid ' + t.tableBorder + ';border-radius:6px;background:#ffffff;">' +
+          '<section style="margin:0 0 16px 0;padding:10px 12px 8px 12px;border:1px solid ' + t.tableBorder + ';border-radius:6px;background:#ffffff;">' +
             '<p style="font-size:12px;line-height:20px;font-weight:bold;color:' + t.primary + ';margin:0 0 6px 0;font-family:' + font + ';">划重点</p>' +
-            ptsHtml +
+            '<table style="width:100%;border-collapse:collapse;margin:0;border:none;"><tbody>' + ptsRows + '</tbody></table>' +
           '</section>'
         );
       }
