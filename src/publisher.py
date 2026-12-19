@@ -260,6 +260,16 @@ class MultiChannelPublisher:
             with httpx.Client(timeout=self.timeout) as client:
                 resp = client.post(url, json=payload)
                 resp.raise_for_status()
+                body = {}
+                try:
+                    body = resp.json()
+                except ValueError:
+                    body = {}
+            errcode = body.get("errcode", body.get("code", 0))
+            if errcode not in (0, None, "0"):
+                errmsg = body.get("errmsg") or body.get("msg") or str(body)
+                logger.error("Push to [%s] rejected by platform (code=%s): %s", channel, errcode, errmsg)
+                return
             logger.info("Pushed daily report to [%s] successfully.", channel)
         except Exception as exc:
             logger.error("Failed to push to [%s]: %s", channel, exc)
