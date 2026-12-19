@@ -1070,6 +1070,13 @@ button, input, select {
 
   <script>
 (function () {
+  if (typeof document !== "undefined" && document.head && document.createElement) {
+    var iconEl = document.createElement("link");
+    iconEl.rel = "icon";
+    iconEl.type = "image/svg+xml";
+    iconEl.href = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAzMiAzMic+PHJlY3Qgd2lkdGg9JzMyJyBoZWlnaHQ9JzMyJyByeD0nOCcgZmlsbD0nIzExMTMxNScvPjxwYXRoIGQ9J00xNiA3TDcgMTEuNUwxNiAxNkwyNSAxMS41TDE2IDdaJyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmZmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHBhdGggZD0nTTcgMjAuNUwxNiAyNUwyNSAyMC41JyBmaWxsPSdub25lJyBzdHJva2U9JyNmZmZmZmYnIHN0cm9rZS13aWR0aD0nMicgc3Ryb2tlLWxpbmVjYXA9J3JvdW5kJyBzdHJva2UtbGluZWpvaW49J3JvdW5kJy8+PHBhdGggZD0nTTcgMTZMMTYgMjAuNUwyNSAxNicgZmlsbD0nbm9uZScgc3Ryb2tlPScjZmZmZmZmJyBzdHJva2Utd2lkdGg9JzInIHN0cm9rZS1saW5lY2FwPSdyb3VuZCcgc3Ryb2tlLWxpbmVqb2luPSdyb3VuZCcvPjwvc3ZnPg==";
+    document.head.appendChild(iconEl);
+  }
   var REPORT_DATA = {{ report_json | safe }};
   var ARCHIVES_DATA = {{ archives_json | safe }};
   var BRIEF_TEXT = {{ brief_text_json | safe }};
