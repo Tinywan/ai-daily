@@ -64,6 +64,23 @@ python -m src.main
 
 ---
 
+## Windows 本机定时发微信群（`wechat-selkies`）
+
+云端 07:30 更新完成后，可在 Windows 宿主机注册定时任务，每天 **08:00** 自动拉取 `latest.json` 并通过 `wechat-selkies` 容器无感推送到固定微信群（群名配置于 `.env` 的 `WECHAT_DOCKER_TARGETS`）：
+
+```powershell
+# 注册/更新定时任务（默认任务名 TinywanAIDailyWeChat，默认 08:00）
+powershell -ExecutionPolicy Bypass -File .\scripts\install_wechat_task.ps1
+
+# 自定义执行时间或任务名
+powershell -ExecutionPolicy Bypass -File .\scripts\install_wechat_task.ps1 -At '08:30' -TaskName 'TinywanAIDailyWeChat'
+
+# 卸载定时任务
+powershell -ExecutionPolicy Bypass -File .\scripts\install_wechat_task.ps1 -Uninstall
+```
+
+---
+
 ## 项目结构
 
 ```text
