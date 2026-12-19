@@ -1384,18 +1384,9 @@ button, input, select {
       var it = items[j];
       var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
       var heading = splitWechatHeading(it.headline, it.short_title);
-      var isLead = it.rank === 1;
-
-      if (isLead) {
-        html.push(
-          '<p style="text-align:center;margin:28px 0 6px 0;">' +
-            '<span style="display:inline-block;background:' + t.primary + ';color:#ffffff;font-size:11px;line-height:20px;padding:0 10px;border-radius:999px;letter-spacing:1px;font-weight:bold;font-family:' + font + ';">今日头版头条</span>' +
-          '</p>'
-        );
-      }
 
       html.push(
-        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:' + (isLead ? "6px" : "34px") + ' 0 10px 0;font-family:' + font + ';">' +
+        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:34px 0 12px 0;font-family:' + font + ';">' +
           '<span style="display:inline-block;border-bottom:1px solid ' + t.tableBorder + ';padding-bottom:6px;max-width:100%;box-sizing:border-box;line-height:28px;">' +
             '<span style="display:inline-block;width:26px;height:26px;box-sizing:border-box;line-height:24px;text-align:center;border:1px solid ' + t.primary + ';border-radius:4px;color:' + t.primary + ';font-weight:bold;font-size:13px;margin-right:10px;vertical-align:middle;font-family:' + font + ';">' + num + '</span>' +
             '<span style="vertical-align:middle;">' + escHtml(heading.head) + '</span>' +
