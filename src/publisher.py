@@ -43,23 +43,38 @@ def render_static_site(
     templates_dir: str | Path,
     output_dir: str | Path,
 ) -> Path:
-    """渲染静态日报详情页 (docs/YYYY-MM-DD.html)、首页归档 (docs/index.html) 和 latest.json。"""
+    """渲染静态日报详情页 (docs/YYYY-MM-DD.html)、首页 (docs/index.html) 和 latest.json。"""
+    tpl_path = Path(templates_dir)
     out_path = Path(output_dir)
     out_path.mkdir(parents=True, exist_ok=True)
 
+    font_css_path = tpl_path / "_fonts.css"
+    font_css = font_css_path.read_text(encoding="utf-8") if font_css_path.exists() else ""
+
     env = Environment(
-        loader=FileSystemLoader(str(templates_dir)),
+        loader=FileSystemLoader(str(tpl_path)),
         autoescape=select_autoescape(["html", "xml"]),
     )
 
-    report_tpl = env.get_template("report.html")
-    report_html = report_tpl.render(report=report)
-    daily_file = out_path / f"{report.date_str}.html"
-    daily_file.write_text(report_html, encoding="utf-8")
+    brief_text = format_brief_text(report)
+    report_json = json.dumps(report.to_dict(), ensure_ascii=False).replace("</", "<\\/")
+    archives_json = json.dumps(archives, ensure_ascii=False).replace("</", "<\\/")
+    brief_text_json = json.dumps(brief_text, ensure_ascii=False).replace("</", "<\\/")
 
-    index_tpl = env.get_template("index.html")
-    index_html = index_tpl.render(title=report.title, archives=archives)
-    (out_path / "index.html").write_text(index_html, encoding="utf-8")
+    report_tpl = env.get_template("report.html")
+    rendered_html = report_tpl.render(
+        report=report,
+        archives=archives,
+        font_css=font_css,
+        report_json=report_json,
+        archives_json=archives_json,
+        brief_text_json=brief_text_json,
+    )
+
+    daily_file = out_path / f"{report.date_str}.html"
+    daily_file.write_text(rendered_html, encoding="utf-8")
+    # 首页直接展示最新一期完整日报（侧栏与标签页内置历史归档视图）
+    (out_path / "index.html").write_text(rendered_html, encoding="utf-8")
 
     (out_path / "latest.json").write_text(
         json.dumps(report.to_dict(), ensure_ascii=False, indent=2),

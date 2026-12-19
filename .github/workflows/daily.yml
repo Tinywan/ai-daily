@@ -43,7 +43,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           REPORT_TITLE: ${{ vars.REPORT_TITLE || 'AI 早报' }}
-          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://tinywan.github.io/tinywan-ai-daily-bot' }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL || 'https://github.tinywan.com/tinywan-ai-daily-bot' }}
           ENABLE_JINA_READER: ${{ vars.ENABLE_JINA_READER || 'true' }}
         run: |
           ARGS=""
