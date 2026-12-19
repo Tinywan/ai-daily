@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Env & local secrets
+.env
+.env.local
+
+# Logs & temporary outputs
+logs/
+*.log
+.DS_Store
+Thumbs.db

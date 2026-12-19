@@ -1,0 +1,163 @@
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import logging
+import os
+import time
+import urllib.parse
+from pathlib import Path
+
+import httpx
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from src.models import DailyReport
+
+logger = logging.getLogger(__name__)
+
+
+def format_brief_text(report: DailyReport) -> str:
+    """生成群聊精简版早报文本。"""
+    _, month, day = report.date_str.split("-")
+    date_display = f"{int(month)}月{int(day)}日 {report.weekday_cn}"
+    lines = [
+        f"🌻 {report.title} | {date_display}",
+        "",
+        f"过去 24 小时全网 AI 资讯热度 Top {len(report.items)}：",
+        "",
+    ]
+    for item in report.items:
+        lines.append(f"{item.rank}. {item.headline}")
+
+    if report.site_url:
+        lines.extend(["", f"完整日报：{report.site_url}"])
+
+    return "\n".join(lines)
+
+
+def render_static_site(
+    report: DailyReport,
+    archives: list[dict],
+    templates_dir: str | Path,
+    output_dir: str | Path,
+) -> Path:
+    """渲染静态日报详情页 (docs/YYYY-MM-DD.html)、首页归档 (docs/index.html) 和 latest.json。"""
+    out_path = Path(output_dir)
+    out_path.mkdir(parents=True, exist_ok=True)
+
+    env = Environment(
+        loader=FileSystemLoader(str(templates_dir)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
+    report_tpl = env.get_template("report.html")
+    report_html = report_tpl.render(report=report)
+    daily_file = out_path / f"{report.date_str}.html"
+    daily_file.write_text(report_html, encoding="utf-8")
+
+    index_tpl = env.get_template("index.html")
+    index_html = index_tpl.render(title=report.title, archives=archives)
+    (out_path / "index.html").write_text(index_html, encoding="utf-8")
+
+    (out_path / "latest.json").write_text(
+        json.dumps(report.to_dict(), ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    logger.info("Rendered static site to %s", daily_file)
+    return daily_file
+
+
+class MultiChannelPublisher:
+    """多渠道推送器：按环境变量自动启用钉钉、飞书、企业微信、Telegram。"""
+
+    def __init__(self, timeout: float = 15.0) -> None:
+        self.timeout = timeout
+
+    def push_all(self, report: DailyReport, brief_text: str) -> list[str]:
+        sent_channels: list[str] = []
+
+        if os.getenv("DINGTALK_WEBHOOK"):
+            self._push_dingtalk(report, brief_text)
+            sent_channels.append("dingtalk")
+
+        if os.getenv("FEISHU_WEBHOOK"):
+            self._push_feishu(brief_text)
+            sent_channels.append("feishu")
+
+        if os.getenv("WECOM_WEBHOOK"):
+            self._push_wecom(brief_text)
+            sent_channels.append("wecom")
+
+        if os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID"):
+            self._push_telegram(brief_text)
+            sent_channels.append("telegram")
+
+        if not sent_channels:
+            logger.info("No push webhook configured; skipped external push.")
+        return sent_channels
+
+    def _push_dingtalk(self, report: DailyReport, brief_text: str) -> None:
+        webhook = os.getenv("DINGTALK_WEBHOOK", "").strip()
+        secret = os.getenv("DINGTALK_SECRET", "").strip()
+        url = webhook
+        if secret:
+            timestamp = str(round(time.time() * 1000))
+            string_to_sign = f"{timestamp}\n{secret}".encode("utf-8")
+            hmac_code = hmac.new(secret.encode("utf-8"), string_to_sign, digestmod=hashlib.sha256).digest()
+            sign = urllib.parse.quote_plus(base64.b64encode(hmac_code))
+            sep = "&" if "?" in webhook else "?"
+            url = f"{webhook}{sep}timestamp={timestamp}&sign={sign}"
+
+        payload = {
+            "msgtype": "markdown",
+            "markdown": {
+                "title": f"{report.title} | {report.date_str}",
+                "text": brief_text.replace("\n", "  \n"),
+            },
+        }
+        self._post_json("dingtalk", url, payload)
+
+    def _push_feishu(self, brief_text: str) -> None:
+        webhook = os.getenv("FEISHU_WEBHOOK", "").strip()
+        secret = os.getenv("FEISHU_SECRET", "").strip()
+        payload: dict = {
+            "msg_type": "text",
+            "content": {"text": brief_text},
+        }
+        if secret:
+            timestamp = str(int(time.time()))
+            string_to_sign = f"{timestamp}\n{secret}".encode("utf-8")
+            hmac_code = hmac.new(string_to_sign, digestmod=hashlib.sha256).digest()
+            payload["timestamp"] = timestamp
+            payload["sign"] = base64.b64encode(hmac_code).decode("utf-8")
+        self._post_json("feishu", webhook, payload)
+
+    def _push_wecom(self, brief_text: str) -> None:
+        webhook = os.getenv("WECOM_WEBHOOK", "").strip()
+        payload = {
+            "msgtype": "text",
+            "text": {"content": brief_text},
+        }
+        self._post_json("wecom", webhook, payload)
+
+    def _push_telegram(self, brief_text: str) -> None:
+        token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+        chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+        url = f"https://api.telegram.org/bot{token}/sendMessage"
+        payload = {
+            "chat_id": chat_id,
+            "text": brief_text,
+            "disable_web_page_preview": True,
+        }
+        self._post_json("telegram", url, payload)
+
+    def _post_json(self, channel: str, url: str, payload: dict) -> None:
+        try:
+            with httpx.Client(timeout=self.timeout) as client:
+                resp = client.post(url, json=payload)
+                resp.raise_for_status()
+            logger.info("Pushed daily report to [%s] successfully.", channel)
+        except Exception as exc:
+            logger.error("Failed to push to [%s]: %s", channel, exc)

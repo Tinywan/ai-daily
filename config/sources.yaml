@@ -1,0 +1,104 @@
+# 信源配置文件
+# weight: 信源权重 (1.0 ~ 2.0)，越高在排序时越受重视
+
+rss_feeds:
+  # 官方实验室 & 头部 AI 公司
+  - name: OpenAI Blog
+    url: https://openai.com/news/rss.xml
+    category: official
+    weight: 2.0
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    category: official
+    weight: 2.0
+  - name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    category: official
+    weight: 1.8
+  - name: NVIDIA AI Blog
+    url: https://blogs.nvidia.com/feed/
+    category: official
+    weight: 1.5
+
+  # 顶级独立研究者 / 技术博客
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    category: researcher
+    weight: 1.7
+  - name: Lil'Log
+    url: https://lilianweng.github.io/index.xml
+    category: researcher
+    weight: 1.8
+
+  # 科技媒体 AI 频道
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+    category: media
+    weight: 1.4
+  - name: The Verge AI
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+    category: media
+    weight: 1.4
+  - name: MIT Technology Review AI
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+    category: media
+    weight: 1.4
+  - name: Ars Technica AI
+    url: https://feeds.arstechnica.com/arstechnica/technology-lab
+    category: media
+    weight: 1.2
+
+# Hacker News（通过官方 Algolia API 拉取，免费稳定）
+hacker_news:
+  enabled: true
+  min_points: 80
+  max_items: 40
+  weight: 1.6
+  keywords:
+    - ai
+    - llm
+    - gpt
+    - claude
+    - gemini
+    - openai
+    - anthropic
+    - deepmind
+    - deepseek
+    - mistral
+    - grok
+    - llama
+    - qwen
+    - agent
+    - model
+    - reasoning
+    - diffusion
+    - robotics
+    - benchmark
+    - transformer
+    - inference
+    - training
+    - huggingface
+    - nvidia
+    - cuda
+    - mcp
+
+# Reddit 公开 JSON 接口（默认关闭：部分网络环境会返回 403，可按需开启）
+reddit:
+  enabled: false
+  min_score: 120
+  limit_per_sub: 15
+  weight: 1.4
+  subreddits:
+    - LocalLLaMA
+    - MachineLearning
+    - OpenAI
+    - ClaudeAI
+
+# GitHub 近期爆火 AI 开源项目（Search API，无需 Token 也可低频调用）
+github_trending:
+  enabled: true
+  min_stars: 150
+  max_items: 15
+  weight: 1.5
+  queries:
+    - "llm OR agent OR mcp OR rag OR ai"

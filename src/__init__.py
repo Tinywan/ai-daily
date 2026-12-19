@@ -1,0 +1,1 @@
+"""Tinywan AI Daily Bot."""
