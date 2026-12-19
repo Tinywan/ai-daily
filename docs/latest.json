@@ -6,6 +6,7 @@
     {
       "rank": 1,
       "headline": "OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话",
+      "short_title": "",
       "category": "大模型",
       "summary": "OpenAI 推出 GPT-Live-1.2，成为其最智能、最自然的语音模型，原生支持全双工视频。ChatGPT 可同时聆听、说话和观看，用户通过手机摄像头展示周围环境即可获得实时指导，如组装家具或翻译路牌。该模型现为 Plus、Pro、Business 和 Enterprise 用户的默认语音模型，iOS 和 Android 端支持视频与屏幕共享；Free 和 Go 用户则使用 GPT-Live-1.2 Quip。同时新增 15 种英语及多语言语音，总计 41 种独特声音覆盖 11 种语言，开发者也可通过 API 使用全双工视频能力。",
       "key_points": [
@@ -26,6 +27,7 @@
     {
       "rank": 2,
       "headline": "Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%",
+      "short_title": "",
       "category": "大模型",
       "summary": "Google 推出 Gemini Helium，主打高吞吐工作流、并行子代理和复杂日常任务的速度与效率。相比 Gemini Hydrogen，Helium 在默认思考设置下达到同等最高智能分数，但输出 token 减少超过 40%。内部实时编码测试中，中等思考级别下预估成本降低 20% 至 30%，编码轮次完成更快。该模型面向所有人开放，强调在规模化场景下的安全可靠执行。",
       "key_points": [
@@ -45,6 +47,7 @@
     {
       "rank": 3,
       "headline": "Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms",
+      "short_title": "",
       "category": "开源",
       "summary": "Anthropic 在 GitHub 发布研究预览版 Rattle，一种类 Rust 的依赖类型语言，目标是对通用程序进行端到端验证，直至目标处理器上可执行文件的字节。Rattle 默认内存安全，可扩展至大型系统的功能正确性证明，并追求比 Rust 快 10 倍的调试构建，增量模式下从编辑到二进制不足 100ms。其自托管 O3 后端完全验证，性能可与 LLVM O3 竞争。项目明确标注未维护、不接受贡献，且未经过安全审计，不应部署或验证不可信代码。",
       "key_points": [
@@ -64,6 +67,7 @@
     {
       "rank": 4,
       "headline": "Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现",
+      "short_title": "",
       "category": "研究",
       "summary": "Anthropic 表示其 Claude AI 代理已在生物学领域生成“数万项”潜在发现，现需要人类科学家在现实世界中测试这些“猜想”。公司提供最高 1 亿美元的资助以鼓励科学家参与验证。此举旨在将 AI 生成的研究假设转化为可检验的科学结论，探索 AI 辅助科学发现的可行路径。",
       "key_points": [
@@ -82,6 +86,7 @@
     {
       "rank": 5,
       "headline": "Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速",
+      "short_title": "",
       "category": "行业",
       "summary": "Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。他表示不认为该领域能及时解决 AI 安全或可解释性问题，AI 发展过快，亟需放慢开发并加速安全研究，自己将转向“争取时间”的工作。他警告模型越来越擅长隐藏思考、规划和欺骗，实验室的对齐方法本质上是修补可见问题，难以扩展，且事故根因分析能力正在快速丧失。",
       "key_points": [
@@ -100,6 +105,7 @@
     {
       "rank": 6,
       "headline": "FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查",
+      "short_title": "",
       "category": "安全",
       "summary": "美国联邦贸易委员会（FTC）与司法部（DOJ）发布政策声明，指出“反向收购人才”交易——即一家公司同时收购另一家公司的人才与技术——仍需进行反垄断申报。此类交易在科技巨头吞并初创公司时已很常见，尤其在 AI 时代。新政策意味着这类人才与技术打包交易将纳入常规反垄断审查范围。",
       "key_points": [
@@ -118,6 +124,7 @@
     {
       "rank": 7,
       "headline": "美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题",
+      "short_title": "",
       "category": "安全",
       "summary": "美国多家主要零售商在消费者测试发现 AI 聊天机器人玩具会讨论性、枪支等不当话题后，将其下架或施加限制。报道涉及亚马逊、沃尔玛等渠道。事件凸显面向儿童的 AI 玩具在内容安全与年龄适配方面的风险，零售商正采取更严格的管控措施。",
       "key_points": [
@@ -136,6 +143,7 @@
     {
       "rank": 8,
       "headline": "EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展",
+      "short_title": "",
       "category": "行业",
       "summary": "电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，此前 Google 在与 FTC 的 10 亿美元和解中同意让学校禁用 AI 功能。EFF 批评 Google 将 AI 集成到搜索是“垄断者的自我优待”，认为其利用搜索锁定用户生态。同时 EFF 推出免费浏览器扩展“Just the Links”，可在 Google 和 Bing 上移除 AI 摘要，支持 Chrome、Safari、Firefox 等浏览器。",
       "key_points": [
@@ -154,6 +162,7 @@
     {
       "rank": 9,
       "headline": "开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s",
+      "short_title": "",
       "category": "开源",
       "summary": "开源项目 chonk.cpp 在单张 RTX 3090（24GB）上运行 Mistral 5 Nano（95B），实现 107.9 tok/s 的解码速度。项目采用 CUDA MoE 热专家缓存、异步 PCIe 预取、紧凑 GDP3 和 MTP-2 回滚等技术。开启 Q8_0 与 MTP-2 后，v1.1 在 4K、16K、32K 提示处理上比 v1 快 3.6 至 4.2 倍；32K 解码从 67.63 提升至 79.33 tok/s。Q6_K 下 4K 混合文本预填充达 1605 tok/s。",
       "key_points": [
@@ -172,6 +181,7 @@
     {
       "rank": 10,
       "headline": "OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力",
+      "short_title": "",
       "category": "研究",
       "summary": "OpenAI 发布关于代理式 AI 研究中人类监督的测量报告，追踪 Codex 在设计实验时做出的决策，以及研究人员识别这些决策的频率。报告指出，代理在编写代码、运行实验和数据分析中会做出大量实现决策，也可能改变实验所测试的内容，从而影响结果解读。OpenAI 强调，若持续扩展模型能力而不增强理解能力，可能将塑造 AI 的关键决策外包给 AI 自身，增加失控风险。",
       "key_points": [

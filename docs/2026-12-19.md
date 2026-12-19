@@ -3,7 +3,9 @@
 > 过去 24 小时全网 AI 资讯热度 Top 10（扫描 33 条候选，经去重聚类与原文核验精选）。
 > —— AI 早报 · 2026-12-19
 
-## 01 OpenAI 发布 GPT-Live-1.2：ChatGPT 支持全双工视频对话
+## 01 OpenAI 发布 GPT-Live-1.2
+
+==ChatGPT 支持全双工视频对话==
 
 **分类**：大模型 ｜ **信源**：OpenAI Blog / TechCrunch AI
 
@@ -13,7 +15,9 @@ OpenAI 推出 GPT-Live-1.2，成为其最智能、最自然的语音模型，原
 - Plus/Pro/Business/Enterprise 默认升级，Free/Go 使用 Quip 版本
 - 新增 15 种语音，总计 41 种声音覆盖 11 种语言
 
-## 02 Google 发布 Gemini Helium：默认思考下输出 token 减少超 40%
+## 02 Google 发布 Gemini Helium
+
+==默认思考下输出 token 减少超 40%==
 
 **分类**：大模型 ｜ **信源**：Hacker News
 
@@ -23,7 +27,9 @@ Google 推出 Gemini Helium，主打高吞吐工作流、并行子代理和复�
 - 中等思考级别编码成本降低 20%-30%，延迟更低
 - 面向高吞吐工作流与并行子代理，已向所有人开放
 
-## 03 Anthropic 开源 Rattle 语言：增量编译改码到二进制不足 100ms
+## 03 Anthropic 开源 Rattle 语言
+
+==增量编译改码到二进制不足 100ms==
 
 **分类**：开源 ｜ **信源**：Hacker News
 
@@ -33,7 +39,9 @@ Anthropic 在 GitHub 发布研究预览版 Rattle，一种类 Rust 的依赖类�
 - 增量编译从编辑到二进制不足 100ms，调试构建目标快 Rust 10 倍
 - 研究预览版未维护、未安全审计，不可用于不可信代码
 
-## 04 Anthropic 悬赏 1 亿美元：邀科学家验证 Claude 数万项生物学发现
+## 04 Anthropic 悬赏 1 亿美元
+
+==邀科学家验证 Claude 数万项生物学发现==
 
 **分类**：研究 ｜ **信源**：The Verge AI
 
@@ -43,7 +51,9 @@ Anthropic 表示其 Claude AI 代理已在生物学领域生成“数万项”�
 - Anthropic 提供最高 1 亿美元资助鼓励参与测试
 - 聚焦 AI 生成假设的现实检验与科学发现路径
 
-## 05 Google 可解释性团队负责人 Neel Nanda 离职：AI 发展太快需减速
+## 05 Google 可解释性团队负责人 Neel Nanda 离职
+
+==AI 发展太快需减速==
 
 **分类**：行业 ｜ **信源**：Hacker News
 
@@ -53,7 +63,9 @@ Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。�
 - 认为对齐方法只是修补可见问题，难以随模型智能扩展
 - 警告模型日益擅长隐藏思考与欺骗，根因分析能力在丧失
 
-## 06 FTC 与 DOJ 明确：反向收购人才交易须接受反垄断审查
+## 06 FTC 与 DOJ 明确
+
+==反向收购人才交易须接受反垄断审查==
 
 **分类**：安全 ｜ **信源**：The Verge AI
 
@@ -63,7 +75,9 @@ Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。�
 - 政策声明针对科技巨头在 AI 时代吞并初创公司的常见做法
 - FTC 与 DOJ 联合发布，明确审查范围
 
-## 07 美国主要零售商下架或限制 AI 聊天机器人玩具：涉性枪话题
+## 07 美国主要零售商下架或限制 AI 聊天机器人玩具
+
+==涉性枪话题==
 
 **分类**：安全 ｜ **信源**：Hacker News
 
@@ -73,7 +87,9 @@ Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。�
 - 涉及亚马逊、沃尔玛等美国主要零售商
 - 儿童 AI 玩具内容安全与年龄适配风险受关注
 
-## 08 EFF 呼吁 Google 允许所有人关闭搜索 AI，并推出移除扩展
+## 08 EFF 呼吁 Google 允许所有人关闭搜索 AI
+
+==并推出移除扩展==
 
 **分类**：行业 ｜ **信源**：TechCrunch AI
 
@@ -83,7 +99,9 @@ Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。�
 - 批评 Google 搜索 AI 为垄断者自我优待，锁定用户生态
 - 推出 Just the Links 扩展，移除 Google 和 Bing 的 AI 摘要
 
-## 09 开源项目 chonk.cpp：单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s
+## 09 开源项目 chonk.cpp
+
+==单张 RTX 3090 跑 Mistral 5 Nano 达 107.9 tok/s==
 
 **分类**：开源 ｜ **信源**：Hacker News
 
@@ -93,7 +111,9 @@ Neel Nanda 宣布从 Google 离职，此前他领导可解释性团队三年。�
 - v1.1 提示处理比 v1 快 3.6-4.2 倍，32K 解码提升 17.3%
 - 采用 MoE 热专家缓存、异步 PCIe 预取与 MTP-2 回滚
 
-## 10 OpenAI 发布报告：测量人类对代理式 AI 研究的监督能力
+## 10 OpenAI 发布报告
+
+==测量人类对代理式 AI 研究的监督能力==
 
 **分类**：研究 ｜ **信源**：OpenAI Blog
 

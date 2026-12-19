@@ -58,6 +58,7 @@ class ReportItem:
     headline: str
     category: str
     summary: str
+    short_title: str = ""
     key_points: list[str] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
     primary_url: str = ""
@@ -67,6 +68,7 @@ class ReportItem:
         return {
             "rank": self.rank,
             "headline": self.headline,
+            "short_title": self.short_title,
             "category": self.category,
             "summary": self.summary,
             "key_points": self.key_points,
@@ -80,6 +82,7 @@ class ReportItem:
         return cls(
             rank=int(data.get("rank", 0)),
             headline=str(data.get("headline", "")).strip(),
+            short_title=str(data.get("short_title", "")).strip(),
             category=str(data.get("category", "AI")).strip(),
             summary=str(data.get("summary", "")).strip(),
             key_points=[str(p).strip() for p in data.get("key_points", []) if str(p).strip()],

@@ -1125,6 +1125,32 @@ button, input, select {
     }).join("");
   }
 
+  function splitWechatHeading(headline, shortTitle) {
+    var text = String(headline || "").trim();
+    var st = String(shortTitle || "").trim();
+    if (st) {
+      var sub = "";
+      var ci = text.indexOf("：");
+      if (ci === -1) ci = text.indexOf(": ");
+      if (ci !== -1) sub = text.slice(ci + 1).trim();
+      if (sub === st) sub = "";
+      return { head: st, sub: sub };
+    }
+    var seps = ["：", ": ", "，", "；"];
+    for (var i = 0; i < seps.length; i++) {
+      var idx = text.indexOf(seps[i]);
+      if (idx !== -1) {
+        var h = text.slice(0, idx).trim();
+        var tail = text.slice(idx + seps[i].length).trim();
+        var maxLen = i < 2 ? 32 : 28;
+        if (h.length >= 4 && h.length <= maxLen) {
+          return { head: h, sub: tail };
+        }
+      }
+    }
+    return { head: text, sub: "" };
+  }
+
   function buildWechatHtml(themeId) {
     var t = WECHAT_THEMES[0];
     for (var i = 0; i < WECHAT_THEMES.length; i++) {
@@ -1159,11 +1185,12 @@ button, input, select {
     for (var j = 0; j < items.length; j++) {
       var it = items[j];
       var num = it.rank < 10 ? "0" + it.rank : String(it.rank);
+      var heading = splitWechatHeading(it.headline, it.short_title);
       html.push(
-        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:34px 0 18px 0;font-family:' + font + ';">' +
+        '<h2 style="font-size:17px;font-weight:bold;text-align:center;color:' + t.deep + ';line-height:28px;margin:34px 0 12px 0;font-family:' + font + ';">' +
           '<span style="display:inline-block;border-bottom:1px solid ' + t.tableBorder + ';padding-bottom:6px;max-width:100%;box-sizing:border-box;line-height:28px;">' +
             '<span style="display:inline-block;width:26px;height:26px;box-sizing:border-box;line-height:24px;text-align:center;border:1px solid ' + t.primary + ';border-radius:4px;color:' + t.primary + ';font-weight:bold;font-size:13px;margin-right:10px;vertical-align:middle;font-family:' + font + ';">' + num + '</span>' +
-            '<span style="vertical-align:middle;">' + escHtml(it.headline) + '</span>' +
+            '<span style="vertical-align:middle;">' + escHtml(heading.head) + '</span>' +
           '</span>' +
         '</h2>'
       );
@@ -1173,8 +1200,16 @@ button, input, select {
       if (it.sources && it.sources.length) metaLine.push('信源：' + escHtml(it.sources.join(" / ")));
       if (metaLine.length) {
         html.push(
-          '<p style="font-size:13px;line-height:22px;color:' + t.gray + ';text-align:center;margin:0 0 14px 0;font-family:' + font + ';">' +
+          '<p style="font-size:13px;line-height:22px;color:' + t.gray + ';text-align:center;margin:0 0 12px 0;font-family:' + font + ';">' +
             metaLine.join(" ｜ ") +
+          '</p>'
+        );
+      }
+
+      if (heading.sub) {
+        html.push(
+          '<p style="font-size:15px;line-height:26px;font-weight:bold;color:' + t.text + ';text-align:left;margin:0 0 10px 0;font-family:' + font + ';">' +
+            '<span style="color:' + t.primary + ';">▸ </span>' + escHtml(heading.sub) +
           '</p>'
         );
       }

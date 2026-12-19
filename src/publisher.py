@@ -37,6 +37,36 @@ def format_brief_text(report: DailyReport) -> str:
     return "\n".join(lines)
 
 
+def split_wechat_heading(headline: str, short_title: str = "") -> tuple[str, str]:
+    """将长快讯标题拆分为「公众号短标题（单行）」与「副标亮点」。"""
+    text = (headline or "").strip()
+    if short_title and short_title.strip():
+        sub = text
+        for sep in ("：", ":"):
+            if sep in text:
+                sub = text.split(sep, 1)[1].strip()
+                break
+        if sub == short_title.strip():
+            sub = ""
+        return short_title.strip(), sub
+
+    for sep in ("：", ": "):
+        if sep in text:
+            head, tail = text.split(sep, 1)
+            head, tail = head.strip(), tail.strip()
+            if 4 <= len(head) <= 32:
+                return head, tail
+
+    for sep in ("，", "；"):
+        if sep in text:
+            head, tail = text.split(sep, 1)
+            head, tail = head.strip(), tail.strip()
+            if 4 <= len(head) <= 28:
+                return head, tail
+
+    return text, ""
+
+
 def format_wechat_markdown(report: DailyReport) -> str:
     """生成符合 tinywan-wechat-format 约定的公众号 Markdown 文稿。"""
     _, month, day = report.date_str.split("-")
@@ -50,8 +80,12 @@ def format_wechat_markdown(report: DailyReport) -> str:
     ]
     for item in report.items:
         num = f"{item.rank:02d}"
-        lines.append(f"## {num} {item.headline}")
+        short_head, subtitle = split_wechat_heading(item.headline, item.short_title)
+        lines.append(f"## {num} {short_head}")
         lines.append("")
+        if subtitle:
+            lines.append(f"=={subtitle}==")
+            lines.append("")
         if item.sources:
             lines.append(f"**分类**：{item.category} ｜ **信源**：{' / '.join(item.sources)}")
             lines.append("")

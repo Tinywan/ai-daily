@@ -18,7 +18,10 @@ WRITER_SYSTEM_PROMPT = """你是一名顶级中文 AI 科技媒体主编，负�
    - 中文撰写，保留专有名词/模型名/人名（如 OpenAI、Gemini、Claude、DeepSeek、MCP）。
    - 控制在 22~38 个汉字之间，信息密度高，格式参考：「主语 + 动作：核心亮点/关键数据」。
    - 例如：「Anthropic 发布验证型语言 Rattle：改码到出二进制仅 100ms」。
-2. **summary（详情摘要）**：
+2. **short_title（公众号章节短标题）**：
+   - 控制在 6~14 个字以内，确保手机端单行显示不折行，不含冒号。
+   - 例如：「Anthropic 开源 Rattle 语言」「OpenAI 发布 GPT-Live-1.2」。
+3. **summary（详情摘要）**：
    - 3~4 句客观、克制、信息量足的中文解读，说明背景、核心变化和意义。
 3. **key_points（核心要点）**：
    - 2~3 条简短要点，每条 15~35 字，突出具体数字、技术规格或影响。
@@ -31,6 +34,7 @@ WRITER_SYSTEM_PROMPT = """你是一名顶级中文 AI 科技媒体主编，负�
     {
       "rank": 1,
       "headline": "...",
+      "short_title": "...",
       "category": "大模型|开源|产品|研究|安全|具身智能|算力|行业",
       "summary": "...",
       "key_points": ["要点1", "要点2"]
@@ -106,6 +110,7 @@ class ReportWriter:
                 )
                 generated = by_rank.get(topic.rank, {})
                 headline = str(generated.get("headline") or topic.headline).strip()
+                short_title = str(generated.get("short_title") or "").strip()
                 category = str(generated.get("category") or topic.category).strip()
                 summary = str(generated.get("summary") or (matched[0].summary if matched else "")).strip()
                 key_points = [
@@ -117,6 +122,7 @@ class ReportWriter:
                     ReportItem(
                         rank=topic.rank,
                         headline=headline,
+                        short_title=short_title,
                         category=category,
                         summary=summary or headline,
                         key_points=key_points,
