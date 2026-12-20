@@ -45,6 +45,7 @@ def docker_exec(
     *,
     input_bytes: bytes | None = None,
     check: bool = True,
+    discard_output: bool = False,
 ) -> subprocess.CompletedProcess:
     full_cmd = [
         "docker",
@@ -68,11 +69,12 @@ def docker_exec(
             *cmd,
         ]
     )
+    out_target = subprocess.DEVNULL if discard_output else subprocess.PIPE
     return subprocess.run(
         full_cmd,
         input=input_bytes,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
+        stdout=out_target,
+        stderr=out_target,
         check=check,
     )
 
@@ -113,20 +115,79 @@ def find_target_window(windows: list[tuple[str, str]], target_name: str) -> tupl
     return None
 
 
+def _parse_window_size(container: str, wid: str) -> tuple[int, int] | None:
+    """读取窗口宽高，失败时返回 None。"""
+    res = docker_exec(container, ["xdotool", "getwindowgeometry", "--shell", wid], check=False)
+    if res.returncode != 0:
+        return None
+    width = 0
+    height = 0
+    for line in res.stdout.decode("utf-8", errors="ignore").splitlines():
+        if line.startswith("WIDTH="):
+            try:
+                width = int(line.split("=", 1)[1].strip())
+            except ValueError:
+                return None
+        elif line.startswith("HEIGHT="):
+            try:
+                height = int(line.split("=", 1)[1].strip())
+            except ValueError:
+                return None
+    if width > 100 and height > 100:
+        return (width, height)
+    return None
+
+
 def send_to_container_window(container: str, wid: str, message: str) -> None:
-    """将早报写入容器剪贴板并在目标群窗口内粘贴发送。"""
-    # 写入容器内 X11 CLIPBOARD
+    """将早报写入容器剪贴板并在目标群窗口内清空草稿后粘贴发送。"""
+    first_line = message.splitlines()[0] if message else ""
+    logger.info("准备粘贴发送消息首行: %s", first_line)
+
+    # 显式按 UTF8_STRING 写入容器内 X11 CLIPBOARD，避免 xclip 子进程占用管道
     docker_exec(
         container,
-        ["xclip", "-selection", "clipboard", "-in"],
+        ["xclip", "-selection", "clipboard", "-t", "UTF8_STRING", "-in"],
         input_bytes=message.encode("utf-8"),
         check=True,
+        discard_output=True,
     )
     time.sleep(0.2)
 
-    # 激活目标独立群窗口并确保焦点落在输入框区域
+    # 回读校验，确保剪贴板未被旧内容或浏览器同步覆盖
+    verify_res = docker_exec(
+        container,
+        ["xclip", "-selection", "clipboard", "-t", "UTF8_STRING", "-o"],
+        check=True,
+    )
+    actual_text = verify_res.stdout.decode("utf-8", errors="replace").replace("\r\n", "\n")
+    expected_text = message.replace("\r\n", "\n")
+    if actual_text != expected_text:
+        raise RuntimeError(
+            f"容器剪贴板回读校验失败 (expected len={len(expected_text)}, actual len={len(actual_text)})，已中止粘贴"
+        )
+
+    # 激活目标独立群窗口
     docker_exec(container, ["xdotool", "windowactivate", "--sync", wid], check=True)
     time.sleep(0.35)
+
+    # 点击底部输入框区域，确保键盘焦点落在输入框
+    size = _parse_window_size(container, wid)
+    if size is not None:
+        width, height = size
+        click_x = width // 2
+        click_y = max(20, height - 60)
+        docker_exec(
+            container,
+            ["xdotool", "mousemove", "--window", wid, str(click_x), str(click_y), "click", "1"],
+            check=True,
+        )
+        time.sleep(0.2)
+
+    # 清空输入框内可能残留的旧草稿
+    docker_exec(container, ["xdotool", "key", "--clearmodifiers", "ctrl+a"], check=True)
+    time.sleep(0.15)
+    docker_exec(container, ["xdotool", "key", "--clearmodifiers", "BackSpace"], check=True)
+    time.sleep(0.15)
 
     # 粘贴并回车发送
     docker_exec(container, ["xdotool", "key", "--clearmodifiers", "ctrl+v"], check=True)
