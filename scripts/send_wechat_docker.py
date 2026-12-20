@@ -26,9 +26,11 @@ import subprocess
 import sys
 import time
 import urllib.request
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+CN_TZ = timezone(timedelta(hours=8))
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -196,15 +198,24 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--list-windows", action="store_true", help="列出容器内当前可见的所有微信窗口")
     parser.add_argument("--dry-run", action="store_true", help="仅校验容器窗口与早报文本，不实际发送")
     parser.add_argument("--force", action="store_true", help="忽略今日已发送记录，强制重发")
+    parser.add_argument("--allow-stale", action="store_true", help="允许发送非今日日期的早报")
     return parser.parse_args()
 
 
 def main() -> int:
     load_dotenv(ROOT_DIR / ".env")
+    log_dir = ROOT_DIR / "logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    handlers: list[logging.Handler] = [
+        logging.FileHandler(log_dir / "wechat_docker.log", encoding="utf-8"),
+    ]
+    if sys.stderr is not None:
+        handlers.append(logging.StreamHandler())
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s [%(levelname)s] %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
+        handlers=handlers,
     )
     args = parse_args()
 
@@ -226,6 +237,20 @@ def main() -> int:
         logger.error("未指定目标群名！请传 --targets \"群名\" 或在 .env 配置 WECHAT_DOCKER_TARGETS")
         return 1
 
+    site_base = os.getenv("SITE_BASE_URL", "https://ai.tinywan.com").strip().rstrip("/")
+    data = load_latest_report(args.source, f"{site_base}/latest.json")
+    date_str = data.get("date_str", "")
+    brief_text = format_brief_from_json(data)
+
+    today_cn = datetime.now(CN_TZ).strftime("%Y-%m-%d")
+    if date_str != today_cn and not (args.allow_stale or args.force or args.dry_run):
+        logger.error(
+            "远端早报日期 (%s) 不是今天 (%s)，跳过发送以避免重发旧报（强发请加 --allow-stale）",
+            date_str,
+            today_cn,
+        )
+        return 1
+
     resolved: list[tuple[str, str, str]] = []
     missing: list[str] = []
     for target in targets:
@@ -244,11 +269,6 @@ def main() -> int:
             ", ".join(missing),
         )
         return 1
-
-    site_base = os.getenv("SITE_BASE_URL", "https://ai.tinywan.com").strip().rstrip("/")
-    data = load_latest_report(args.source, f"{site_base}/latest.json")
-    date_str = data.get("date_str", "")
-    brief_text = format_brief_from_json(data)
 
     if args.dry_run:
         logger.info("[DRY-RUN] 容器窗口校验全部通过，共 %d 个固定目标。", len(resolved))
