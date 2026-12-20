@@ -263,12 +263,18 @@ def main() -> int:
             missing.append(target)
 
     if missing:
-        logger.error(
-            "容器 [%s] 内未找到以下独立群窗口: %s。请打开 http://localhost:4000 在微信中双击该群弹出独立窗口后再试。",
+        if not resolved:
+            logger.error(
+                "容器 [%s] 内未找到以下独立群窗口: %s。请打开 http://localhost:4000 在微信中双击该群弹出独立窗口后再试。",
+                container,
+                ", ".join(missing),
+            )
+            return 1
+        logger.warning(
+            "容器 [%s] 内以下独立群窗口未打开，本次跳过: %s",
             container,
             ", ".join(missing),
         )
-        return 1
 
     if args.dry_run:
         logger.info("[DRY-RUN] 容器窗口校验全部通过，共 %d 个固定目标。", len(resolved))
