@@ -75,5 +75,25 @@ class TestWeChatDockerHelpers(unittest.TestCase):
         self.assertEqual(img.getpixel((1, 1)), (255, 255, 255))
 
 
+@unittest.skipUnless(HAS_PIL and sys.platform == "win32", "Requires Pillow and Windows")
+class TestWeChatWinHelpers(unittest.TestCase):
+    def test_find_green_send_button(self) -> None:
+        from PIL import Image, ImageDraw
+
+        from scripts import send_wechat_win as swin
+
+        img = Image.new("RGB", (200, 200), (255, 255, 255))
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((174, 180, 198, 192), fill=(230, 230, 230))
+        self.assertIsNone(swin.find_green_send_button(img))
+
+        draw.rectangle((174, 180, 198, 192), fill=(7, 193, 96))
+        btn = swin.find_green_send_button(img)
+        self.assertIsNotNone(btn)
+        cx, cy = btn
+        self.assertTrue(174 <= cx <= 198)
+        self.assertTrue(180 <= cy <= 192)
+
+
 if __name__ == "__main__":
     unittest.main()

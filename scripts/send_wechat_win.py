@@ -575,28 +575,91 @@ def ensure_foreground(hwnd: int, *, keep_topmost: bool = False) -> None:
         activate_window(hwnd, keep_topmost=keep_topmost)
 
 
-def _clear_and_paste_send(hwnd: int, click_x: int, click_y: int, message: str, *, keep_topmost: bool = True) -> None:
+def find_green_send_button(img) -> tuple[int, int] | None:
+    """检测微信右下角是否出现绿色「发送」按钮 (#07c160)，返回窗口相对中心坐标；灰色/未出现则返回 None。"""
+    import numpy as np
+
+    rgb = np.array(img.convert("RGB"))
+    h, w, _ = rgb.shape
+    x1 = int(w * 0.85)
+    y1 = int(h * 0.85)
+    roi = rgb[y1:h, x1:w].astype(np.int16)
+    r, g, b = roi[:, :, 0], roi[:, :, 1], roi[:, :, 2]
+    mask = (g >= 140) & ((g - r) >= 40) & ((g - b) >= 35)
+    ys, xs = np.nonzero(mask)
+    if xs.size < 80:
+        return None
+    return x1 + int(xs.mean()), y1 + int(ys.mean())
+
+
+def _clear_and_paste_send(
+    hwnd: int,
+    click_x: int,
+    click_y: int,
+    message: str,
+    log_dir: Path,
+    *,
+    keep_topmost: bool = True,
+) -> None:
     first_line = message.splitlines()[0] if message else ""
     logger.info("准备粘贴发送消息首行: %s", first_line)
 
-    ensure_foreground(hwnd, keep_topmost=keep_topmost)
-    click_screen(click_x, click_y)
-    time.sleep(0.2)
-    press_combo(VK_CONTROL, VK_A)
-    time.sleep(0.15)
-    press_key(VK_BACK)
-    time.sleep(0.15)
+    btn = None
+    last_paste_img = None
+    for attempt in range(2):
+        target_y = click_y - (30 if attempt == 1 else 0)
+        ensure_foreground(hwnd, keep_topmost=keep_topmost)
+        click_screen(click_x, target_y)
+        time.sleep(0.25)
+        press_combo(VK_CONTROL, VK_A)
+        time.sleep(0.15)
+        press_key(VK_BACK)
+        time.sleep(0.15)
 
-    set_clipboard_verified(message)
-    ensure_foreground(hwnd, keep_topmost=keep_topmost)
-    press_combo(VK_CONTROL, VK_V)
-    time.sleep(0.4)
+        set_clipboard_verified(message)
+        ensure_foreground(hwnd, keep_topmost=keep_topmost)
+        press_combo(VK_CONTROL, VK_V)
+        time.sleep(0.45)
+
+        last_paste_img = capture_window_printwindow(hwnd)
+        btn = find_green_send_button(last_paste_img)
+        if btn is not None:
+            logger.info("粘贴已确认（检测到绿色发送按钮 @ %s）", btn)
+            break
+        logger.warning("第 %d 次粘贴后未检测到绿色「发送」按钮，准备微调焦点重试", attempt + 1)
+
+    if btn is None:
+        ts = datetime.now(CN_TZ).strftime("%Y%m%d_%H%M%S")
+        shot_path = log_dir / f"wechat_win_paste_failed_{ts}.png"
+        if last_paste_img is not None:
+            last_paste_img.save(shot_path)
+        raise RuntimeError(f"粘贴后未检测到绿色「发送」按钮，未发送且未记录状态 (截图={shot_path.name})")
+
     ensure_foreground(hwnd, keep_topmost=keep_topmost)
     press_key(VK_RETURN)
-    time.sleep(0.5)
+    time.sleep(0.6)
+
+    after_return_img = capture_window_printwindow(hwnd)
+    btn2 = find_green_send_button(after_return_img)
+    if btn2 is not None:
+        left, top, _, _ = get_window_rect(hwnd)
+        logger.info("Return 后发送按钮仍为绿色，改为直接点击发送按钮 (%d, %d)", left + btn2[0], top + btn2[1])
+        ensure_foreground(hwnd, keep_topmost=keep_topmost)
+        click_screen(left + btn2[0], top + btn2[1])
+        time.sleep(0.6)
+
+        after_click_img = capture_window_printwindow(hwnd)
+        btn3 = find_green_send_button(after_click_img)
+        if btn3 is not None:
+            ts = datetime.now(CN_TZ).strftime("%Y%m%d_%H%M%S")
+            shot_path = log_dir / f"wechat_win_send_failed_{ts}.png"
+            after_click_img.save(shot_path)
+            raise RuntimeError(f"点击发送按钮后消息仍滞留在输入框，未确认送达 (截图={shot_path.name})")
+
+    logger.info("发送闭环校验通过（粘贴变绿 -> 发送变灰）")
 
 
-def send_to_chat_window(hwnd: int, message: str) -> None:
+def send_to_chat_window(hwnd: int, message: str, log_dir: Path) -> None:
     """在已弹出的独立群窗口内清空草稿并校验剪贴板后粘贴发送。"""
     set_window_topmost(hwnd, True)
     try:
@@ -604,7 +667,7 @@ def send_to_chat_window(hwnd: int, message: str) -> None:
         left, top, right, bottom = get_window_rect(hwnd)
         click_x = (left + right) // 2
         click_y = max(top + 20, bottom - 60)
-        _clear_and_paste_send(hwnd, click_x, click_y, message, keep_topmost=True)
+        _clear_and_paste_send(hwnd, click_x, click_y, message, log_dir, keep_topmost=True)
     finally:
         set_window_topmost(hwnd, False)
 
@@ -682,7 +745,7 @@ def send_via_main_window(
             logger.info("当前已处于目标会话 [%s]，标题栏 OCR 校验通过: %r", target, cur_header_text.replace("\n", " | "))
             click_x = left + int(width * 0.60)
             click_y = top + int(height * 0.80)
-            _clear_and_paste_send(hwnd, click_x, click_y, message, keep_topmost=True)
+            _clear_and_paste_send(hwnd, click_x, click_y, message, log_dir, keep_topmost=True)
             return True, cur_header_text
 
         list_x1, list_y1, list_x2, list_y2 = int(cw * 0.05), int(ch * 0.10), int(cw * 0.30), int(ch * 0.72)
@@ -705,7 +768,7 @@ def send_via_main_window(
                     logger.info("标题栏 OCR 校验通过: [%s]", target)
                     click_x = left + int(width * 0.60)
                     click_y = top + int(height * 0.80)
-                    _clear_and_paste_send(hwnd, click_x, click_y, message, keep_topmost=True)
+                    _clear_and_paste_send(hwnd, click_x, click_y, message, log_dir, keep_topmost=True)
                     return True, after_txt
                 break
 
@@ -782,7 +845,7 @@ def send_via_main_window(
                 logger.info("标题栏 OCR 校验通过: [%s]", target)
                 click_x = left + int(width * 0.60)
                 click_y = top + int(height * 0.80)
-                _clear_and_paste_send(hwnd, click_x, click_y, message, keep_topmost=True)
+                _clear_and_paste_send(hwnd, click_x, click_y, message, log_dir, keep_topmost=True)
                 return True, header_text
     finally:
         set_window_topmost(hwnd, False)
@@ -1019,7 +1082,7 @@ def main() -> int:
         logger.info("正在发送到 [%s] (%d/%d)...", target, idx + 1, len(pending_targets))
         try:
             if target in popout_map:
-                send_to_chat_window(popout_map[target][0], brief_text)
+                send_to_chat_window(popout_map[target][0], brief_text, log_dir)
             else:
                 ok, reason = send_via_main_window(main_hwnd, target, brief_text, log_dir)
                 if not ok:
