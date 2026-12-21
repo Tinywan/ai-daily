@@ -18,7 +18,7 @@ if ($Uninstall) {
 }
 
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
-$ScriptPath = Join-Path $RepoRoot 'scripts\send_wechat_docker.py'
+$ScriptPath = Join-Path $RepoRoot 'scripts\send_wechat_win.py'
 $Pythonw = Join-Path $RepoRoot '.venv\Scripts\pythonw.exe'
 $Python = Join-Path $RepoRoot '.venv\Scripts\python.exe'
 
@@ -39,7 +39,7 @@ if (-not (Test-Path $ScriptPath)) {
 $Action = New-ScheduledTaskAction -Execute $Exe -Argument $ScriptPath -WorkingDirectory $RepoRoot
 $Trigger = New-ScheduledTaskTrigger -Daily -At $At
 $Settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
-$Description = "Daily $At push AI daily report to fixed WeChat groups via wechat-selkies container"
+$Description = "Daily $At push AI daily report to fixed WeChat groups via local Windows WeChat"
 
 Register-ScheduledTask `
     -TaskName $TaskName `

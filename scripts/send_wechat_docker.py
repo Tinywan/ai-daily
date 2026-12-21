@@ -238,6 +238,33 @@ def get_ocr_engine():
     return _OCR_ENGINE
 
 
+def ocr_image_items(img) -> list[tuple[str, tuple[int, int]]]:
+    """对 PIL Image 执行本地 OCR，返回 [(文本, (中心x, 中心y)), ...]。"""
+    import numpy as np
+
+    engine = get_ocr_engine()
+    out = engine(np.array(img))
+    items: list[tuple[str, tuple[int, int]]] = []
+    if hasattr(out, "boxes") and hasattr(out, "txts") and out.boxes is not None and out.txts:
+        for box, txt in zip(out.boxes, out.txts):
+            label = str(txt).strip()
+            if not label:
+                continue
+            cx = int(sum(float(p[0]) for p in box) / len(box))
+            cy = int(sum(float(p[1]) for p in box) / len(box))
+            items.append((label, (cx, cy)))
+    elif isinstance(out, tuple) and out[0]:
+        for entry in out[0]:
+            if len(entry) >= 2:
+                box, label = entry[0], str(entry[1]).strip()
+                if not label:
+                    continue
+                cx = int(sum(float(p[0]) for p in box) / len(box))
+                cy = int(sum(float(p[1]) for p in box) / len(box))
+                items.append((label, (cx, cy)))
+    return items
+
+
 def ocr_image_text(img) -> str:
     """对 PIL Image 执行本地 OCR，按行返回识别文本。"""
     import numpy as np
