@@ -178,6 +178,52 @@ def render_static_site(
     return daily_file
 
 
+def send_dingtalk_markdown(title: str, text: str, timeout: float = 15.0) -> bool:
+    """发送钉钉自定义机器人 Markdown 消息，返回是否成功（绝不记录 webhook 或 secret）。"""
+    webhook = os.getenv("DINGTALK_WEBHOOK", "").strip()
+    if not webhook:
+        logger.info("DINGTALK_WEBHOOK not configured; skipped DingTalk markdown message.")
+        return False
+
+    secret = os.getenv("DINGTALK_SECRET", "").strip()
+    url = webhook
+    if secret:
+        timestamp = str(round(time.time() * 1000))
+        string_to_sign = f"{timestamp}\n{secret}".encode("utf-8")
+        hmac_code = hmac.new(secret.encode("utf-8"), string_to_sign, digestmod=hashlib.sha256).digest()
+        sign = urllib.parse.quote_plus(base64.b64encode(hmac_code))
+        sep = "&" if "?" in webhook else "?"
+        url = f"{webhook}{sep}timestamp={timestamp}&sign={sign}"
+
+    payload = {
+        "msgtype": "markdown",
+        "markdown": {
+            "title": title,
+            "text": text,
+        },
+    }
+    try:
+        with httpx.Client(timeout=timeout) as client:
+            resp = client.post(url, json=payload)
+            resp.raise_for_status()
+            body = {}
+            try:
+                body = resp.json()
+            except ValueError:
+                body = {}
+        errcode = body.get("errcode", body.get("code", 0))
+        if errcode not in (0, None, "0"):
+            errmsg = body.get("errmsg") or body.get("msg") or str(body)
+            logger.error("DingTalk rejected message (code=%s): %s", errcode, errmsg)
+            return False
+        logger.info("Sent DingTalk markdown message [%s] successfully.", title)
+        return True
+    except Exception as exc:
+        # 避免异常文本携带带签名的完整 URL
+        logger.error("Failed to send DingTalk markdown message [%s]: %s", title, type(exc).__name__)
+        return False
+
+
 class MultiChannelPublisher:
     """多渠道推送器：按环境变量自动启用钉钉、飞书、企业微信、Telegram。"""
 
@@ -208,25 +254,11 @@ class MultiChannelPublisher:
         return sent_channels
 
     def _push_dingtalk(self, report: DailyReport, brief_text: str) -> None:
-        webhook = os.getenv("DINGTALK_WEBHOOK", "").strip()
-        secret = os.getenv("DINGTALK_SECRET", "").strip()
-        url = webhook
-        if secret:
-            timestamp = str(round(time.time() * 1000))
-            string_to_sign = f"{timestamp}\n{secret}".encode("utf-8")
-            hmac_code = hmac.new(secret.encode("utf-8"), string_to_sign, digestmod=hashlib.sha256).digest()
-            sign = urllib.parse.quote_plus(base64.b64encode(hmac_code))
-            sep = "&" if "?" in webhook else "?"
-            url = f"{webhook}{sep}timestamp={timestamp}&sign={sign}"
-
-        payload = {
-            "msgtype": "markdown",
-            "markdown": {
-                "title": f"{report.title} | {report.date_str}",
-                "text": brief_text.replace("\n", "  \n"),
-            },
-        }
-        self._post_json("dingtalk", url, payload)
+        send_dingtalk_markdown(
+            title=f"{report.title} | {report.date_str}",
+            text=brief_text.replace("\n", "  \n"),
+            timeout=self.timeout,
+        )
 
     def _push_feishu(self, brief_text: str) -> None:
         webhook = os.getenv("FEISHU_WEBHOOK", "").strip()

@@ -25,10 +25,28 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
+
+from src.publisher import send_dingtalk_markdown
+
 CN_TZ = timezone(timedelta(hours=8))
 CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 logger = logging.getLogger("daily_local")
+
+
+def notify_failure(reason: str, *, dry_run: bool = False) -> None:
+    if dry_run:
+        return
+    now_str = datetime.now(CN_TZ).strftime("%Y-%m-%d %H:%M:%S")
+    text = (
+        f"### 🚨 AI 早报本机任务失败\n\n"
+        f"- **时间**：{now_str}\n"
+        f"- **原因**：{reason}\n"
+        f"- **日志**：`logs/daily_local.log`"
+    )
+    send_dingtalk_markdown("🚨 AI 早报本机任务失败", text)
 
 
 def run_cmd(
@@ -144,6 +162,7 @@ def main() -> int:
         gen_res = run_cmd(cmd, timeout=300)
     except Exception as exc:
         logger.error("执行 src.main 异常: %s", exc)
+        notify_failure(f"执行 src.main 异常: {exc}", dry_run=args.dry_run)
         return 1
 
     if gen_res.stdout:
@@ -151,12 +170,14 @@ def main() -> int:
             logger.info("[src.main] %s", line)
     if gen_res.returncode != 0:
         logger.error("src.main 执行失败 (exit=%d)", gen_res.returncode)
+        notify_failure(f"src.main 执行失败 (exit={gen_res.returncode})", dry_run=args.dry_run)
         return gen_res.returncode
 
     # Step D: 校验今日 latest.json
     generated_date = report_date_from_local()
     if generated_date != today_cn:
         logger.error("生成后 docs/latest.json 日期异常: expected=%s got=%s", today_cn, generated_date)
+        notify_failure(f"生成后 latest.json 日期异常 (expected={today_cn}, got={generated_date})", dry_run=args.dry_run)
         return 1
 
     if args.dry_run:
@@ -166,7 +187,9 @@ def main() -> int:
     # Step E: 提交并推送 docs/ 与 data/news.db
     add_res = run_cmd(["git", "add", "docs/", "data/news.db"], timeout=60)
     if add_res.returncode != 0:
-        logger.error("git add 失败: %s", (add_res.stdout or "").strip())
+        err = (add_res.stdout or "").strip()
+        logger.error("git add 失败: %s", err)
+        notify_failure(f"git add 失败: {err[:200]}")
         return 1
 
     diff_res = run_cmd(["git", "diff", "--cached", "--quiet"], timeout=30)
@@ -177,20 +200,25 @@ def main() -> int:
     commit_msg = f"chore(daily): update AI daily report {today_cn}"
     commit_res = run_cmd(["git", "commit", "-m", commit_msg], timeout=60)
     if commit_res.returncode != 0:
-        logger.error("git commit 失败: %s", (commit_res.stdout or "").strip())
+        err = (commit_res.stdout or "").strip()
+        logger.error("git commit 失败: %s", err)
+        notify_failure(f"git commit 失败: {err[:200]}")
         return 1
     logger.info("git commit 成功: %s", commit_msg)
 
+    last_err = ""
     for attempt in (1, 2):
         push_res = run_cmd(["git", "push", "origin", "main"], timeout=90)
         if push_res.returncode == 0:
             logger.info("git push origin main 成功。")
             return 0
-        logger.warning("git push 第 %d 次失败: %s", attempt, (push_res.stdout or "").strip())
+        last_err = (push_res.stdout or "").strip()
+        logger.warning("git push 第 %d 次失败: %s", attempt, last_err)
         if attempt == 1:
             time.sleep(5)
 
     logger.error("git push origin main 连续失败。")
+    notify_failure(f"git push origin main 连续失败: {last_err[:200]}")
     return 1
 
 
