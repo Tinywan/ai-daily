@@ -20,36 +20,6 @@
     },
     {
       "rank": 2,
-      "headline": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：700 points，323 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.fermionresearch.com/research/neutrino-2/",
-      "related_urls": [
-        "https://www.fermionresearch.com/research/neutrino-2/"
-      ]
-    },
-    {
-      "rank": 3,
-      "headline": "Opus 5.6 passes Opus 5.5 as most condescending model",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：274 points，162 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://micjm.com/blog/opus-5.6-most-condescending/",
-      "related_urls": [
-        "https://micjm.com/blog/opus-5.6-most-condescending/"
-      ]
-    },
-    {
-      "rank": 4,
       "headline": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
       "short_title": "",
       "category": "开源",
@@ -64,22 +34,22 @@
       ]
     },
     {
-      "rank": 5,
-      "headline": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "rank": 3,
+      "headline": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：133 points，47 comments。",
+      "summary": "Hacker News 热门讨论：700 points，323 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://devin.ai/blog/neon-vs-opus",
+      "primary_url": "https://www.fermionresearch.com/research/neutrino-2/",
       "related_urls": [
-        "https://devin.ai/blog/neon-vs-opus"
+        "https://www.fermionresearch.com/research/neutrino-2/"
       ]
     },
     {
-      "rank": 6,
+      "rank": 4,
       "headline": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
       "short_title": "",
       "category": "社区热议",
@@ -94,7 +64,7 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 5,
       "headline": "OpenAI has banned composing music in Codex",
       "short_title": "",
       "category": "社区热议",
@@ -109,7 +79,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 6,
       "headline": "Did OpenAI just ban Codex from composing music through code?",
       "short_title": "",
       "category": "社区热议",
@@ -124,7 +94,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 7,
       "headline": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
       "short_title": "",
       "category": "社区热议",
@@ -139,24 +109,54 @@
       ]
     },
     {
-      "rank": 10,
-      "headline": "Announcing Rust 1.101.0",
+      "rank": 8,
+      "headline": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
       "short_title": "",
-      "category": "编程",
-      "summary": "The Rust team is happy to announce a new version of Rust, 1.101.0. Rust is a programming language empowering everyone to build reliable and efficient software. If you have a previous version of Rust installed via rustup , you can get 1.101.0 with: $ rustup update stable If you don't have it already, you can get rustup from the appropriate page on our website, and check out the detailed release notes for 1.101.0 . If you'd like to help us out by testing future releases, you might consider updatin",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：92 points，30 comments。",
       "key_points": [],
       "sources": [
-        "Rust Official Blog"
+        "Hacker News"
       ],
-      "primary_url": "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+      "primary_url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
       "related_urls": [
-        "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/"
+        "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "short_title": "",
+      "category": "深度观点",
+      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite , youtube , datasette , datasette-lite , alex-garcia , b",
+      "key_points": [],
+      "sources": [
+        "Simon Willison"
+      ],
+      "primary_url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "related_urls": [
+        "https://simonwillison.net/2026/Dec/24/dbshare-town/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "科技爱好者周刊（第 425 期）：数学末日",
+      "short_title": "",
+      "category": "中文资讯",
+      "summary": "这里记录每周值得分享的科技内容，周五发布。...",
+      "key_points": [],
+      "sources": [
+        "阮一峰的网络日志"
+      ],
+      "primary_url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
+      "related_urls": [
+        "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html"
       ]
     }
   ],
-  "total_fetched": 89,
-  "total_candidates": 107,
+  "total_fetched": 84,
+  "total_candidates": 106,
   "site_url": "https://ai.tinywan.com/2026-12-25.html",
-  "generated_at": "2026-12-25 07:45 (UTC+8)",
+  "generated_at": "2026-12-25 11:06 (UTC+8)",
   "mode": "fallback"
 }
