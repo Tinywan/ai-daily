@@ -1,84 +1,64 @@
-# AI 早报 | 12月25日 周五
+# AI 早报 | 12月26日 周六
 
-> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 106 条候选，经去重聚类与原文核验精选）。
-> —— AI 早报 · 2026-12-25
+> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 89 条候选，经去重聚类与原文核验精选）。
+> —— AI 早报 · 2026-12-26
 
 ### 今日速览
 
-1. **Jensen Huang says Nvidia will now be a frontier AI model company**
-2. **yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android**
-3. **Neutrino-2: Frontier 26B Reasoning in 4.8 GB**
-4. **OpenAI Codex now refuses to compose original music via MIDI, notation, and code**
-5. **OpenAI has banned composing music in Codex**
-6. **Did OpenAI just ban Codex from composing music through code?**
-7. **Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?**
-8. **Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]**
-9. **Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)**
-10. **科技爱好者周刊（第 425 期）：数学末日**
+1. **Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?**
+2. **Inference Cooperative**
+3. **Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails**
+4. **Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows**
+5. **Pelican brass band Christmas carols**
+6. **How I build and release Datasette plugins (Datasette Advent Day 25)**
+7. **科技爱好者周刊（第 425 期）：数学末日**
+8. **Dev Mystery Hunt**
+9. **What makes a Quantum Programming Language?**
+10. **What are you doing this weekend?**
 
 ---
 
-## 01 Jensen Huang says Nvidia will now be a frontier AI model company
+## 01 Ask HN
+
+==Does Anthropic use opted-out Claude traces to build RL environments?==
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：1051 points，639 comments。
+Hacker News 热门讨论：235 points，162 comments。
 
-## 02 yetone/alma
-
-==AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android==
-
-**分类**：开源 ｜ **信源**：GitHub Trending
-
-开源项目 yetone/alma（近 7 天获 873 Stars）：AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android
-
-## 03 Neutrino-2
-
-==Frontier 26B Reasoning in 4.8 GB==
+## 02 Inference Cooperative
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：700 points，323 comments。
+Hacker News 热门讨论：263 points，97 comments。
 
-## 04 OpenAI Codex now refuses to compose original music via MIDI, notation, and code
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：426 points，180 comments。
-
-## 05 OpenAI has banned composing music in Codex
+## 03 Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：338 points，211 comments。
+Hacker News 热门讨论：140 points，89 comments。
 
-## 06 Did OpenAI just ban Codex from composing music through code?
+## 04 Daedlock/hyperbox
 
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：198 points，74 comments。
-
-## 07 Ask HN
-
-==Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?==
+==Hyper fast email client. Linux, macOS and Windows==
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：118 points，121 comments。
+Hacker News 热门讨论：85 points，31 comments。
 
-## 08 Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：92 points，30 comments。
-
-## 09 Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)
+## 05 Pelican brass band Christmas carols
 
 **分类**：深度观点 ｜ **信源**：Simon Willison
 
-Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite , youtube , datasette , datasette-lite , alex-garcia , b
+For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude
 
-## 10 科技爱好者周刊（第 425 期）
+## 06 How I build and release Datasette plugins (Datasette Advent Day 25)
+
+**分类**：深度观点 ｜ **信源**：Simon Willison
+
+How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . Tags: youtube , datasette
+
+## 07 科技爱好者周刊（第 425 期）
 
 ==数学末日==
 
@@ -86,9 +66,27 @@ Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) d
 
 这里记录每周值得分享的科技内容，周五发布。...
 
+## 08 Dev Mystery Hunt
+
+**分类**：编程 ｜ **信源**：Lobsters
+
+Hey all! I'm excited to announce Dev Mystery Hunt! It is a set of eight leisurely programming puzzles set in a silly retro MMO world, which you can solve in any programming language you want, in any order you want. Difficulty: I hand-crafted the puzzles to be below the difficulty level of Advent of Code. AI: I made the game without the use of AI and the general idea is that people would enjoy the puzzles without outsourcing them to AI as well. Available at https://devmysteryhunt.lamdera.app , op
+
+## 09 What makes a Quantum Programming Language?
+
+**分类**：编程 ｜ **信源**：Lobsters
+
+Comments
+
+## 10 What are you doing this weekend?
+
+**分类**：编程 ｜ **信源**：Lobsters
+
+Feel free to tell what you plan on doing this weekend and even ask for help or feedback. Please keep in mind it’s more than OK to do nothing at all too!
+
 ---
 
 > [!TIP]
 > 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。
 
-完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-25.html`
+完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-26.html`

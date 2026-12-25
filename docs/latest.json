@@ -1,145 +1,100 @@
 {
-  "date_str": "2026-12-25",
-  "weekday_cn": "周五",
+  "date_str": "2026-12-26",
+  "weekday_cn": "周六",
   "title": "AI 早报",
   "items": [
     {
       "rank": 1,
-      "headline": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "headline": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：1051 points，639 comments。",
+      "summary": "Hacker News 热门讨论：235 points，162 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "primary_url": "https://news.ycombinator.com/item?id=51050528",
       "related_urls": [
-        "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        "https://news.ycombinator.com/item?id=51050528"
       ]
     },
     {
       "rank": 2,
-      "headline": "yetone/alma: AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "headline": "Inference Cooperative",
       "short_title": "",
-      "category": "开源",
-      "summary": "开源项目 yetone/alma（近 7 天获 873 Stars）：AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：263 points，97 comments。",
       "key_points": [],
       "sources": [
-        "GitHub Trending"
+        "Hacker News"
       ],
-      "primary_url": "https://github.com/yetone/alma",
+      "primary_url": "https://docs.inference.coop/",
       "related_urls": [
-        "https://github.com/yetone/alma"
+        "https://docs.inference.coop/"
       ]
     },
     {
       "rank": 3,
-      "headline": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "headline": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：700 points，323 comments。",
+      "summary": "Hacker News 热门讨论：140 points，89 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "primary_url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
       "related_urls": [
-        "https://www.fermionresearch.com/research/neutrino-2/"
+        "https://twitter.com/_sholtodouglas/status/2136543791209455758"
       ]
     },
     {
       "rank": 4,
-      "headline": "OpenAI Codex now refuses to compose original music via MIDI, notation, and code",
+      "headline": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：426 points，180 comments。",
+      "summary": "Hacker News 热门讨论：85 points，31 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://github.com/openai/codex/issues/70477",
+      "primary_url": "https://github.com/daedlock/hyperbox",
       "related_urls": [
-        "https://github.com/openai/codex/issues/70477"
+        "https://github.com/daedlock/hyperbox"
       ]
     },
     {
       "rank": 5,
-      "headline": "OpenAI has banned composing music in Codex",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：338 points，211 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.reddit.com/r/codex/s/Tgrc4tzo4a",
-      "related_urls": [
-        "https://www.reddit.com/r/codex/s/Tgrc4tzo4a"
-      ]
-    },
-    {
-      "rank": 6,
-      "headline": "Did OpenAI just ban Codex from composing music through code?",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：198 points，74 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/",
-      "related_urls": [
-        "https://www.reddit.com/r/codex/comments/1ysbqke/did_openai_just_ban_codex_from_composing_music/"
-      ]
-    },
-    {
-      "rank": 7,
-      "headline": "Ask HN: Is leasing Apple Studio M5 Ultra 256GB RAM the best AI subscription?",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：118 points，121 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://news.ycombinator.com/item?id=51039208",
-      "related_urls": [
-        "https://news.ycombinator.com/item?id=51039208"
-      ]
-    },
-    {
-      "rank": 8,
-      "headline": "Anthropic took $265.62, locked my account 48h later, and refused any refund [pdf]",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：92 points，30 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf",
-      "related_urls": [
-        "https://rockdesk.io/Evidence_Packet_TS-01a2a3d0.pdf"
-      ]
-    },
-    {
-      "rank": 9,
-      "headline": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24)",
+      "headline": "Pelican brass band Christmas carols",
       "short_title": "",
       "category": "深度观点",
-      "summary": "Sharing SQLite databases with others on dbshare.town (Datasette Advent Day 24) dbshare.town is Alex Garcia's project that supports publishing SQLite databases using the AT Protocol that backs Bluesky. In today's Datasette Advent video Alex shows how it works, its integration with Datasette Lite, and how using AT Protocol means Alex doesn't have to host any of the shared files himself despite operating the dbshare.town service. Tags: sqlite , youtube , datasette , datasette-lite , alex-garcia , b",
+      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
       "key_points": [],
       "sources": [
         "Simon Willison"
       ],
-      "primary_url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "primary_url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
       "related_urls": [
-        "https://simonwillison.net/2026/Dec/24/dbshare-town/"
+        "https://simonwillison.net/2026/Dec/25/pelican-brass-band/"
       ]
     },
     {
-      "rank": 10,
+      "rank": 6,
+      "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "short_title": "",
+      "category": "深度观点",
+      "summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . Tags: youtube , datasette",
+      "key_points": [],
+      "sources": [
+        "Simon Willison"
+      ],
+      "primary_url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "related_urls": [
+        "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
+      ]
+    },
+    {
+      "rank": 7,
       "headline": "科技爱好者周刊（第 425 期）：数学末日",
       "short_title": "",
       "category": "中文资讯",
@@ -152,11 +107,56 @@
       "related_urls": [
         "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html"
       ]
+    },
+    {
+      "rank": 8,
+      "headline": "Dev Mystery Hunt",
+      "short_title": "",
+      "category": "编程",
+      "summary": "Hey all! I'm excited to announce Dev Mystery Hunt! It is a set of eight leisurely programming puzzles set in a silly retro MMO world, which you can solve in any programming language you want, in any order you want. Difficulty: I hand-crafted the puzzles to be below the difficulty level of Advent of Code. AI: I made the game without the use of AI and the general idea is that people would enjoy the puzzles without outsourcing them to AI as well. Available at https://devmysteryhunt.lamdera.app , op",
+      "key_points": [],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://www.youtube.com/watch?v=GLnhonvVacE",
+      "related_urls": [
+        "https://www.youtube.com/watch?v=GLnhonvVacE"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "What makes a Quantum Programming Language?",
+      "short_title": "",
+      "category": "编程",
+      "summary": "Comments",
+      "key_points": [],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://abhamra.com/blog/what-makes-a-quantum-pl/",
+      "related_urls": [
+        "https://abhamra.com/blog/what-makes-a-quantum-pl/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "What are you doing this weekend?",
+      "short_title": "",
+      "category": "编程",
+      "summary": "Feel free to tell what you plan on doing this weekend and even ask for help or feedback. Please keep in mind it’s more than OK to do nothing at all too!",
+      "key_points": [],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
+      "related_urls": [
+        "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend"
+      ]
     }
   ],
-  "total_fetched": 84,
-  "total_candidates": 106,
-  "site_url": "https://ai.tinywan.com/2026-12-25.html",
-  "generated_at": "2026-12-25 11:06 (UTC+8)",
+  "total_fetched": 71,
+  "total_candidates": 89,
+  "site_url": "https://ai.tinywan.com/2026-12-26.html",
+  "generated_at": "2026-12-26 07:45 (UTC+8)",
   "mode": "fallback"
 }
