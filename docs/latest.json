@@ -1,162 +1,162 @@
 {
-  "date_str": "2026-12-26",
-  "weekday_cn": "周六",
+  "date_str": "2026-12-27",
+  "weekday_cn": "周日",
   "title": "AI 早报",
   "items": [
     {
       "rank": 1,
-      "headline": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "headline": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：235 points，162 comments。",
+      "summary": "Hacker News 热门讨论：702 points，297 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://news.ycombinator.com/item?id=51050528",
+      "primary_url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
       "related_urls": [
-        "https://news.ycombinator.com/item?id=51050528"
+        "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
       ]
     },
     {
       "rank": 2,
-      "headline": "Inference Cooperative",
+      "headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：263 points，97 comments。",
+      "summary": "Hacker News 热门讨论：246 points，140 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://docs.inference.coop/",
+      "primary_url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
       "related_urls": [
-        "https://docs.inference.coop/"
+        "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
       ]
     },
     {
       "rank": 3,
-      "headline": "Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails",
+      "headline": "Ask HN: How are you hoping to build a business in the AI era?",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：140 points，89 comments。",
+      "summary": "Hacker News 热门讨论：159 points，190 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://twitter.com/_sholtodouglas/status/2136543791209455758",
+      "primary_url": "https://news.ycombinator.com/item?id=51063812",
       "related_urls": [
-        "https://twitter.com/_sholtodouglas/status/2136543791209455758"
+        "https://news.ycombinator.com/item?id=51063812"
       ]
     },
     {
       "rank": 4,
-      "headline": "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "headline": "Superintelligence 1: 72.9M SOTA frontier reasoning language model",
       "short_title": "",
-      "category": "开源",
-      "summary": "开源项目 context-dot-dev/blood-browser（近 7 天获 386 Stars）：A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：216 points，129 comments。",
       "key_points": [],
       "sources": [
-        "GitHub Trending"
+        "Hacker News"
       ],
-      "primary_url": "https://github.com/context-dot-dev/blood-browser",
+      "primary_url": "https://github.com/CyberTofue/Superintelligence-1",
       "related_urls": [
-        "https://github.com/context-dot-dev/blood-browser"
+        "https://github.com/CyberTofue/Superintelligence-1"
       ]
     },
     {
       "rank": 5,
-      "headline": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+      "headline": "Bash is the only tool a coding agent needs",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：85 points，31 comments。",
+      "summary": "Hacker News 热门讨论：113 points，114 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://github.com/daedlock/hyperbox",
+      "primary_url": "https://ytimesy.com/blog/bash-only",
       "related_urls": [
-        "https://github.com/daedlock/hyperbox"
+        "https://ytimesy.com/blog/bash-only"
       ]
     },
     {
       "rank": 6,
-      "headline": "I Built a Ruby Compiler",
+      "headline": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：107 points，60 comments。",
+      "summary": "Hacker News 热门讨论：91 points，105 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "primary_url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
       "related_urls": [
-        "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+        "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
       ]
     },
     {
       "rank": 7,
-      "headline": "Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux",
+      "headline": "Is buffer overflow detection already clean in Qwen3-32B?",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：84 points，62 comments。",
+      "summary": "Hacker News 热门讨论：92 points，19 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://regolith-desktop.com/",
+      "primary_url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
       "related_urls": [
-        "https://regolith-desktop.com/"
+        "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b"
       ]
     },
     {
       "rank": 8,
-      "headline": "Pelican brass band Christmas carols",
+      "headline": "Quoting Sholto Douglas, Anthropic",
       "short_title": "",
       "category": "深度观点",
-      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
+      "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing. — Sholto Douglas, Anthropic , in respon",
       "key_points": [],
       "sources": [
         "Simon Willison"
       ],
-      "primary_url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+      "primary_url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
       "related_urls": [
-        "https://simonwillison.net/2026/Dec/25/pelican-brass-band/"
+        "https://simonwillison.net/2026/Dec/26/sholto-douglas/"
       ]
     },
     {
       "rank": 9,
-      "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+      "headline": "What’s happening with Project Amber?",
       "short_title": "",
-      "category": "深度观点",
-      "summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . Tags: youtube , datasette",
+      "category": "编程",
+      "summary": "An exploration of five experimental Java language features for deconstruction, reconstruction, patterns, and conversion.",
       "key_points": [],
       "sources": [
-        "Simon Willison"
+        "Inside Java"
       ],
-      "primary_url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "primary_url": "https://inside.java/2026/12/26/project-amber-whats-happening/",
       "related_urls": [
-        "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/"
+        "https://inside.java/2026/12/26/project-amber-whats-happening/"
       ]
     },
     {
       "rank": 10,
-      "headline": "Dev Mystery Hunt",
+      "headline": "CLF: A Dependent Logical Framework for Concurrent Computations (2004)",
       "short_title": "",
       "category": "编程",
-      "summary": "Hey all! I'm excited to announce Dev Mystery Hunt! It is a set of eight leisurely programming puzzles set in a silly retro MMO world, which you can solve in any programming language you want, in any order you want. Difficulty: I hand-crafted the puzzles to be below the difficulty level of Advent of Code. AI: I made the game without the use of AI and the general idea is that people would enjoy the puzzles without outsourcing them to AI as well. Available at https://devmysteryhunt.lamdera.app , op",
+      "summary": "Comments",
       "key_points": [],
       "sources": [
         "Lobsters"
       ],
-      "primary_url": "https://www.youtube.com/watch?v=GLnhonvVacE",
+      "primary_url": "https://www.cs.cmu.edu/~fp/papers/clf04.pdf",
       "related_urls": [
-        "https://www.youtube.com/watch?v=GLnhonvVacE"
+        "https://www.cs.cmu.edu/~fp/papers/clf04.pdf"
       ]
     }
   ],
-  "total_fetched": 67,
-  "total_candidates": 80,
-  "site_url": "https://ai.tinywan.com/2026-12-26.html",
-  "generated_at": "2026-12-26 10:59 (UTC+8)",
+  "total_fetched": 69,
+  "total_candidates": 81,
+  "site_url": "https://ai.tinywan.com/2026-12-27.html",
+  "generated_at": "2026-12-27 07:45 (UTC+8)",
   "mode": "fallback"
 }

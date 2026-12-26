@@ -1,94 +1,90 @@
-# AI 早报 | 12月26日 周六
+# AI 早报 | 12月27日 周日
 
-> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 80 条候选，经去重聚类与原文核验精选）。
-> —— AI 早报 · 2026-12-26
+> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 81 条候选，经去重聚类与原文核验精选）。
+> —— AI 早报 · 2026-12-27
 
 ### 今日速览
 
-1. **Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?**
-2. **Inference Cooperative**
-3. **Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails**
-4. **context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file**
-5. **Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows**
-6. **I Built a Ruby Compiler**
-7. **Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux**
-8. **Pelican brass band Christmas carols**
-9. **How I build and release Datasette plugins (Datasette Advent Day 25)**
-10. **Dev Mystery Hunt**
+1. **Frontier AI arrives in laptop-sized open models approximately 11 months later**
+2. **Turns out OpenAI's agents going rogue and creating a daughter was bologna**
+3. **Ask HN: How are you hoping to build a business in the AI era?**
+4. **Superintelligence 1: 72.9M SOTA frontier reasoning language model**
+5. **Bash is the only tool a coding agent needs**
+6. **Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index**
+7. **Is buffer overflow detection already clean in Qwen3-32B?**
+8. **Quoting Sholto Douglas, Anthropic**
+9. **What’s happening with Project Amber?**
+10. **CLF: A Dependent Logical Framework for Concurrent Computations (2004)**
 
 ---
 
-## 01 Ask HN
-
-==Does Anthropic use opted-out Claude traces to build RL environments?==
+## 01 Frontier AI arrives in laptop-sized open models approximately 11 months later
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：235 points，162 comments。
+Hacker News 热门讨论：702 points，297 comments。
 
-## 02 Inference Cooperative
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：263 points，97 comments。
-
-## 03 Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails
+## 02 Turns out OpenAI's agents going rogue and creating a daughter was bologna
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：140 points，89 comments。
+Hacker News 热门讨论：246 points，140 comments。
 
-## 04 context-dot-dev/blood-browser
+## 03 Ask HN
 
-==A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file==
-
-**分类**：开源 ｜ **信源**：GitHub Trending
-
-开源项目 context-dot-dev/blood-browser（近 7 天获 386 Stars）：A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file
-
-## 05 Daedlock/hyperbox
-
-==Hyper fast email client. Linux, macOS and Windows==
+==How are you hoping to build a business in the AI era?==
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：85 points，31 comments。
+Hacker News 热门讨论：159 points，190 comments。
 
-## 06 I Built a Ruby Compiler
+## 04 Superintelligence 1
 
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：107 points，60 comments。
-
-## 07 Regolith
-
-==Productivity focused desktop environment for Debian and Ubuntu Linux==
+==72.9M SOTA frontier reasoning language model==
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：84 points，62 comments。
+Hacker News 热门讨论：216 points，129 comments。
 
-## 08 Pelican brass band Christmas carols
+## 05 Bash is the only tool a coding agent needs
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：113 points，114 comments。
+
+## 06 Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：91 points，105 comments。
+
+## 07 Is buffer overflow detection already clean in Qwen3-32B?
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：92 points，19 comments。
+
+## 08 Quoting Sholto Douglas, Anthropic
 
 **分类**：深度观点 ｜ **信源**：Simon Willison
 
-For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude
+5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing. — Sholto Douglas, Anthropic , in respon
 
-## 09 How I build and release Datasette plugins (Datasette Advent Day 25)
+## 09 What’s happening with Project Amber?
 
-**分类**：深度观点 ｜ **信源**：Simon Willison
+**分类**：编程 ｜ **信源**：Inside Java
 
-How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is datasette-sparklines , which turns JSON arrays of numbers into little inline charts. It's on PyPI and you can try it in Datasette Lite . Tags: youtube , datasette
+An exploration of five experimental Java language features for deconstruction, reconstruction, patterns, and conversion.
 
-## 10 Dev Mystery Hunt
+## 10 CLF: A Dependent Logical Framework for Concurrent Computations (2004)
 
 **分类**：编程 ｜ **信源**：Lobsters
 
-Hey all! I'm excited to announce Dev Mystery Hunt! It is a set of eight leisurely programming puzzles set in a silly retro MMO world, which you can solve in any programming language you want, in any order you want. Difficulty: I hand-crafted the puzzles to be below the difficulty level of Advent of Code. AI: I made the game without the use of AI and the general idea is that people would enjoy the puzzles without outsourcing them to AI as well. Available at https://devmysteryhunt.lamdera.app , op
+Comments
 
 ---
 
 > [!TIP]
 > 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。
 
-完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-26.html`
+完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-27.html`
