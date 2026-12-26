@@ -50,6 +50,21 @@
     },
     {
       "rank": 4,
+      "headline": "context-dot-dev/blood-browser: A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "short_title": "",
+      "category": "开源",
+      "summary": "开源项目 context-dot-dev/blood-browser（近 7 天获 386 Stars）：A headless browser written from scratch in Blood: HTML, Markdown, screenshots, Playwright, Puppeteer, Selenium and MCP in one file",
+      "key_points": [],
+      "sources": [
+        "GitHub Trending"
+      ],
+      "primary_url": "https://github.com/context-dot-dev/blood-browser",
+      "related_urls": [
+        "https://github.com/context-dot-dev/blood-browser"
+      ]
+    },
+    {
+      "rank": 5,
       "headline": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
       "short_title": "",
       "category": "社区热议",
@@ -64,7 +79,37 @@
       ]
     },
     {
-      "rank": 5,
+      "rank": 6,
+      "headline": "I Built a Ruby Compiler",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：107 points，60 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "related_urls": [
+        "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：84 points，62 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://regolith-desktop.com/",
+      "related_urls": [
+        "https://regolith-desktop.com/"
+      ]
+    },
+    {
+      "rank": 8,
       "headline": "Pelican brass band Christmas carols",
       "short_title": "",
       "category": "深度观点",
@@ -79,7 +124,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 9,
       "headline": "How I build and release Datasette plugins (Datasette Advent Day 25)",
       "short_title": "",
       "category": "深度观点",
@@ -94,22 +139,7 @@
       ]
     },
     {
-      "rank": 7,
-      "headline": "科技爱好者周刊（第 425 期）：数学末日",
-      "short_title": "",
-      "category": "中文资讯",
-      "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-      "key_points": [],
-      "sources": [
-        "阮一峰的网络日志"
-      ],
-      "primary_url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html",
-      "related_urls": [
-        "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html"
-      ]
-    },
-    {
-      "rank": 8,
+      "rank": 10,
       "headline": "Dev Mystery Hunt",
       "short_title": "",
       "category": "编程",
@@ -122,41 +152,11 @@
       "related_urls": [
         "https://www.youtube.com/watch?v=GLnhonvVacE"
       ]
-    },
-    {
-      "rank": 9,
-      "headline": "What makes a Quantum Programming Language?",
-      "short_title": "",
-      "category": "编程",
-      "summary": "Comments",
-      "key_points": [],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://abhamra.com/blog/what-makes-a-quantum-pl/",
-      "related_urls": [
-        "https://abhamra.com/blog/what-makes-a-quantum-pl/"
-      ]
-    },
-    {
-      "rank": 10,
-      "headline": "What are you doing this weekend?",
-      "short_title": "",
-      "category": "编程",
-      "summary": "Feel free to tell what you plan on doing this weekend and even ask for help or feedback. Please keep in mind it’s more than OK to do nothing at all too!",
-      "key_points": [],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend",
-      "related_urls": [
-        "https://lobste.rs/s/fny2xq/what_are_you_doing_this_weekend"
-      ]
     }
   ],
-  "total_fetched": 71,
-  "total_candidates": 89,
+  "total_fetched": 67,
+  "total_candidates": 80,
   "site_url": "https://ai.tinywan.com/2026-12-26.html",
-  "generated_at": "2026-12-26 07:45 (UTC+8)",
+  "generated_at": "2026-12-26 10:59 (UTC+8)",
   "mode": "fallback"
 }
