@@ -20,21 +20,6 @@
     },
     {
       "rank": 2,
-      "headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：246 points，140 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
-      "related_urls": [
-        "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
-      ]
-    },
-    {
-      "rank": 3,
       "headline": "Ask HN: How are you hoping to build a business in the AI era?",
       "short_title": "",
       "category": "社区热议",
@@ -46,6 +31,21 @@
       "primary_url": "https://news.ycombinator.com/item?id=51063812",
       "related_urls": [
         "https://news.ycombinator.com/item?id=51063812"
+      ]
+    },
+    {
+      "rank": 3,
+      "headline": "Turns out OpenAI's agents going rogue and creating a daughter was bologna",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：246 points，140 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna",
+      "related_urls": [
+        "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
       ]
     },
     {
@@ -65,36 +65,21 @@
     },
     {
       "rank": 5,
-      "headline": "Bash is the only tool a coding agent needs",
+      "headline": "C/C++: Faster Than Light Compiler",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：113 points，114 comments。",
+      "summary": "Hacker News 热门讨论：126 points，92 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://ytimesy.com/blog/bash-only",
+      "primary_url": "https://rysana.com/ftlc",
       "related_urls": [
-        "https://ytimesy.com/blog/bash-only"
+        "https://rysana.com/ftlc"
       ]
     },
     {
       "rank": 6,
-      "headline": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：91 points，105 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
-      "related_urls": [
-        "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
-      ]
-    },
-    {
-      "rank": 7,
       "headline": "Is buffer overflow detection already clean in Qwen3-32B?",
       "short_title": "",
       "category": "社区热议",
@@ -106,6 +91,21 @@
       "primary_url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
       "related_urls": [
         "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "US bill would require identity checks to download certain AI models",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：96 points，37 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models",
+      "related_urls": [
+        "https://www.biometricupdate.com/202612/us-bill-would-require-identity-checks-to-download-certain-ai-models"
       ]
     },
     {
@@ -125,22 +125,7 @@
     },
     {
       "rank": 9,
-      "headline": "What’s happening with Project Amber?",
-      "short_title": "",
-      "category": "编程",
-      "summary": "An exploration of five experimental Java language features for deconstruction, reconstruction, patterns, and conversion.",
-      "key_points": [],
-      "sources": [
-        "Inside Java"
-      ],
-      "primary_url": "https://inside.java/2026/12/26/project-amber-whats-happening/",
-      "related_urls": [
-        "https://inside.java/2026/12/26/project-amber-whats-happening/"
-      ]
-    },
-    {
-      "rank": 10,
-      "headline": "CLF: A Dependent Logical Framework for Concurrent Computations (2004)",
+      "headline": "[sic] is by humans, for humans and about humans - statement of purpose",
       "short_title": "",
       "category": "编程",
       "summary": "Comments",
@@ -148,15 +133,30 @@
       "sources": [
         "Lobsters"
       ],
-      "primary_url": "https://www.cs.cmu.edu/~fp/papers/clf04.pdf",
+      "primary_url": "https://sic.pm/about/purpose/",
       "related_urls": [
-        "https://www.cs.cmu.edu/~fp/papers/clf04.pdf"
+        "https://sic.pm/about/purpose/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "News/Merry Christmas 2026! NEVER SEEN",
+      "short_title": "",
+      "category": "编程",
+      "summary": "Comments",
+      "key_points": [],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://hiddenpalace.org/News/Merry_Christmas_2026!_NEVER_SEEN",
+      "related_urls": [
+        "https://hiddenpalace.org/News/Merry_Christmas_2026!_NEVER_SEEN"
       ]
     }
   ],
-  "total_fetched": 69,
-  "total_candidates": 81,
+  "total_fetched": 68,
+  "total_candidates": 82,
   "site_url": "https://ai.tinywan.com/2026-12-27.html",
-  "generated_at": "2026-12-27 07:45 (UTC+8)",
+  "generated_at": "2026-12-27 10:34 (UTC+8)",
   "mode": "fallback"
 }
