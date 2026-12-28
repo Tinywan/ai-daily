@@ -65,21 +65,6 @@
     },
     {
       "rank": 5,
-      "headline": "Model_Citizens: 40th Chaos Communication Congress",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：204 points，98 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://events.ccc.de/congress/2026/infos/startpage.html",
-      "related_urls": [
-        "https://events.ccc.de/congress/2026/infos/startpage.html"
-      ]
-    },
-    {
-      "rank": 6,
       "headline": "AI debt insurance cost surges to record level",
       "short_title": "",
       "category": "社区热议",
@@ -91,6 +76,21 @@
       "primary_url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
       "related_urls": [
         "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "Model_Citizens: 40th Chaos Communication Congress",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：204 points，98 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://events.ccc.de/congress/2026/infos/startpage.html",
+      "related_urls": [
+        "https://events.ccc.de/congress/2026/infos/startpage.html"
       ]
     },
     {
@@ -125,38 +125,38 @@
     },
     {
       "rank": 9,
-      "headline": "Publishing Git repos with a static site generator",
+      "headline": "M4 Max on Linux: up to 2.8× the battery life",
       "short_title": "",
-      "category": "深度观点",
-      "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. Via Lobste.rs Tags: git , open-source",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：141 points，62 comments。",
       "key_points": [],
       "sources": [
-        "Simon Willison"
+        "Hacker News"
       ],
-      "primary_url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "primary_url": "https://axxzywastaken.github.io/aurora-feed/",
       "related_urls": [
-        "https://simonwillison.net/2026/Dec/27/git-repos-static/"
+        "https://axxzywastaken.github.io/aurora-feed/"
       ]
     },
     {
       "rank": 10,
-      "headline": "Endings and Beginnings",
+      "headline": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
       "short_title": "",
-      "category": "深度观点",
-      "summary": "Endings and Beginnings Armin Ronacher's end-of-year review of the current state of agentic engineering and what needs to come next. There's a lot to think about in this one. I share Armin's concern that the people who have opted out of this new world are the people who's voices and experience are most needed to help guide us all in the right direction: Many of the people I worked with, learned from and spent time with have made the opposite choice. To many of my former colleagues I have lost the",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：93 points，69 comments。",
       "key_points": [],
       "sources": [
-        "Simon Willison"
+        "Hacker News"
       ],
-      "primary_url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "primary_url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
       "related_urls": [
-        "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/"
+        "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
       ]
     }
   ],
-  "total_fetched": 76,
-  "total_candidates": 80,
+  "total_fetched": 78,
+  "total_candidates": 94,
   "site_url": "https://ai.tinywan.com/2026-12-28.html",
-  "generated_at": "2026-12-28 07:45 (UTC+8)",
+  "generated_at": "2026-12-28 10:51 (UTC+8)",
   "mode": "fallback"
 }
