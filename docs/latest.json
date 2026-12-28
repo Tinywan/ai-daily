@@ -1,130 +1,40 @@
 {
-  "date_str": "2026-12-28",
-  "weekday_cn": "周一",
+  "date_str": "2026-12-29",
+  "weekday_cn": "周二",
   "title": "AI 早报",
   "items": [
     {
       "rank": 1,
-      "headline": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "headline": "Anthropic engineer confirms putting a trojan in Claude Desktop",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：488 points，246 comments。",
+      "summary": "Hacker News 热门讨论：2828 points，750 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://www.nippon.com/en/articles/-/58275",
+      "primary_url": "https://twitter.com/addyosmani/status/2137276318526148657",
       "related_urls": [
-        "https://www.nippon.com/en/articles/-/58275"
+        "https://twitter.com/addyosmani/status/2137276318526148657"
       ]
     },
     {
       "rank": 2,
-      "headline": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "headline": "Anthropic is stealing researchers' work and banning their accounts?",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：332 points，261 comments。",
+      "summary": "Hacker News 热门讨论：1741 points，511 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "primary_url": "https://twitter.com/centendwiz/status/2137249654743941211",
       "related_urls": [
-        "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        "https://twitter.com/centendwiz/status/2137249654743941211"
       ]
     },
     {
       "rank": 3,
-      "headline": "Asahi Linux Progress Report: Linux 7.4",
-      "short_title": "",
-      "category": "编程",
-      "summary": "Comments",
-      "key_points": [],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://asahilinux.org/2026/12/progress-report-7-4/",
-      "related_urls": [
-        "https://asahilinux.org/2026/12/progress-report-7-4/"
-      ]
-    },
-    {
-      "rank": 4,
-      "headline": "Dedicated cryptanalysis safeguards for Gemini",
-      "short_title": "",
-      "category": "官方发布",
-      "summary": "来自 Google DeepMind",
-      "key_points": [],
-      "sources": [
-        "Google DeepMind"
-      ],
-      "primary_url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-      "related_urls": [
-        "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
-      ]
-    },
-    {
-      "rank": 5,
-      "headline": "AI debt insurance cost surges to record level",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：143 points，75 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
-      "related_urls": [
-        "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de"
-      ]
-    },
-    {
-      "rank": 6,
-      "headline": "Model_Citizens: 40th Chaos Communication Congress",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：204 points，98 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://events.ccc.de/congress/2026/infos/startpage.html",
-      "related_urls": [
-        "https://events.ccc.de/congress/2026/infos/startpage.html"
-      ]
-    },
-    {
-      "rank": 7,
-      "headline": "Intel GPU D270: Software Ready for Evolving AI Models",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：139 points，68 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-      "related_urls": [
-        "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html"
-      ]
-    },
-    {
-      "rank": 8,
-      "headline": "Things AI won't do in 2027",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：94 points，91 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
-      "related_urls": [
-        "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027"
-      ]
-    },
-    {
-      "rank": 9,
       "headline": "M4 Max on Linux: up to 2.8× the battery life",
       "short_title": "",
       "category": "社区热议",
@@ -139,24 +49,114 @@
       ]
     },
     {
-      "rank": 10,
-      "headline": "Anthropic Employee: Claude 'Should Be Allowed to Kill in Some Circumstances'",
+      "rank": 4,
+      "headline": "Time to DeClaude",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：93 points，69 comments。",
+      "summary": "Hacker News 热门讨论：861 points，182 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "primary_url": "https://de-claude.net/",
       "related_urls": [
-        "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934"
+        "https://de-claude.net/"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "Linux man-pages are no longer maintained due to lack of funding",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：475 points，228 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "related_urls": [
+        "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "Check if Claude's trojan ran on your device",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：492 points，160 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "related_urls": [
+        "https://github.com/LayoutXML/Umber-Finch-check"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "SomebodyGPT – Humans Replace AI",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：373 points，175 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://somebodygpt.com/",
+      "related_urls": [
+        "https://somebodygpt.com/"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "farrashaykar/not-just-x: Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
+      "short_title": "",
+      "category": "开源",
+      "summary": "开源项目 farrashaykar/not-just-x（近 7 天获 633 Stars）：Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
+      "key_points": [],
+      "sources": [
+        "GitHub Trending"
+      ],
+      "primary_url": "https://github.com/farrashaykar/not-just-x",
+      "related_urls": [
+        "https://github.com/farrashaykar/not-just-x"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：335 points，107 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://news.ycombinator.com/item?id=51080871",
+      "related_urls": [
+        "https://news.ycombinator.com/item?id=51080871"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "AI in 2050: Three obsessions and a utopia",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：180 points，150 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+      "related_urls": [
+        "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/"
       ]
     }
   ],
-  "total_fetched": 78,
-  "total_candidates": 94,
-  "site_url": "https://ai.tinywan.com/2026-12-28.html",
-  "generated_at": "2026-12-28 10:51 (UTC+8)",
+  "total_fetched": 83,
+  "total_candidates": 102,
+  "site_url": "https://ai.tinywan.com/2026-12-29.html",
+  "generated_at": "2026-12-29 07:45 (UTC+8)",
   "mode": "fallback"
 }
