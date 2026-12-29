@@ -1,130 +1,10 @@
 {
-  "date_str": "2026-12-29",
-  "weekday_cn": "周二",
+  "date_str": "2026-12-30",
+  "weekday_cn": "周三",
   "title": "AI 早报",
   "items": [
     {
       "rank": 1,
-      "headline": "Anthropic is stealing researchers' work and banning their accounts?",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：1741 points，511 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "related_urls": [
-        "https://twitter.com/centendwiz/status/2137249654743941211"
-      ]
-    },
-    {
-      "rank": 2,
-      "headline": "Time to DeClaude",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：861 points，182 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://de-claude.net/",
-      "related_urls": [
-        "https://de-claude.net/"
-      ]
-    },
-    {
-      "rank": 3,
-      "headline": "Check if Claude's trojan ran on your device",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：492 points，160 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://github.com/LayoutXML/Umber-Finch-check",
-      "related_urls": [
-        "https://github.com/LayoutXML/Umber-Finch-check"
-      ]
-    },
-    {
-      "rank": 4,
-      "headline": "Linux man-pages are no longer maintained due to lack of funding",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：475 points，228 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
-      "related_urls": [
-        "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
-      ]
-    },
-    {
-      "rank": 5,
-      "headline": "The Mind of a DeepSeek Engineer",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：205 points，94 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
-      "related_urls": [
-        "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
-      ]
-    },
-    {
-      "rank": 6,
-      "headline": "SomebodyGPT – Humans Replace AI",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：373 points，175 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://somebodygpt.com/",
-      "related_urls": [
-        "https://somebodygpt.com/"
-      ]
-    },
-    {
-      "rank": 7,
-      "headline": "farrashaykar/not-just-x: Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
-      "short_title": "",
-      "category": "开源",
-      "summary": "开源项目 farrashaykar/not-just-x（近 7 天获 633 Stars）：Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
-      "key_points": [],
-      "sources": [
-        "GitHub Trending"
-      ],
-      "primary_url": "https://github.com/farrashaykar/not-just-x",
-      "related_urls": [
-        "https://github.com/farrashaykar/not-just-x"
-      ]
-    },
-    {
-      "rank": 8,
-      "headline": "Fraude – Anthropic Wall of Shame",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：236 points，45 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://edison-land.github.io/fraude/?lang=en",
-      "related_urls": [
-        "https://edison-land.github.io/fraude/?lang=en"
-      ]
-    },
-    {
-      "rank": 9,
       "headline": "Removing a fraud prevention test from Claude",
       "short_title": "",
       "category": "社区热议",
@@ -139,24 +19,144 @@
       ]
     },
     {
-      "rank": 10,
-      "headline": "FastAPI now supports MCP (powered by FastMCP)",
+      "rank": 2,
+      "headline": "andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+      "short_title": "",
+      "category": "开源",
+      "summary": "开源项目 andrew-babo/gflow4ai（近 7 天获 2063 Stars）：GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
+      "key_points": [],
+      "sources": [
+        "GitHub Trending"
+      ],
+      "primary_url": "https://github.com/andrew-babo/gflow4ai",
+      "related_urls": [
+        "https://github.com/andrew-babo/gflow4ai"
+      ]
+    },
+    {
+      "rank": 3,
+      "headline": "I'm starting to feel like I need a lawyer present when talking to Claude",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：187 points，44 comments。",
+      "summary": "Hacker News 热门讨论：880 points，393 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://fastapi.tiangolo.com/tutorial/mcp/",
+      "primary_url": "https://twitter.com/dennisivy11/status/2137618379943084101",
       "related_urls": [
-        "https://fastapi.tiangolo.com/tutorial/mcp/"
+        "https://twitter.com/dennisivy11/status/2137618379943084101"
+      ]
+    },
+    {
+      "rank": 4,
+      "headline": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：683 points，384 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "related_urls": [
+        "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "OpenRouter for Uncensored Models",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：691 points，234 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://openuncensored.com",
+      "related_urls": [
+        "https://openuncensored.com"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "Anthropic removes Claude feature that silently scanned your devices",
+      "short_title": "",
+      "category": "行业资讯",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and […]",
+      "key_points": [],
+      "sources": [
+        "The Verge AI"
+      ],
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "related_urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "Why Anthropic is a bad company",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：592 points，252 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://osano.ai/words/anthropic-is-evil",
+      "related_urls": [
+        "https://osano.ai/words/anthropic-is-evil"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "Every \"rogue AI\" incident was prompted to go rogue",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：455 points，226 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://emeraldbook.org/news/dec-2526-2/",
+      "related_urls": [
+        "https://emeraldbook.org/news/dec-2526-2/"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：417 points，111 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://github.com/simeronAI/marlin",
+      "related_urls": [
+        "https://github.com/simeronAI/marlin"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "Be careful, you cannot trust vibe coded projects even if they are open source",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：243 points，176 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html",
+      "related_urls": [
+        "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"
       ]
     }
   ],
-  "total_fetched": 83,
-  "total_candidates": 103,
-  "site_url": "https://ai.tinywan.com/2026-12-29.html",
-  "generated_at": "2026-12-29 12:39 (UTC+8)",
+  "total_fetched": 95,
+  "total_candidates": 115,
+  "site_url": "https://ai.tinywan.com/2026-12-30.html",
+  "generated_at": "2026-12-30 07:45 (UTC+8)",
   "mode": "fallback"
 }

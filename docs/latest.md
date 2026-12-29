@@ -1,88 +1,88 @@
-# AI 早报 | 12月29日 周二
+# AI 早报 | 12月30日 周三
 
-> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 103 条候选，经去重聚类与原文核验精选）。
-> —— AI 早报 · 2026-12-29
+> 过去 24 小时全网 AI 资讯热度 Top 10（扫描 115 条候选，经去重聚类与原文核验精选）。
+> —— AI 早报 · 2026-12-30
 
 ### 今日速览
 
-1. **Anthropic is stealing researchers' work and banning their accounts?**
-2. **Time to DeClaude**
-3. **Check if Claude's trojan ran on your device**
-4. **Linux man-pages are no longer maintained due to lack of funding**
-5. **The Mind of a DeepSeek Engineer**
-6. **SomebodyGPT – Humans Replace AI**
-7. **farrashaykar/not-just-x: Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.**
-8. **Fraude – Anthropic Wall of Shame**
-9. **Removing a fraud prevention test from Claude**
-10. **FastAPI now supports MCP (powered by FastMCP)**
+1. **Removing a fraud prevention test from Claude**
+2. **andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.**
+3. **I'm starting to feel like I need a lawyer present when talking to Claude**
+4. **Sony updates PlayStation privacy policy with AI rules users can't opt out of**
+5. **OpenRouter for Uncensored Models**
+6. **Anthropic removes Claude feature that silently scanned your devices**
+7. **Why Anthropic is a bad company**
+8. **Every "rogue AI" incident was prompted to go rogue**
+9. **Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s**
+10. **Be careful, you cannot trust vibe coded projects even if they are open source**
 
 ---
 
-## 01 Anthropic is stealing researchers' work and banning their accounts?
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：1741 points，511 comments。
-
-## 02 Time to DeClaude
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：861 points，182 comments。
-
-## 03 Check if Claude's trojan ran on your device
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：492 points，160 comments。
-
-## 04 Linux man-pages are no longer maintained due to lack of funding
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：475 points，228 comments。
-
-## 05 The Mind of a DeepSeek Engineer
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：205 points，94 comments。
-
-## 06 SomebodyGPT – Humans Replace AI
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：373 points，175 comments。
-
-## 07 farrashaykar/not-just-x
-
-==Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.==
-
-**分类**：开源 ｜ **信源**：GitHub Trending
-
-开源项目 farrashaykar/not-just-x（近 7 天获 633 Stars）：Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.
-
-## 08 Fraude – Anthropic Wall of Shame
-
-**分类**：社区热议 ｜ **信源**：Hacker News
-
-Hacker News 热门讨论：236 points，45 comments。
-
-## 09 Removing a fraud prevention test from Claude
+## 01 Removing a fraud prevention test from Claude
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
 Hacker News 热门讨论：145 points，124 comments。
 
-## 10 FastAPI now supports MCP (powered by FastMCP)
+## 02 andrew-babo/gflow4ai
+
+==GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.==
+
+**分类**：开源 ｜ **信源**：GitHub Trending
+
+开源项目 andrew-babo/gflow4ai（近 7 天获 2063 Stars）：GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.
+
+## 03 I'm starting to feel like I need a lawyer present when talking to Claude
 
 **分类**：社区热议 ｜ **信源**：Hacker News
 
-Hacker News 热门讨论：187 points，44 comments。
+Hacker News 热门讨论：880 points，393 comments。
+
+## 04 Sony updates PlayStation privacy policy with AI rules users can't opt out of
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：683 points，384 comments。
+
+## 05 OpenRouter for Uncensored Models
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：691 points，234 comments。
+
+## 06 Anthropic removes Claude feature that silently scanned your devices
+
+**分类**：行业资讯 ｜ **信源**：The Verge AI
+
+Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as "spyware." The undisclosed "Umber Finch" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and […]
+
+## 07 Why Anthropic is a bad company
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：592 points，252 comments。
+
+## 08 Every "rogue AI" incident was prompted to go rogue
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：455 points，226 comments。
+
+## 09 Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：417 points，111 comments。
+
+## 10 Be careful, you cannot trust vibe coded projects even if they are open source
+
+**分类**：社区热议 ｜ **信源**：Hacker News
+
+Hacker News 热门讨论：243 points，176 comments。
 
 ---
 
 > [!TIP]
 > 今日这 10 条动态中，哪一条对你冲击最大？欢迎在评论区聊聊你的看法。
 
-完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-29.html`
+完整在线版（含全部原文外链）：`https://ai.tinywan.com/2026-12-30.html`
