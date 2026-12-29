@@ -5,21 +5,6 @@
   "items": [
     {
       "rank": 1,
-      "headline": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：2828 points，750 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "related_urls": [
-        "https://twitter.com/addyosmani/status/2137276318526148657"
-      ]
-    },
-    {
-      "rank": 2,
       "headline": "Anthropic is stealing researchers' work and banning their accounts?",
       "short_title": "",
       "category": "社区热议",
@@ -34,22 +19,7 @@
       ]
     },
     {
-      "rank": 3,
-      "headline": "M4 Max on Linux: up to 2.8× the battery life",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：141 points，62 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://axxzywastaken.github.io/aurora-feed/",
-      "related_urls": [
-        "https://axxzywastaken.github.io/aurora-feed/"
-      ]
-    },
-    {
-      "rank": 4,
+      "rank": 2,
       "headline": "Time to DeClaude",
       "short_title": "",
       "category": "社区热议",
@@ -64,22 +34,7 @@
       ]
     },
     {
-      "rank": 5,
-      "headline": "Linux man-pages are no longer maintained due to lack of funding",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：475 points，228 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
-      "related_urls": [
-        "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
-      ]
-    },
-    {
-      "rank": 6,
+      "rank": 3,
       "headline": "Check if Claude's trojan ran on your device",
       "short_title": "",
       "category": "社区热议",
@@ -94,7 +49,37 @@
       ]
     },
     {
-      "rank": 7,
+      "rank": 4,
+      "headline": "Linux man-pages are no longer maintained due to lack of funding",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：475 points，228 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "related_urls": [
+        "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "The Mind of a DeepSeek Engineer",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：205 points，94 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "related_urls": [
+        "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+      ]
+    },
+    {
+      "rank": 6,
       "headline": "SomebodyGPT – Humans Replace AI",
       "short_title": "",
       "category": "社区热议",
@@ -109,7 +94,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 7,
       "headline": "farrashaykar/not-just-x: Anti-slop and humanizer skill for every medium, in English, Indonesian and Mandarin (beta). Detects machine-made habits, keeps facts and voice. No frontier model required.",
       "short_title": "",
       "category": "开源",
@@ -124,39 +109,54 @@
       ]
     },
     {
-      "rank": 9,
-      "headline": "Anthropic trying to hide submissions on HN wrt kill authority for Claude",
+      "rank": 8,
+      "headline": "Fraude – Anthropic Wall of Shame",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：335 points，107 comments。",
+      "summary": "Hacker News 热门讨论：236 points，45 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://news.ycombinator.com/item?id=51080871",
+      "primary_url": "https://edison-land.github.io/fraude/?lang=en",
       "related_urls": [
-        "https://news.ycombinator.com/item?id=51080871"
+        "https://edison-land.github.io/fraude/?lang=en"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Removing a fraud prevention test from Claude",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：145 points，124 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "related_urls": [
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
       ]
     },
     {
       "rank": 10,
-      "headline": "AI in 2050: Three obsessions and a utopia",
+      "headline": "FastAPI now supports MCP (powered by FastMCP)",
       "short_title": "",
       "category": "社区热议",
-      "summary": "Hacker News 热门讨论：180 points，150 comments。",
+      "summary": "Hacker News 热门讨论：187 points，44 comments。",
       "key_points": [],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/",
+      "primary_url": "https://fastapi.tiangolo.com/tutorial/mcp/",
       "related_urls": [
-        "https://royalsociety.org/opinions/2026/12/ai-in-2050-three-obsessions-and-a-utopia/"
+        "https://fastapi.tiangolo.com/tutorial/mcp/"
       ]
     }
   ],
   "total_fetched": 83,
-  "total_candidates": 102,
+  "total_candidates": 103,
   "site_url": "https://ai.tinywan.com/2026-12-29.html",
-  "generated_at": "2026-12-29 07:45 (UTC+8)",
+  "generated_at": "2026-12-29 12:39 (UTC+8)",
   "mode": "fallback"
 }
