@@ -5,21 +5,6 @@
   "items": [
     {
       "rank": 1,
-      "headline": "Removing a fraud prevention test from Claude",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：145 points，124 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
-      "related_urls": [
-        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-      ]
-    },
-    {
-      "rank": 2,
       "headline": "andrew-babo/gflow4ai: GFlow for AI Agents — a free, open-source Windows studio that lets Claude, ChatGPT, Cursor or any MCP/REST agent create images and videos with your own Google Flow accounts.",
       "short_title": "",
       "category": "开源",
@@ -34,7 +19,7 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
       "headline": "I'm starting to feel like I need a lawyer present when talking to Claude",
       "short_title": "",
       "category": "社区热议",
@@ -49,7 +34,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 3,
       "headline": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
       "short_title": "",
       "category": "社区热议",
@@ -64,37 +49,7 @@
       ]
     },
     {
-      "rank": 5,
-      "headline": "OpenRouter for Uncensored Models",
-      "short_title": "",
-      "category": "社区热议",
-      "summary": "Hacker News 热门讨论：691 points，234 comments。",
-      "key_points": [],
-      "sources": [
-        "Hacker News"
-      ],
-      "primary_url": "https://openuncensored.com",
-      "related_urls": [
-        "https://openuncensored.com"
-      ]
-    },
-    {
-      "rank": 6,
-      "headline": "Anthropic removes Claude feature that silently scanned your devices",
-      "short_title": "",
-      "category": "行业资讯",
-      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and […]",
-      "key_points": [],
-      "sources": [
-        "The Verge AI"
-      ],
-      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
-      "related_urls": [
-        "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 4,
       "headline": "Why Anthropic is a bad company",
       "short_title": "",
       "category": "社区热议",
@@ -109,7 +64,22 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 5,
+      "headline": "Anthropic removes Claude feature that silently scanned your devices",
+      "short_title": "",
+      "category": "行业资讯",
+      "summary": "Anthropic has removed an intrusive module from the Claude Desktop app that was used to silently gather information about some users' devices, following backlash that described the inspection feature as \"spyware.\" The undisclosed \"Umber Finch\" module was uncovered by Chinese developer WildVariable, who found that it performed 153 native system queries about his PC and […]",
+      "key_points": [],
+      "sources": [
+        "The Verge AI"
+      ],
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "related_urls": [
+        "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      ]
+    },
+    {
+      "rank": 6,
       "headline": "Every \"rogue AI\" incident was prompted to go rogue",
       "short_title": "",
       "category": "社区热议",
@@ -124,7 +94,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 7,
       "headline": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
       "short_title": "",
       "category": "社区热议",
@@ -139,7 +109,7 @@
       ]
     },
     {
-      "rank": 10,
+      "rank": 8,
       "headline": "Be careful, you cannot trust vibe coded projects even if they are open source",
       "short_title": "",
       "category": "社区热议",
@@ -152,11 +122,41 @@
       "related_urls": [
         "https://unixdigest.com/articles/be-careful-you-cannot-trust-vibe-coded-projects-even-if-they-are-open-source.html"
       ]
+    },
+    {
+      "rank": 9,
+      "headline": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+      "short_title": "",
+      "category": "社区热议",
+      "summary": "Hacker News 热门讨论：211 points，77 comments。",
+      "key_points": [],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://kantiai.com/",
+      "related_urls": [
+        "https://kantiai.com/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "Small, quirky, needy: building language models from scratch (CCC talk)",
+      "short_title": "",
+      "category": "编程",
+      "summary": "Comments",
+      "key_points": [],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "related_urls": [
+        "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch"
+      ]
     }
   ],
-  "total_fetched": 95,
-  "total_candidates": 115,
+  "total_fetched": 98,
+  "total_candidates": 129,
   "site_url": "https://ai.tinywan.com/2026-12-30.html",
-  "generated_at": "2026-12-30 07:45 (UTC+8)",
+  "generated_at": "2026-12-30 11:31 (UTC+8)",
   "mode": "fallback"
 }
