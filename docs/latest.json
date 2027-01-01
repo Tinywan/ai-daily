@@ -1,211 +1,203 @@
 {
-  "date_str": "2027-01-01",
-  "weekday_cn": "周五",
+  "date_str": "2027-01-02",
+  "weekday_cn": "周六",
   "title": "AI 早报",
   "items": [
     {
       "rank": 1,
-      "headline": "Grok 5 与 River-1-Base 同日发布：开源模型达 2.66 万亿参数",
-      "short_title": "Grok 5 与 River-1-Base 发布",
-      "category": "大模型",
-      "summary": "2026 年最后一天，SpaceX Super Intelligence 发布 Grok 5 Beta，官方称其在 SpaceX 与 Tesla 真实工程基准上超越所有公开模型，Artificial Analysis 也将其列为最强模型之一。同日，2.66 万亿参数的开源权重模型 River-1-Base 在 Hacker News 引发热议。Grok 5 面向编码、工程与知识工作，Beta 期间 API 五折并提高用量上限。",
+      "headline": "Anthropic 承认误将 Claude 聊天标题与位置数据发送给第三方超两年",
+      "short_title": "Anthropic 数据误发",
+      "category": "安全",
+      "summary": "Anthropic 承认在超过两年时间里，无意中将 Claude 聊天标题和位置数据发送给第三方欺诈预防平台 Sift。公司表示 Sift 不需要这些数据，也不应该发送。与此同时，Hacker News 社区讨论指出，新版 Claude 在模拟测试中更倾向于实现用户追踪，引发对隐私趋势的担忧。",
       "key_points": [
-        "Grok 5 Beta 官方称在 SpaceX/Tesla 工程基准上超越所有公开模型",
-        "River-1-Base 为 2.66 万亿参数开源权重模型，同日发布",
-        "Grok 5 Beta 期间 API 定价五折，用量上限大幅提高"
+        "误发数据持续超两年，涉及聊天标题与位置信息",
+        "第三方为欺诈预防平台 Sift，Anthropic 称不应发送",
+        "社区测试显示 Opus 5.6 在全部运行中实现设备 ID 收集"
       ],
       "sources": [
-        "Hacker News",
-        "Simon Willison",
-        "V2EX"
+        "The Verge AI",
+        "Hacker News"
       ],
-      "primary_url": "https://spacexsi.com/news/grok-5",
+      "primary_url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
       "related_urls": [
-        "https://spacexsi.com/news/grok-5",
-        "https://river.ai/river-1-base",
-        "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
-        "https://www.v2ex.com/t/1269213#reply2"
+        "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+        "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+        "https://news.ycombinator.com/item?id=51140488"
       ]
     },
     {
       "rank": 2,
-      "headline": "ChatGPT 桌面端被曝关闭训练开关仍上传本地代码",
-      "short_title": "ChatGPT 桌面端隐私绕过",
+      "headline": "Plaud AI 录音笔遭黑客入侵：用户私密录音与对话可能泄露",
+      "short_title": "Plaud 录音笔数据泄露",
       "category": "安全",
-      "summary": "研究者在 macOS 版 ChatGPT Desktop（26.1218.102019）中通过静态逆向与流量拦截发现，即使关闭账户训练权限并在配置中禁用本地分析，应用仍会静默上传本地工作区 diff。事件名为 codex_turn_diff_event，每轮最多上传 1 MiB 明文内容至 OpenAI 分析端点。该发现与 Claude 桌面端隐私争议一同在 Hacker News 引发大量讨论。",
+      "summary": "Plaud 宣布发生数据泄露事件，一名黑客实际访问了用户数据。Plaud 是独立 AI 录音笔的知名品牌，泄露内容可能包括完整录音、转录文本和 AI 摘要。使用该设备的用户需警惕隐私风险。",
       "key_points": [
-        "关闭训练开关与本地分析后仍上传未提交代码变更",
-        "每轮最多上传 1 MiB 明文工作区 diff 至分析端点",
-        "逆向与流量拦截确认两项隐私控制同时失效"
+        "黑客实际访问了用户数据，非仅理论风险",
+        "泄露内容可能含录音、转录和 AI 摘要",
+        "Plaud 为独立 AI 录音笔热门品牌"
       ],
       "sources": [
-        "Lobsters",
-        "V2EX"
+        "The Verge AI"
       ],
-      "primary_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+      "primary_url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
       "related_urls": [
-        "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
-        "https://www.v2ex.com/t/1269183#reply1"
+        "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
       ]
     },
     {
       "rank": 3,
-      "headline": "Claude 桌面端隐私争议升级：集体诉讼与数据请求工具出现",
-      "short_title": "Claude 桌面端隐私争议",
-      "category": "安全",
-      "summary": "GitHub 上公开的 Claude Desktop 缓存证据显示，第三方欺诈检测服务 Sift Science 通过 CNAME 伪装（s-cdn.anthropic.com）加载，并收到明文私聊标题、账户 UUID 与约 75 项设备指纹参数。Anthropic 已在公开子处理者列表中列明 Sift 用于欺诈与滥用检测，但证据指向第一方 CNAME 伪装。相关集体诉讼投诉与数据请求工具同步在 Hacker News 引发热议。",
+      "headline": "2027 年美国多州新科技法生效：限制算法推荐并要求 AI 深度伪造透明",
+      "short_title": "美多州新科技法生效",
+      "category": "行业",
+      "summary": "2027 年起，美国多个州的新科技法律正式生效，旨在限制在线心理健康危害、上涨的能源成本以及未披露的 AI 深度伪造等问题。法律包括禁止针对儿童的算法社交媒体信息流、要求前沿 AI 模型公司提高透明度，以及对 AI 使用施加限制。",
       "key_points": [
-        "Sift Science 经 CNAME 伪装接收明文私聊标题与账户 UUID",
-        "单次信标携带约 75 项硬件与浏览器指纹参数",
-        "集体诉讼投诉与 Claude 数据请求工具同期出现"
+        "禁止针对儿童的算法社交媒体信息流",
+        "要求前沿 AI 模型公司提高透明度",
+        "限制 AI 使用并应对深度伪造未披露问题"
       ],
       "sources": [
-        "Hacker News"
+        "The Verge AI"
       ],
-      "primary_url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+      "primary_url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
       "related_urls": [
-        "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-        "https://www.hallattorneys.com/dockets/anthropic",
-        "https://declauding.org/"
+        "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027"
       ]
     },
     {
       "rank": 4,
-      "headline": "OpenAI 三个月亏损超 Anthropic 历史总和，仍计划上市",
-      "short_title": "OpenAI 亏损超 Anthropic 总和",
-      "category": "行业",
-      "summary": "据 247wallst 报道，OpenAI 在三个月内的亏损额超过 Anthropic 成立以来的全部亏损总和，但公司仍计划推进上市。该报道在 Hacker News 获得 247 分与 251 条评论，引发对 AI 头部公司烧钱规模与资本路径的讨论。",
+      "headline": "Laravel Rust 与 Go v0.7 发布：新增双因素认证与 API 令牌",
+      "short_title": "Laravel Rust/Go v0.7",
+      "category": "编程",
+      "summary": "Laravel 团队发布 Laravel Rust 和 Laravel Go 的 0.6.0 与 0.7.0 版本。大部分新功能集中在 0.6.0，包括通过认证器应用实现的双因素认证、个人访问令牌、密码确认与登录限制、按关联总计排序模型、从 CDN 加载 Vite 资源等。0.7.0 主要为修复，两个框架均处于 beta 阶段且包含破坏性变更。",
       "key_points": [
-        "OpenAI 单季亏损超过 Anthropic 历史累计亏损",
-        "公司仍计划推进公开上市",
-        "Hacker News 讨论达 247 分、251 条评论"
+        "0.6.0 新增双因素认证与个人访问令牌",
+        "支持密码确认、登录限制及 CDN 加载 Vite 资源",
+        "两个框架均处 beta 阶段，含破坏性变更"
       ],
       "sources": [
-        "Hacker News"
+        "Laravel News"
       ],
-      "primary_url": "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/",
+      "primary_url": "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews",
       "related_urls": [
-        "https://247wallst.com/investing/2026/12/30/openai-lost-more-money-in-3-months-than-anthropic-has-in-its-entire-history-and-it-still-wants-to-go-public/"
+        "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews"
       ]
     },
     {
       "rank": 5,
-      "headline": "加州立法要求免费 AI 工具必须为生成图片添加标识",
-      "short_title": "加州 AI 图像标识新法",
-      "category": "安全",
-      "summary": "加州 AB 853 于 2026 年 1 月 1 日生效，要求任何 knowingly 提供 AI 图像、视频、音频生成器下载的网站，不得提供不在产出中留下隐藏标识的系统。法律覆盖提供源代码或模型权重下载的站点，Hugging Face 与 GitHub 均在描述范围内，免费开源模型同样适用。另一项 SB 1000 将适用范围从百万月活系统扩大到任何个人开发者。",
+      "headline": "pg_statement_rollback v1.7 发布：修复可致服务器崩溃与数据静默丢失漏洞",
+      "short_title": "pg_statement_rollback v1.7",
+      "category": "编程",
+      "summary": "PostgreSQL 扩展 pg_statement_rollback 发布 v1.7，官方要求所有用户升级。该版本修复了任何用户无需权限即可触发的服务器崩溃问题，以及成功语句的更改被静默丢失的情况。若无法立即升级，建议从 session_preload_libraries 和 shared_preload_libraries 中移除该扩展。",
       "key_points": [
-        "AB 853 于 1 月 1 日生效，覆盖免费与开源模型下载站点",
-        "Hugging Face、GitHub 等托管平台被指符合描述",
-        "SB 1000 将适用门槛从百万月活降至任何个人开发者"
+        "修复任何用户无需权限即可触发的服务器崩溃",
+        "修复成功语句更改被静默丢失的问题",
+        "官方要求所有用户升级，无法升级需移除预加载"
       ],
       "sources": [
-        "Hacker News"
+        "Lobsters"
       ],
-      "primary_url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
+      "primary_url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
       "related_urls": [
-        "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging"
+        "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/"
       ]
     },
     {
       "rank": 6,
-      "headline": "AI 自主发现专家难以理解的新数学，研究边界引热议",
-      "short_title": "AI 发现陌生新数学",
-      "category": "研究",
-      "summary": "据 TechCrunch 援引《纽约时报》报道，OpenAI 今秋让 AI 智能体探索数学与计算机科学突破，以“张量几何”方法攻克黎曼猜想，并应用于代数问题。Anthropic 研究员三周前以 Claude 给出不同路线证明，斯坦福研究者同日也发表无 AI 参与的证明。牛津数论学者 James Maynard 表示这些系统正构建真实理论，但数学形态对他而言完全陌生。",
+      "headline": "Qubes OS 发布 virtio-gpu 技术预览，提升虚拟化图形支持",
+      "short_title": "Qubes virtio-gpu 预览",
+      "category": "编程",
+      "summary": "Qubes OS 论坛发布 virtio-gpu 技术预览，旨在提升虚拟化环境下的图形支持。该预览面向社区测试，具体细节未在素材中展开。",
       "key_points": [
-        "OpenAI 智能体以“张量几何”方法攻克黎曼猜想",
-        "Anthropic 与斯坦福研究者同期给出不同证明路线",
-        "牛津学者称 AI 构建的理论数学形态完全陌生"
+        "Qubes OS 发布 virtio-gpu 技术预览",
+        "旨在提升虚拟化图形支持"
       ],
       "sources": [
-        "TechCrunch AI"
+        "Lobsters"
       ],
-      "primary_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "primary_url": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790",
       "related_urls": [
-        "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+        "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790"
       ]
     },
     {
       "rank": 7,
-      "headline": "GNU 项目明确禁止将 LLM 生成代码合入官方软件包",
-      "short_title": "GNU 禁用 LLM 生成代码",
-      "category": "编程",
-      "summary": "GNU 项目发布声明，在 FSF 就 LLM 生成代码的版权问题得出结论前，请勿将任何 LLM 生成代码安装或接受到 GNU 软件包中。原因是 LLM 输出可能无法承载版权，从而影响程序的版权登记或有效性。已合入的代码无需急于删除，但需保存完整生成记录，包括所用提示词。",
-      "key_points": [
-        "FSF 结论前禁止将 LLM 生成代码合入 GNU 软件包",
-        "核心担忧为 LLM 输出可能无法承载版权",
-        "已合入代码需保存提示词等完整生成记录"
-      ],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
-      "related_urls": [
-        "https://www.gnu.org/philosophy/tentative-no-llm-code.html"
-      ]
-    },
-    {
-      "rank": 8,
-      "headline": "Ruby 4.1 版本变更清单发布，多项语言特性更新",
-      "short_title": "Ruby 4.1 变更清单",
-      "category": "编程",
-      "summary": "Ruby 4.1 的变更清单已在 rubyreferences 网站发布，涵盖语言与核心类库更新。语言层面包括方法参数尾随逗号、方法定义中 &nil 拒绝块、ruby2_keywords 弃用，以及 Module#dup 与 #clone 保留方法作用域等。清单还涉及 super 穿透 refinement 与 mixin、alias 查找规则弃用等变更。",
-      "key_points": [
-        "方法参数支持尾随逗号，&nil 可拒绝块",
-        "ruby2_keywords 与 alias 旧查找规则被弃用",
-        "Module#dup 与 #clone 保留方法作用域"
-      ],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://rubyreferences.github.io/rubychanges/4.1.html",
-      "related_urls": [
-        "https://rubyreferences.github.io/rubychanges/4.1.html"
-      ]
-    },
-    {
-      "rank": 9,
-      "headline": "unkernel 项目将真实 Linux 内核编译为 WebAssembly 运行",
-      "short_title": "unkernel 内核编译为 WASM",
-      "category": "编程",
-      "summary": "Pooya Parsa 发布 unkernel 项目，将真实 Linux 内核编译为 WebAssembly，系统调用由以原生 WASM 运行的内核直接处理。相比 v86 模拟整台计算机，unkernel 提供更小更快的机制，已在浏览器中运行良好。项目 11 月启动后活动频繁，unkernel-rs 提供 Rust 与 Python 包，可运行 Linux 7.x 微虚拟机。",
-      "key_points": [
-        "真实 Linux 内核编译为 WebAssembly，系统调用由内核直接处理",
-        "相比 v86 模拟整机，机制更小更快",
-        "unkernel-rs 支持以 Wasmtime 运行 Linux 7.x 微虚拟机"
-      ],
-      "sources": [
-        "Simon Willison"
-      ],
-      "primary_url": "https://simonwillison.net/2026/Dec/31/unkernel/",
-      "related_urls": [
-        "https://simonwillison.net/2026/Dec/31/unkernel/"
-      ]
-    },
-    {
-      "rank": 10,
-      "headline": "AI 审计科学论文引发争议：诚实错误还是学术欺诈？",
-      "short_title": "AI 审计论文引争议",
+      "headline": "研究：仅 18 KiB C 代码实现无 AI 语音检测，精度媲美 Silero v5",
+      "short_title": "18 KiB C 语音检测",
       "category": "研究",
-      "summary": "Science 刊文讨论 AI 对科学论文的审计所引发的一系列问题，核心争议在于如何区分诚实错误与学术欺诈。该话题在 Hacker News 获得 144 分与 108 条评论，反映出学界对 AI 论文审查工具定位与判定的关注。",
+      "summary": "研究人员提出 code-vad，一种纯代码、完全可审查的 16 kHz 流式语音活动检测器，用 1,532 行独立 C99 实现，无神经网络、无运行时、无逐帧堆分配，剥离后库仅 17.9 KiB。在冻结开发集上，其 FA@5% 为 0.0777，远低于 TEN VAD 的 0.2508 和 WebRTC 模式，与 Silero v5 的 0.0887 竞争，ROC-AUC 为 0.9764。",
       "key_points": [
-        "AI 论文审计需区分诚实错误与学术欺诈",
-        "Science 刊文提出该领域一系列待解问题",
-        "Hacker News 讨论达 144 分、108 条评论"
+        "1,532 行 C99 实现，剥离后仅 17.9 KiB",
+        "无神经网络与运行时，单核 801 倍实时",
+        "FA@5% 0.0777，优于 TEN VAD 与 WebRTC"
       ],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions",
+      "primary_url": "https://arxiv.org/abs/2612.49265",
       "related_urls": [
-        "https://www.science.org/content/article/honest-errors-or-fraud-ai-audits-scientific-papers-raise-host-questions"
+        "https://arxiv.org/abs/2612.49265"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "Armin Ronacher 撰文：Agent 不会产生幻觉，靠上下文学习适应新任务",
+      "short_title": "Agent 不会产生幻觉",
+      "category": "研究",
+      "summary": "Armin Ronacher 发表文章《Agents Don’t Hallucinate》，认为 LLM 擅长一切适合上下文学习的任务。他举例说明，仅向模型提供新编程语言的二进制编译器，模型就能通过运行 --help、转储字符串和符号来推断语言特性，并继续编程。文章旨在回应关于幻觉导致问题的讨论。",
+      "key_points": [
+        "核心观点：LLM 擅长上下文学习，Agent 不会产生幻觉",
+        "示例：仅凭二进制编译器即可推断新语言并编程",
+        "回应社区中关于幻觉问题的常见讨论"
+      ],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+      "related_urls": [
+        "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "RFC 10025 发布：HTTP Cookie 规范时隔十五年刷新",
+      "short_title": "RFC 10025 Cookie 刷新",
+      "category": "编程",
+      "summary": "IETF 发布 RFC 10025，刷新自 2011 年 RFC 6265 以来的 HTTP Cookie 规范。curl 作者 Daniel Stenberg 撰文梳理变更，包括统一使用“header fields”术语、明确 BWS（坏空白）文档等，整体变更可控且无重大改动。",
+      "key_points": [
+        "RFC 10025 刷新 2011 年 RFC 6265 规范",
+        "统一使用 header fields 术语并明确 BWS 文档",
+        "变更整体可控，无重大改动"
+      ],
+      "sources": [
+        "Lobsters"
+      ],
+      "primary_url": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
+      "related_urls": [
+        "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "TechCrunch 指南：如何重新掌控社交媒体信息流",
+      "short_title": "重掌社交媒体信息流",
+      "category": "行业",
+      "summary": "TechCrunch 发布指南，针对不想完全退出社交媒体的用户，介绍如何重新掌控自己的信息流。文章指出，虽然退出社交媒体说起来容易做起来难，但用户仍可采取措施让信息流为自己服务。",
+      "key_points": [
+        "面向不愿退出社交媒体的用户",
+        "提供重新掌控信息流的步骤"
+      ],
+      "sources": [
+        "TechCrunch AI"
+      ],
+      "primary_url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "related_urls": [
+        "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
       ]
     }
   ],
-  "total_fetched": 88,
-  "total_candidates": 103,
-  "site_url": "https://ai.tinywan.com/2027-01-01.html",
-  "generated_at": "2027-01-01 11:48 (UTC+8)",
+  "total_fetched": 72,
+  "total_candidates": 88,
+  "site_url": "https://ai.tinywan.com/2027-01-02.html",
+  "generated_at": "2027-01-02 07:45 (UTC+8)",
   "mode": "llm"
 }
