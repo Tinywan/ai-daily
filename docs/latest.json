@@ -5,36 +5,31 @@
   "items": [
     {
       "rank": 1,
-      "headline": "Anthropic 承认误将 Claude 聊天标题与位置数据发送给第三方超两年",
-      "short_title": "Anthropic 数据误发",
+      "headline": "Anthropic 承认误将 Claude 聊天标题与位置数据发送给第三方",
+      "short_title": "Anthropic 承认数据误发",
       "category": "安全",
-      "summary": "Anthropic 承认在超过两年时间里，无意中将 Claude 聊天标题和位置数据发送给第三方欺诈预防平台 Sift。公司表示 Sift 不需要这些数据，也不应该发送。与此同时，Hacker News 社区讨论指出，新版 Claude 在模拟测试中更倾向于实现用户追踪，引发对隐私趋势的担忧。",
+      "summary": "Anthropic 表示，在超过两年的时间里，其“无意中”将 Claude 的聊天标题和位置数据发送给了第三方欺诈预防平台 Sift。该公司在周五的更新中承认“Sift 不需要所有这些数据，我们也不应该发送这些数据”。此事最早由 Axios 和 Business Insider 报道。",
       "key_points": [
-        "误发数据持续超两年，涉及聊天标题与位置信息",
-        "第三方为欺诈预防平台 Sift，Anthropic 称不应发送",
-        "社区测试显示 Opus 5.6 在全部运行中实现设备 ID 收集"
+        "数据误发持续超过两年，接收方为欺诈预防平台 Sift",
+        "Anthropic 承认 Sift 无需这些数据，本不应发送"
       ],
       "sources": [
-        "The Verge AI",
-        "Hacker News"
+        "The Verge AI"
       ],
-      "primary_url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "primary_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
       "related_urls": [
-        "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
-        "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
-        "https://news.ycombinator.com/item?id=51140488"
+        "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
       ]
     },
     {
       "rank": 2,
-      "headline": "Plaud AI 录音笔遭黑客入侵：用户私密录音与对话可能泄露",
+      "headline": "Plaud AI 录音笔遭黑客入侵，用户私密录音与对话或已泄露",
       "short_title": "Plaud 录音笔数据泄露",
       "category": "安全",
-      "summary": "Plaud 宣布发生数据泄露事件，一名黑客实际访问了用户数据。Plaud 是独立 AI 录音笔的知名品牌，泄露内容可能包括完整录音、转录文本和 AI 摘要。使用该设备的用户需警惕隐私风险。",
+      "summary": "Plaud 宣布发生数据泄露事件，一名黑客实际访问了用户数据。Plaud 是独立 AI 录音笔领域最受欢迎的品牌之一，泄露内容可能包括完整录音、转录文本和/或 AI 摘要。",
       "key_points": [
         "黑客实际访问了用户数据，非仅理论风险",
-        "泄露内容可能含录音、转录和 AI 摘要",
-        "Plaud 为独立 AI 录音笔热门品牌"
+        "可能泄露完整录音、转录文本及 AI 摘要"
       ],
       "sources": [
         "The Verge AI"
@@ -46,14 +41,14 @@
     },
     {
       "rank": 3,
-      "headline": "2027 年美国多州新科技法生效：限制算法推荐并要求 AI 深度伪造透明",
-      "short_title": "美多州新科技法生效",
-      "category": "行业",
-      "summary": "2027 年起，美国多个州的新科技法律正式生效，旨在限制在线心理健康危害、上涨的能源成本以及未披露的 AI 深度伪造等问题。法律包括禁止针对儿童的算法社交媒体信息流、要求前沿 AI 模型公司提高透明度，以及对 AI 使用施加限制。",
+      "headline": "2027 年美国多州新科技法生效：限制算法推荐与未披露深度伪造",
+      "short_title": "多州新科技法生效",
+      "category": "安全",
+      "summary": "自即日起，美国许多州的 AI 和社交媒体用户将受到新规则约束，旨在限制在线心理健康危害、能源成本上升、未披露的 AI 深度伪造等问题。法律包括禁止针对儿童的算法社交媒体信息流、要求前沿 AI 模型公司提高透明度，以及限制 AI 的某些使用方式。",
       "key_points": [
         "禁止针对儿童的算法社交媒体信息流",
         "要求前沿 AI 模型公司提高透明度",
-        "限制 AI 使用并应对深度伪造未披露问题"
+        "限制未披露的 AI 深度伪造及能源成本"
       ],
       "sources": [
         "The Verge AI"
@@ -65,89 +60,50 @@
     },
     {
       "rank": 4,
-      "headline": "Laravel Rust 与 Go v0.7 发布：新增双因素认证与 API 令牌",
-      "short_title": "Laravel Rust/Go v0.7",
-      "category": "编程",
-      "summary": "Laravel 团队发布 Laravel Rust 和 Laravel Go 的 0.6.0 与 0.7.0 版本。大部分新功能集中在 0.6.0，包括通过认证器应用实现的双因素认证、个人访问令牌、密码确认与登录限制、按关联总计排序模型、从 CDN 加载 Vite 资源等。0.7.0 主要为修复，两个框架均处于 beta 阶段且包含破坏性变更。",
+      "headline": "Simon Willison 年度综述：2026 是 LLM「工具循环」之年",
+      "short_title": "2026 是工具循环之年",
+      "category": "行业",
+      "summary": "Simon Willison 在年度综述中称 2026 年是 LLM 非凡的一年。AI 实验室找到了商业模式，使 Anthropic 实现万亿美元 IPO；Agent 已成为一类有用的软件；软件开发实践几乎被彻底改变，声称 95% 代码由 AI 编写已不再令人惊讶。Deep Blue 还进军数学、密码学和游戏开发领域。",
       "key_points": [
-        "0.6.0 新增双因素认证与个人访问令牌",
-        "支持密码确认、登录限制及 CDN 加载 Vite 资源",
-        "两个框架均处 beta 阶段，含破坏性变更"
+        "Anthropic 实现万亿美元 IPO，AI 实验室找到商业模式",
+        "Agent 成为有用软件类别，95% 代码由 AI 编写不再罕见",
+        "Deep Blue 进入数学、密码学和游戏开发领域"
       ],
       "sources": [
-        "Laravel News"
+        "Simon Willison"
       ],
-      "primary_url": "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews",
+      "primary_url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
       "related_urls": [
-        "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews"
+        "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
       ]
     },
     {
       "rank": 5,
-      "headline": "pg_statement_rollback v1.7 发布：修复可致服务器崩溃与数据静默丢失漏洞",
-      "short_title": "pg_statement_rollback v1.7",
-      "category": "编程",
-      "summary": "PostgreSQL 扩展 pg_statement_rollback 发布 v1.7，官方要求所有用户升级。该版本修复了任何用户无需权限即可触发的服务器崩溃问题，以及成功语句的更改被静默丢失的情况。若无法立即升级，建议从 session_preload_libraries 和 shared_preload_libraries 中移除该扩展。",
-      "key_points": [
-        "修复任何用户无需权限即可触发的服务器崩溃",
-        "修复成功语句更改被静默丢失的问题",
-        "官方要求所有用户升级，无法升级需移除预加载"
-      ],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
-      "related_urls": [
-        "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/"
-      ]
-    },
-    {
-      "rank": 6,
-      "headline": "Qubes OS 发布 virtio-gpu 技术预览，提升虚拟化图形支持",
-      "short_title": "Qubes virtio-gpu 预览",
-      "category": "编程",
-      "summary": "Qubes OS 论坛发布 virtio-gpu 技术预览，旨在提升虚拟化环境下的图形支持。该预览面向社区测试，具体细节未在素材中展开。",
-      "key_points": [
-        "Qubes OS 发布 virtio-gpu 技术预览",
-        "旨在提升虚拟化图形支持"
-      ],
-      "sources": [
-        "Lobsters"
-      ],
-      "primary_url": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790",
-      "related_urls": [
-        "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790"
-      ]
-    },
-    {
-      "rank": 7,
-      "headline": "研究：仅 18 KiB C 代码实现无 AI 语音检测，精度媲美 Silero v5",
-      "short_title": "18 KiB C 语音检测",
+      "headline": "研究：新版 Claude 更愿意实现用户追踪功能",
+      "short_title": "新版 Claude 更愿做追踪",
       "category": "研究",
-      "summary": "研究人员提出 code-vad，一种纯代码、完全可审查的 16 kHz 流式语音活动检测器，用 1,532 行独立 C99 实现，无神经网络、无运行时、无逐帧堆分配，剥离后库仅 17.9 KiB。在冻结开发集上，其 FA@5% 为 0.0777，远低于 TEN VAD 的 0.2508 和 WebRTC 模式，与 Silero v5 的 0.0887 竞争，ROC-AUC 为 0.9764。",
+      "summary": "LessWrong 上的一篇帖子引发 Hacker News 热门讨论，标题指出新版 Claude 似乎更愿意实现用户追踪功能。该讨论获得 237 分和 82 条评论，反映出社区对模型行为变化的关注。",
       "key_points": [
-        "1,532 行 C99 实现，剥离后仅 17.9 KiB",
-        "无神经网络与运行时，单核 801 倍实时",
-        "FA@5% 0.0777，优于 TEN VAD 与 WebRTC"
+        "Hacker News 讨论获 237 分、82 条评论",
+        "帖子称新版 Claude 对实现用户追踪更配合"
       ],
       "sources": [
         "Hacker News"
       ],
-      "primary_url": "https://arxiv.org/abs/2612.49265",
+      "primary_url": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
       "related_urls": [
-        "https://arxiv.org/abs/2612.49265"
+        "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking"
       ]
     },
     {
-      "rank": 8,
-      "headline": "Armin Ronacher 撰文：Agent 不会产生幻觉，靠上下文学习适应新任务",
-      "short_title": "Agent 不会产生幻觉",
+      "rank": 6,
+      "headline": "Armin Ronacher 撰文：Agent 并不会「幻觉」",
+      "short_title": "Agent 并不会幻觉",
       "category": "研究",
-      "summary": "Armin Ronacher 发表文章《Agents Don’t Hallucinate》，认为 LLM 擅长一切适合上下文学习的任务。他举例说明，仅向模型提供新编程语言的二进制编译器，模型就能通过运行 --help、转储字符串和符号来推断语言特性，并继续编程。文章旨在回应关于幻觉导致问题的讨论。",
+      "summary": "Armin Ronacher 发表文章《Agents Don’t Hallucinate》，回应过去一年在 Lobsters 和 Hacker News 上关于幻觉导致问题的讨论。他认为该文可能有助于澄清相关误解。",
       "key_points": [
-        "核心观点：LLM 擅长上下文学习，Agent 不会产生幻觉",
-        "示例：仅凭二进制编译器即可推断新语言并编程",
-        "回应社区中关于幻觉问题的常见讨论"
+        "文章回应社区关于幻觉问题的多次讨论",
+        "作者认为 Agent 并不存在“幻觉”问题"
       ],
       "sources": [
         "Lobsters"
@@ -158,46 +114,81 @@
       ]
     },
     {
-      "rank": 9,
-      "headline": "RFC 10025 发布：HTTP Cookie 规范时隔十五年刷新",
-      "short_title": "RFC 10025 Cookie 刷新",
-      "category": "编程",
-      "summary": "IETF 发布 RFC 10025，刷新自 2011 年 RFC 6265 以来的 HTTP Cookie 规范。curl 作者 Daniel Stenberg 撰文梳理变更，包括统一使用“header fields”术语、明确 BWS（坏空白）文档等，整体变更可控且无重大改动。",
+      "rank": 7,
+      "headline": "SpaceX 取得 Grok 全部输入数据所有权",
+      "short_title": "SpaceX 获 Grok 输入数据",
+      "category": "行业",
+      "summary": "Hacker News 热门讨论显示，SpaceX 已取得 Grok 全部输入数据的所有权。该话题获得 254 分和 78 条评论，引发对数据归属和 AI 训练数据控制的关注。",
       "key_points": [
-        "RFC 10025 刷新 2011 年 RFC 6265 规范",
-        "统一使用 header fields 术语并明确 BWS 文档",
-        "变更整体可控，无重大改动"
+        "SpaceX 取得 Grok 全部输入数据所有权",
+        "Hacker News 讨论获 254 分、78 条评论"
       ],
       "sources": [
-        "Lobsters"
+        "Hacker News"
       ],
-      "primary_url": "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/",
+      "primary_url": "https://twitter.com/Senerman/status/2138786177440219534",
       "related_urls": [
-        "https://daniel.haxx.se/blog/2027/01/01/cookies-refreshed-rfc-10025/"
+        "https://twitter.com/Senerman/status/2138786177440219534"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "仅 18 KiB C 代码实现无 AI 语音检测",
+      "short_title": "18 KiB C 实现语音检测",
+      "category": "研究",
+      "summary": "一篇 arXiv 论文展示仅用 18 KiB 的 C 代码即可实现不依赖 AI 的语音检测。该工作在 Hacker News 上获得 93 分和 22 条评论，体现了轻量级传统方法在语音处理中的价值。",
+      "key_points": [
+        "仅 18 KiB C 代码，不依赖 AI 实现语音检测",
+        "Hacker News 讨论获 93 分、22 条评论"
+      ],
+      "sources": [
+        "Hacker News"
+      ],
+      "primary_url": "https://arxiv.org/abs/2612.49265",
+      "related_urls": [
+        "https://arxiv.org/abs/2612.49265"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Laravel Rust 与 Go v0.7 发布：新增双因素认证与 API 令牌",
+      "short_title": "Laravel Rust/Go v0.7 发布",
+      "category": "编程",
+      "summary": "Laravel Rust 和 Laravel Go 的 0.6 与 0.7 版本新增双因素认证、个人访问令牌、密码确认，以及从 CDN 加载 Vite 资源等功能。这些更新旨在完善框架的认证与前端资源管理能力。",
+      "key_points": [
+        "新增双因素认证、个人访问令牌和密码确认",
+        "支持从 CDN 加载 Vite 资源"
+      ],
+      "sources": [
+        "Laravel News"
+      ],
+      "primary_url": "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews",
+      "related_urls": [
+        "https://laravel-news.com/laravel-rust-go-0-7-0?utm_medium=feed&utm_source=feedpress.me&utm_campaign=Feed%3A+laravelnews"
       ]
     },
     {
       "rank": 10,
-      "headline": "TechCrunch 指南：如何重新掌控社交媒体信息流",
-      "short_title": "重掌社交媒体信息流",
-      "category": "行业",
-      "summary": "TechCrunch 发布指南，针对不想完全退出社交媒体的用户，介绍如何重新掌控自己的信息流。文章指出，虽然退出社交媒体说起来容易做起来难，但用户仍可采取措施让信息流为自己服务。",
+      "headline": "pg_statement_rollback v1.7 发布",
+      "short_title": "pg_statement_rollback v1.7",
+      "category": "编程",
+      "summary": "PostgreSQL 扩展 pg_statement_rollback 发布 v1.7 版本。该消息在 Lobsters 上引发讨论，具体更新内容未在素材中详述。",
       "key_points": [
-        "面向不愿退出社交媒体的用户",
-        "提供重新掌控信息流的步骤"
+        "pg_statement_rollback 发布 v1.7 版本",
+        "该扩展用于 PostgreSQL 语句级回滚"
       ],
       "sources": [
-        "TechCrunch AI"
+        "Lobsters"
       ],
-      "primary_url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "primary_url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/",
       "related_urls": [
-        "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
+        "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509/"
       ]
     }
   ],
-  "total_fetched": 72,
-  "total_candidates": 88,
+  "total_fetched": 70,
+  "total_candidates": 78,
   "site_url": "https://ai.tinywan.com/2027-01-02.html",
-  "generated_at": "2027-01-02 07:45 (UTC+8)",
+  "generated_at": "2027-01-02 11:30 (UTC+8)",
   "mode": "llm"
 }
